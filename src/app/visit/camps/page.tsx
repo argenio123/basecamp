@@ -11,6 +11,7 @@ import { CampCompare, CampWho } from "@/components/visit/CampPackages";
 import { getData } from "@/i18n/data";
 import { formatPhp } from "@/content/format";
 import { getSiteContent } from "@/content/get";
+import { PROPOSED_CAMPS } from "@/data/proposed";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
 
@@ -53,10 +54,11 @@ export default async function CampsPage() {
       <CampCompare id="compare" eyebrow={CAMPS_COMPARE.eyebrow} title={CAMPS_COMPARE.title} intro={CAMPS_COMPARE.intro}
         items={visible} exchangeRate={c.settings.exchangeRate} labels={CAMPS_COMPARE} />
 
-      <RowsSection id="camp-details" eyebrow={t("Dates and places")} title={t("Confirmed before booking.")} pendingLabel={t("To be confirmed")} rows={[
-        { label: t("Camp dates"), value: t("The first camp dates are announced before opening."), pending: true },
-        { label: t("Places per camp"), value: t("How many athletes each camp takes."), pending: true },
-        { label: t("Where you stay"), value: t("Which stays are included in the all-inclusive packages."), pending: true },
+      <RowsSection id="camp-details" eyebrow={t("Dates and places")} title={t("Proposed first camps.")} intro={t("Dates and places are proposed for the owner's sign-off. Camps are enquiry only: no online deposit.")} pendingLabel={t("Proposed")} rows={[
+        { label: t("Weekend camp"), value: t(PROPOSED_CAMPS.weekend), pending: true },
+        { label: t("Five-day immersive"), value: t(PROPOSED_CAMPS.immersive), pending: true },
+        { label: t("Places per camp"), value: t("{n} athletes per camp.", { n: PROPOSED_CAMPS.places }), pending: true },
+        { label: t("Where you stay"), value: t("Villa Del Rey, our partner stay, in the all-inclusive packages, with the partner shuttle to BaseCamp.") },
         { label: t("How to book"), value: t("Send a camp request. The team replies with dates, availability and the final price. Sending a request does not confirm a place.") },
       ]} />
 

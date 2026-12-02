@@ -12,8 +12,8 @@ import { getUi, localHref, t } from "@/i18n/server";
 const PATH = "/schedule/timetable";
 
 export const metadata: Metadata = {
-  title: "Sample weekly timetable",
-  description: "A planned sample week for BaseCamp CamSur, not an operating timetable. Exact times, class formats, coaches, capacities and opening date remain TBC.",
+  title: "Proposed weekly timetable",
+  description: "The proposed week at BaseCamp CamSur from the proposed opening day, Saturday 6 March 2027: class times, zones, levels and places, for the owner's sign-off. Coaches TBA.",
   alternates: alternatesFor(PATH),
 };
 
@@ -36,8 +36,8 @@ export default async function TimetablePage() {
   return (
     <DetailTemplate
       path={PATH}
-      hero={<PageHero variant="compact" title={phase === "live" ? t("Find your rhythm.") : t("Preview a sample week.")} intro={phase === "live" ? t("Browse the week, filter your session, and request a place.") : t("This is a planned sample, not a confirmed operating timetable. Exact times, coaches and capacities remain TBC.")} image="/images/schedule/generated/timetable-class-briefing.webp" imageAlt={t("Coach briefing gym members beside a weekly session board and wall clock")} imagePosition="72% center" />}
-      glance={{ summary: phase === "live" ? t("Pick your day.\nFilter your session.\nRequest your place.") : t("Sample sessions.\nTimes and coaches TBC.\nOpening date TBC."), statement: true }}
+      hero={<PageHero variant="compact" title={phase === "live" ? t("Find your rhythm.") : t("The proposed week.")} intro={phase === "live" ? t("Browse the week, filter your session, and request a place.") : t("Proposed class times and places from the proposed opening day, Saturday 6 March 2027. Coaches are announced before opening.")} image="/images/schedule/generated/timetable-class-briefing.webp" imageAlt={t("Coach briefing gym members beside a weekly session board and wall clock")} imagePosition="72% center" />}
+      glance={{ summary: phase === "live" ? t("Pick your day.\nFilter your session.\nRequest your place.") : t("23 sessions a week.\nProposed times and places.\nCoaches TBA."), statement: true }}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}
     >
       <section className="section sd-band sd-tt" id="timetable">
@@ -45,9 +45,9 @@ export default async function TimetablePage() {
           <div className="sd-tt-head" data-reveal>
             <div>
               <p className="sd-tt-eyebrow">{t("Weekly timetable")}</p>
-              <h2>{phase === "live" ? t("This week at BaseCamp.") : t("Sample week: times confirmed before opening.")}</h2>
+              <h2>{phase === "live" ? t("This week at BaseCamp.") : t("Proposed week: from Saturday 6 March 2027.")}</h2>
             </div>
-            <p>{phase === "live" ? t("Pick a day, filter your session, and reserve in two taps.") : t("Pick a day, filter your session, and request a place in two taps. Exact times are confirmed before opening.")}</p>
+            <p>{phase === "live" ? t("Pick a day, filter your session, and reserve in two taps.") : t("Pick a day, filter your session, and request a place. Times and places are proposed until the owner confirms them.")}</p>
           </div>
           <Timetable
             slots={entries}

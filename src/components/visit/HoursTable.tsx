@@ -1,4 +1,5 @@
 import type { FacilityAnchor } from "@/content/constants";
+import { PROPOSED_CLOSURES, PROPOSED_ZONE_HOURS } from "@/data/proposed";
 import { getData } from "@/i18n/data";
 import { t } from "@/i18n/server";
 
@@ -8,7 +9,10 @@ import { t } from "@/i18n/server";
  * Then fill ZONE_HOURS below (English text; its Filipino goes in src/i18n/fil/phrases/visit-about.ts).
  * Server Component: zone names come from getData("facilities") and the rest through t(), so /fil/visit is Filipino.
  */
-const ZONE_HOURS: Partial<Record<FacilityAnchor, { hours?: string; closures?: string }>> = {};
+// Proposed hours (2 Dec 2026, for the owner's sign-off) come from src/data/proposed.ts; the heading says "Proposed".
+const ZONE_HOURS: Partial<Record<FacilityAnchor, { hours?: string; closures?: string }>> = Object.fromEntries(
+  Object.entries(PROPOSED_ZONE_HOURS).map(([anchor, hours]) => [anchor, { hours, closures: PROPOSED_CLOSURES }]),
+);
 
 export default function HoursTable({ id = "hours" }: { id?: string }) {
   const { ZONES } = getData("facilities");
@@ -17,8 +21,8 @@ export default function HoursTable({ id = "hours" }: { id?: string }) {
     <section className="section sd-ev" id={id} aria-labelledby={`${id}-title`}>
       <div className="shell">
         <div className="sd-tt-head sd-tt-head-light" data-reveal>
-          <div><p className="sd-tt-eyebrow">{t("Opening hours")}</p><h2 id={`${id}-title`}>{t("When each zone is open.")}</h2></div>
-          <p>{t("Each zone keeps its own hours. Hours and planned closures are published here before opening.")}</p>
+          <div><p className="sd-tt-eyebrow">{t("Proposed hours")}</p><h2 id={`${id}-title`}>{t("When each zone is open.")}</h2></div>
+          <p>{t("Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.")}</p>
         </div>
         <div className="vt-table-wrap" data-reveal>
           <table className="vt-table">

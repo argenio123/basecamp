@@ -4,6 +4,7 @@ import type {
   Availability, PriceGroup, PriceItem, Programme, ProgrammeSpace, SiteContent, TimetableSlot, Weekday,
 } from "./types";
 import { FEATURED_PROGRAMMES } from "@/data/featured-programmes";
+import { PROPOSED_CAPACITY, PROPOSED_HOURS_SUMMARY } from "@/data/proposed";
 
 const P = "/images/programs";
 const G = "/images/programs/generated";
@@ -31,54 +32,38 @@ const space = {
   social: { label: "Social & lounge", anchor: "social-lounge" },
 } satisfies Record<string, ProgrammeSpace>;
 
-const DAYS: Weekday[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-/** Session pool for the preview week, grouped by time of day. */
-type PoolSlot = Omit<TimetableSlot, "id" | "day" | "capacity" | "status"> & { key: string };
-const SESSION_POOL: Record<"morning" | "midday" | "evening", PoolSlot[]> = {
-  morning: [
-    { key: "sunrise-class", time: "Early morning (time TBA)", title: "Sunrise session: planned group class", category: "sunrise", programmeSlug: "crossfit-group" },
-    { key: "sunrise-hyrox", time: "Early morning (time TBA)", title: "Sunrise HYROX-style stations", category: "sunrise", programmeSlug: "hyrox" },
-    { key: "sunrise-run", time: "Early morning (time TBA)", title: "Sunrise run club: outdoor loop", category: "sunrise", programmeSlug: "outdoor-running" },
-  ],
-  midday: [
-    { key: "foundations", time: "Midday (time TBA)", title: "Foundations on-ramp", category: "class", programmeSlug: "foundations" },
-    { key: "open-gym", time: "Midday (time TBA)", title: "Open gym: athlete hours", category: "open-gym", programmeSlug: "open-gym" },
-    { key: "mobility", time: "Afternoon (time TBA)", title: "Stretch & mobility deck", category: "recovery", programmeSlug: "mobility-deck" },
-    { key: "ice-sauna", time: "Afternoon (time TBA)", title: "Ice bath + sauna circuit", category: "recovery", programmeSlug: "ice-sauna" },
-  ],
-  evening: [
-    { key: "evening-class", time: "Evening (time TBA)", title: "Evening session: planned group class", category: "evening", programmeSlug: "crossfit-group" },
-    { key: "evening-hyrox", time: "Evening (time TBA)", title: "HYROX-style evening stations", category: "evening", programmeSlug: "hyrox" },
-    { key: "evening-strength", time: "Evening (time TBA)", title: "Strength & conditioning", category: "evening", programmeSlug: "commercial-gym" },
-  ],
-};
-
-/** Small seeded PRNG (mulberry32): the week looks random but is identical on every build and render. */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const rand = seeded(20261106);
-const pick = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
-
-// Every day: a randomly chosen morning, midday and evening session, each kept with a different probability so the
-// days carry 2–4 sessions. Friday's evening is always Friday Night Lights.
-const timetable: TimetableSlot[] = DAYS.flatMap((day): TimetableSlot[] => {
-  const d = day.toLowerCase();
-  const picks: PoolSlot[] = [];
-  if (rand() < 0.85) picks.push(pick(SESSION_POOL.morning));
-  if (rand() < 0.7) picks.push(pick(SESSION_POOL.midday));
-  if (rand() < 0.45) picks.push(pick(SESSION_POOL.midday.filter((s) => !picks.includes(s))));
-  if (day === "Fri") picks.push({ key: "night-lights", time: "Evening (time TBA)", title: "Friday Night Lights (CrossFit-style)", category: "night", programmeSlug: "crossfit-group" });
-  else picks.push(pick(SESSION_POOL.evening));
-  if (picks.length < 2) picks.unshift(pick(SESSION_POOL.morning));
-  return picks.map(({ key, ...slot }) => ({ id: `${d}-${key}`, day, ...slot, capacity: null, status: "tba" }));
-});
+// PROPOSED week (2 Dec 2026, for the owner's sign-off): a fixed timetable inside the proposed staffed hours
+// (src/data/proposed.ts). Status stays "tba" so every card reads "Proposed" until the owner opens sessions in the admin.
+// Capacity is the proposed class size, shown as places (never spots left) before opening. Coach stays TBA.
+const C = PROPOSED_CAPACITY;
+const WEEK: [Weekday, string, string, TimetableSlot["category"], string, number][] = [
+  ["Mon", "6:00–7:00 AM", "CrossFit-style group class", "sunrise", "crossfit-group", C.group],
+  ["Mon", "7:15–8:00 AM", "Foundations on-ramp", "class", "foundations", C.foundations],
+  ["Mon", "5:00–6:00 PM", "HYROX-style stations: SkiErg & Rowing", "evening", "hyrox", C.station],
+  ["Mon", "6:30–7:30 PM", "CrossFit-style group class", "evening", "crossfit-group", C.group],
+  ["Tue", "6:00–7:00 AM", "HYROX-style stations: Sled Push & Sled Pull", "sunrise", "hyrox", C.station],
+  ["Tue", "5:30–6:15 PM", "Run club: outdoor loop", "evening", "outdoor-running", C.run],
+  ["Tue", "6:30–7:30 PM", "Strength & conditioning", "evening", "commercial-gym", C.group],
+  ["Wed", "6:00–7:00 AM", "CrossFit-style group class", "sunrise", "crossfit-group", C.group],
+  ["Wed", "7:15–8:00 AM", "Foundations on-ramp", "class", "foundations", C.foundations],
+  ["Wed", "5:00–6:00 PM", "HYROX-style stations: Burpee Broad Jumps & Wall Balls", "evening", "hyrox", C.station],
+  ["Wed", "6:30–7:30 PM", "CrossFit-style group class", "evening", "crossfit-group", C.group],
+  ["Thu", "6:00–7:00 AM", "HYROX-style stations: Farmer's Carry & Sandbag Lunges", "sunrise", "hyrox", C.station],
+  ["Thu", "5:30–6:15 PM", "Run club: outdoor loop", "evening", "outdoor-running", C.run],
+  ["Thu", "6:30–7:30 PM", "Strength & conditioning", "evening", "commercial-gym", C.group],
+  ["Fri", "6:00–7:00 AM", "CrossFit-style group class", "sunrise", "crossfit-group", C.group],
+  ["Fri", "5:00–5:45 PM", "Foundations on-ramp", "class", "foundations", C.foundations],
+  ["Fri", "7:00–8:00 PM", "Friday Night Lights (CrossFit-style)", "night", "crossfit-group", C.group],
+  ["Sat", "7:00–8:00 AM", "HYROX-style simulation: all 8 stations", "sunrise", "hyrox", C.simulation],
+  ["Sat", "8:30–9:30 AM", "CrossFit-style group class", "class", "crossfit-group", C.group],
+  ["Sat", "10:00–10:45 AM", "Foundations on-ramp", "class", "foundations", C.foundations],
+  ["Sun", "7:00–8:00 AM", "Run club: outdoor loop", "sunrise", "outdoor-running", C.run],
+  ["Sun", "8:30–9:30 AM", "HYROX-style stations: open practice", "class", "hyrox", C.station],
+  ["Sun", "10:00–10:45 AM", "Stretch & mobility deck", "recovery", "mobility-deck", C.mobility],
+];
+const timetable: TimetableSlot[] = WEEK.map(([day, time, title, category, programmeSlug, capacity], i) => ({
+  id: `${day.toLowerCase()}-${i + 1}`, day, time, title, category, programmeSlug, capacity, status: "tba",
+}));
 
 const dayRhythm = [
   { id: "morning", title: "Morning classes", body: "Sunrise sessions before the heat." },
@@ -256,8 +241,8 @@ const pricingGroups: PriceGroup[] = [
   group("camps", "camps-pricing", "Training camps & premium experiences", "travellers", "phase-2", [
     ["camp-day-workshop", "Day Workshop or Clinic", 3500, 6000, { unit: "per person", usd: "≈ US$60–$105", badge: "Single day", description: "Phase 2 HYROX-style clinic or technique-workshop concept; inquiry only.", features: ["Session plan confirmed before booking", "Facilitator to be confirmed", "Any assessment is included only if confirmed"] }],
     ["camp-weekend-training", "Weekend Camp · Training Only", 7500, 12000, { unit: "per person", usd: "≈ US$130–$205", badge: "2 days · 1 night", description: "Phase 2 training-only camp concept; inquiry only.", features: ["Training format to be confirmed", "Facilitator to be confirmed", "Accommodation not included"] }],
-    ["camp-weekend-all-inclusive", "Weekend Camp · All-Inclusive", 18000, 35000, { unit: "per person", usd: "≈ US$310–$600", badge: "2 days · 1 night", featured: true, description: "Phase 2 training, stay and meal concept; inquiry only.", features: ["Training format to be confirmed", "Accommodation property to be confirmed", "Meal provider and inclusions to be confirmed"] }],
-    ["camp-week-immersive", "Five-Day Immersive", 60000, 120000, { unit: "per person", usd: "≈ US$1,035–$2,070", badge: "5 days", description: "Phase 2 five-day concept; pricing varies with confirmed accommodation and inclusions.", features: ["Training format to be confirmed", "Recovery access to be confirmed", "Facilitator and final inclusions to be confirmed"] }],
+    ["camp-weekend-all-inclusive", "Weekend Camp · All-Inclusive", 18000, 35000, { unit: "per person", usd: "≈ US$310–$600", badge: "2 days · 1 night", featured: true, description: "Phase 2 training, stay and meal concept; inquiry only.", features: ["Training format to be confirmed", "Stay at Villa Del Rey, our partner stay", "Meal provider and inclusions to be confirmed"] }],
+    ["camp-week-immersive", "Five-Day Immersive", 60000, 120000, { unit: "per person", usd: "≈ US$1,035–$2,070", badge: "5 days", description: "Phase 2 five-day concept; pricing varies with confirmed accommodation and inclusions.", features: ["Training format to be confirmed", "Stay at Villa Del Rey available, with the partner shuttle", "Facilitator and final inclusions to be confirmed"] }],
   ], "Book 60+ days ahead for a 20% early-booking discount. Inquiry only."),
   group("corporate", "corporate", "Corporate bookings", "both", "at-launch", [
     ["corporate-groups", "Corporate & Team Bookings", null, null, { description: "Team-building experiences, group training rates and wellness off-sites with customized programming." }],
@@ -273,7 +258,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     openingDate: "",
     contact: {
       addressLines: ["Capitol Complex, Pili, 4418", "Camarines Sur"], phoneDisplay: "0918-905-1234", phoneE164: "+639189051234",
-      email: "basecampcamsur@gmail.com", hours: "Opening hours to be announced", mapsQuery: "13.5961519,123.2456914", googleReviewsUrl: "",
+      email: "basecampcamsur@gmail.com", hours: PROPOSED_HOURS_SUMMARY, mapsQuery: "13.5961519,123.2456914", googleReviewsUrl: "",
     },
     socials: [
       { platform: "Instagram", url: "https://www.instagram.com/basecampcamsur/", handle: "@basecampcamsur" },
@@ -450,7 +435,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { id: "lake-loop", title: "The Lake Loop", description: "Our signature loop run around the lake.", when: "Details at launch", availability: planned },
       { id: "camsur-crucible", title: "CamSur Crucible", description: "Our signature benchmark challenge.", when: "Details at launch", availability: planned },
       { id: "sunrise-strength", title: "Sunrise Strength", description: "Strength work at first light, before the heat.", when: "Early mornings", availability: planned },
-      { id: "night-games", title: "Night Games", description: "HYROX-style competition under lights, with leaderboards.", when: "Weekly, after dark", availability: planned },
+      { id: "night-games", title: "Night Games", description: "HYROX-style competition under lights, with leaderboards.", when: "Monthly, after dark (proposed)", availability: planned },
     ],
     assessment: {
       availability: planned,
@@ -520,7 +505,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     recurring: [
       { id: "leaderboards", title: "Daily Leaderboards", cadence: "Daily", night: false, availability: planned, description: "Overall, age-group, weight-class, and change-over-time rankings." },
       { id: "time-trials", title: "Weekly Time Trials", cadence: "Weekly", night: false, availability: planned, description: "HYROX-style stations tested every week." },
-      { id: "night-games", title: "Night Games (HYROX-style)", cadence: "Weekly", night: true, availability: planned, description: "Competitive events under lights, team competitions with spectators and leaderboards." },
+      { id: "night-games", title: "Night Games (HYROX-style)", cadence: "Monthly", night: true, availability: planned, description: "Competitive events under lights, team competitions with spectators and leaderboards." },
       { id: "friday-night-lights", title: "Friday Night Lights (CrossFit-style)", cadence: "Weekly", night: true, availability: planned, description: "Our signature weekly event with scaled divisions and a social gathering afterward." },
       { id: "night-runs", title: "Night Runs", cadence: "Weekly", night: true, availability: planned, description: "Headlamp trail runs under the stars and illuminated lake loops." },
       { id: "partner-challenges", title: "Partner Challenges", cadence: "Regular", night: false, availability: planned, description: "Two-person team workouts with a random or chosen partner." },
@@ -528,8 +513,13 @@ export const DEFAULT_CONTENT: SiteContent = {
       { id: "team-challenges", title: "3-Hour Team Challenges", cadence: "Quarterly", night: false, availability: planned, description: "Endurance relays of running, rowing, lifting, and skills, fundraising for local community projects." },
     ],
     events: [
-      { id: "founders-workout", title: "Founders Workout", kind: "launch", date: "", dateLabel: "Opening day: date to be announced", availability: planned, description: "The first workout at BaseCamp, for early members.", ctaHref: "/membership/founding" },
-      { id: "community-dinner", title: "Community Dinner", kind: "launch", date: "", dateLabel: "Opening day: date to be announced", availability: planned, description: "Celebrate opening with the BaseCamp community.", ctaHref: "/contact" },
+      // Dates below are PROPOSED (2 Dec 2026, for the owner's sign-off; src/data/proposed.ts has the opening day).
+      { id: "founders-workout", title: "Founders Workout + open house", kind: "launch", date: "", dateLabel: "Proposed: Sat 6 Mar 2027, 7:00 AM", availability: planned, description: "Opening day. The first coached workout for founding members, then an open house with zone tours for everyone until noon. Free.", ctaHref: "/membership/founding" },
+      { id: "community-dinner", title: "Community Dinner", kind: "launch", date: "", dateLabel: "Proposed: Sat 6 Mar 2027, 6:00 PM", availability: planned, description: "Opening night with the BaseCamp community. Free for founding members; places for guests by request.", ctaHref: "/contact?interest=events" },
+      { id: "friday-night-lights", title: "Friday Night Lights (CrossFit-style)", kind: "community", date: "", dateLabel: "Proposed: every Friday from 12 Mar 2027, 7:00–8:00 PM", availability: planned, description: "A scaled team workout under lights, then a social hour. Up to 16 athletes. Members free; non-members use a ₱650 day pass.", ctaHref: "/schedule/timetable" },
+      { id: "opening-race", title: "BaseCamp Opening Race (HYROX-style simulation)", kind: "competition", date: "", dateLabel: "Proposed: Sat 27 Mar 2027, 7:00 AM", availability: planned, description: "8 × 1 km runs and 8 stations, raced in heats of 20. Includes timing, a leaderboard and a sauna and ice-bath session after. Members free; non-members ₱800, the weekend day pass.", ctaHref: "/contact?interest=events" },
+      { id: "monthly-time-trial", title: "Monthly time trial", kind: "competition", date: "", dateLabel: "Proposed: first Sunday monthly from 4 Apr 2027, 7:00 AM", availability: planned, description: "A timed HYROX-style benchmark you repeat each month to track progress. Up to 20 athletes. Members free; non-members ₱800.", ctaHref: "/contact?interest=events" },
+      { id: "night-games", title: "Night Games (HYROX-style)", kind: "competition", date: "", dateLabel: "Proposed: last Saturday monthly from 24 Apr 2027, 6:00 PM", availability: planned, description: "Team relays under lights with spectators and a leaderboard. Teams of 2 to 4. Members free; non-members ₱800.", ctaHref: "/contact?interest=events" },
       { id: "skill-clinics", title: "Skill Clinics", kind: "workshop", date: "", dateLabel: "Regular: dates to be announced", availability: "phase-2", description: "Technique workshops and HYROX-style clinics.", ctaHref: "/contact?interest=day-clinic" },
       { id: "nutrition-seminars", title: "Nutrition Seminars", kind: "workshop", date: "", dateLabel: "Regular: dates to be announced", availability: planned, description: "Performance nutrition, Filipino-food style.", ctaHref: "/contact?interest=events" },
       { id: "community-comps", title: "Community Comps", kind: "competition", date: "", dateLabel: "Regular: dates to be announced", availability: planned, description: "Regular competitions building local engagement.", ctaHref: "/contact?interest=events" },

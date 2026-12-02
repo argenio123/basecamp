@@ -35,7 +35,7 @@ export default async function JsonLd() {
     telephone: settings.contact.phoneE164 || undefined,
     email: settings.contact.email || undefined,
     address: { "@type": "PostalAddress", ...POSTAL_ADDRESS },
-    // Opening hours are added once the owner sets them (settings.contact.hours is still "to be announced").
+    // Opening hours are added once the owner confirms them (settings.contact.hours holds PROPOSED hours, src/data/proposed.ts).
     geo: geoFrom(settings.contact.mapsQuery),
     hasMap: settings.contact.mapsQuery ? directionsUrl(settings.contact.mapsQuery) : undefined,
     priceRange: prices.length ? `${php(Math.min(...prices))}–${php(Math.max(...prices))}` : undefined,

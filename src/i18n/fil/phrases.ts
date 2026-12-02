@@ -12,6 +12,7 @@ import { PHRASES_MEMBERSHIP } from "./phrases/membership";
 import { PHRASES_SCHEDULE } from "./phrases/schedule";
 import { PHRASES_VISIT_ABOUT } from "./phrases/visit-about";
 import { PHRASES_SHARED } from "./phrases/shared";
+import { PHRASES_PROPOSED } from "./phrases/proposed";
 
 export const FIL_PHRASES: Readonly<Record<string, string>> = {
   // ---------- / (home) ----------
@@ -160,4 +161,5 @@ export const FIL_PHRASES: Readonly<Record<string, string>> = {
   ...PHRASES_SCHEDULE,
   ...PHRASES_VISIT_ABOUT,
   ...PHRASES_SHARED,
+  ...PHRASES_PROPOSED,
 };

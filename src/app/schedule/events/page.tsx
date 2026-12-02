@@ -25,7 +25,7 @@ export default async function ScheduleEventsPage() {
   return (
     <DetailTemplate
       path="/schedule/events"
-      hero={<PageHero variant="compact" title={t("Race the floor. Events start when we open.")} intro={t("Planned weekly competitions and leaderboards. Dates are announced before opening.")} image="/images/schedule/generated/gym-competition-night.webp" imageAlt={t("Athletes racing weighted sleds during a gym competition")} />}
+      hero={<PageHero variant="compact" title={t("Race the floor. Events start when we open.")} intro={t("Proposed dates from the proposed opening day, Saturday 6 March 2027: an opening race, Friday Night Lights and monthly Night Games.")} image="/images/schedule/generated/gym-competition-night.webp" imageAlt={t("Athletes racing weighted sleds during a gym competition")} />}
       glance={{ summary: t("Race the floor.\nChase your best.\nEvents start when we open."), statement: true }}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}
     >
@@ -48,8 +48,8 @@ export default async function ScheduleEventsPage() {
       <section className="section sd-ev sd-ev-dark" id="events" aria-labelledby="events-title">
         <div className="shell">
           <div className="sd-tt-head" data-reveal>
-            <div><p className="sd-tt-eyebrow">{t("Event calendar")}</p><h2 id="events-title">{t("The first programme, published honestly.")}</h2></div>
-            <p>{t("These formats are approved for the launch programme. Every date remains clearly marked to be announced until the opening calendar is signed off.")}</p>
+            <div><p className="sd-tt-eyebrow">{t("Proposed dates")}</p><h2 id="events-title">{t("The first programme, published honestly.")}</h2></div>
+            <p>{t("Every date, time and entry price below is proposed for the owner's sign-off. Members enter free; non-members pay the day-pass price.")}</p>
           </div>
           <ul className="sd-ev-rows" data-reveal="stagger">
             {s.events.map((event, index) => <EventRow event={event} index={index} key={event.id} />)}

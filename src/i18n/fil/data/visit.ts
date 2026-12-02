@@ -31,7 +31,7 @@ export const GETTING_THERE: Localized<typeof EN.GETTING_THERE> = {
     { title: "Flights papuntang Naga o Legazpi", body: "May mga airline na lumilipad sa parehong airport." },
     { title: "Car rental", body: "Mga serbisyo ng car rental." },
     { title: "Van transfers", body: "Mga operator ng van transfer." },
-    { title: "Partner shuttle", body: "Iaanunsyo pa ang provider at detalye ng booking.", ownerPending: true },
+    { title: "Villa Del Rey shuttle", body: "Shuttle sa pagitan ng Villa Del Rey, ang aming partner stay, at BaseCamp para sa mga camp guest. Kukumpirmahin ang oras kasama ng camp booking mo." },
   ] satisfies VisitItem[] as VisitItem[],
 };
 
@@ -196,7 +196,7 @@ export const TRIP_COST: Localized<typeof EN.TRIP_COST> = {
     { id: "flights", title: "Flights papuntang Naga o Legazpi", note: "Depende sa airline at petsa ng biyahe." },
     { id: "transfer", title: "Airport transfer papuntang Pili", note: "Car rental o van transfer." },
     { id: "local", title: "Paglibot sa Pili", note: "Lokal na transportasyon mula sa tinutuluyan mo papuntang BaseCamp." },
-    { id: "stay", title: "Tutuluyan", note: "Kasama sa all-inclusive na camp package." },
+    { id: "stay", title: "Tutuluyan", note: "Villa Del Rey, ang aming partner stay, kasama sa all-inclusive na camp package." },
     { id: "meals", title: "Pagkain", note: "Kasama sa all-inclusive na camp package." },
     { id: "training", title: "Training sa BaseCamp", note: "Drop-ins at day passes." },
     { id: "camps", title: "Mga camp package", note: "Training, at may tutuluyan at pagkain sa ilang package." },

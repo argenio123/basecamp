@@ -2,6 +2,7 @@
 // Filipino t() phrases for the visit-about pages/components (same rules as ../phrases.ts). One file per section so
 // sections can be localised in parallel without merge conflicts.
 export const PHRASES_VISIT_ABOUT: Readonly<Record<string, string>> = {
+  "Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.": "May sariling oras ang bawat zone. Panukala ang mga ito mula sa opening day para sa pag-apruba ng may-ari; kukumpirmahin ang huling oras bago magbukas.",
   "Training camps, first-visit help, hybrid-race guides, group trips, and why Camarines Sur is built for training.":
     "Training camps, tulong sa unang bisita, hybrid-race guides, group trips, at kung bakit swak ang Camarines Sur para sa training.",
   "Independent hybrid-race preparation and travel checklists for Manila, Singapore, and Jakarta.":

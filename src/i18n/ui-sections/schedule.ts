@@ -13,7 +13,7 @@ const en = {
   timetable: {
     parts: { morning: "Morning", midday: "Midday", evening: "Evening", night: "Night" },
     weekdayShort: { Mon: "Mon", Tue: "Tue", Wed: "Wed", Thu: "Thu", Fri: "Fri", Sat: "Sat", Sun: "Sun" },
-    status: { open: "Open", full: "Full · Waitlist", invite: "Invite only", preview: "Preview", ended: "Ended" },
+    status: { open: "Open", full: "Full · Waitlist", invite: "Invite only", preview: "Proposed", ended: "Ended" },
     book: "Book",
     bookPrice: "Book · {price}",
     waitlist: "Waitlist",
@@ -35,7 +35,7 @@ const en = {
     eventsNone: "No events",
     eventsOne: "1 event",
     eventsMany: "{n} events",
-    preview: "Preview",
+    preview: "Proposed",
     weekOf: "Week of {range}",
     calendarView: "Calendar view",
     week: "Week",
@@ -61,7 +61,7 @@ const en = {
   booking: {
     services: { class: "Planned class or open gym", appointment: "Launch sauna or ice bath", camp: "Phase 2 camp inquiry", corporate: "Corporate / group inquiry" },
     serviceHint: {
-      class: "A planned class, sample timetable session or open gym; exact details TBC.",
+      class: "A class or open-gym session in the proposed week; times and places are proposed, coach TBA.",
       appointment: "Launch sauna or ice-bath access; hours and slots TBC.",
       camp: "Phase 2 day clinics, weekend camps and longer immersives; inquiry only.",
       corporate: "Planned team and private-group formats; details TBC.",
@@ -78,7 +78,7 @@ const en = {
       "Recovery bundle": "Recovery bundle",
     } as Record<string, string>,
     groupClasses: "Planned classes",
-    groupSessions: "Sample timetable sessions",
+    groupSessions: "Proposed timetable sessions",
     groupAppointments: "Launch recovery",
     groupCamps: "Phase 2 camps & packages",
     doneTitle: "Request received.",
@@ -144,7 +144,7 @@ const fil: ScheduleUi = {
   timetable: {
     parts: { morning: "Umaga", midday: "Tanghali", evening: "Hapon", night: "Gabi" },
     weekdayShort: { Mon: "Lun", Tue: "Mar", Wed: "Miy", Thu: "Huw", Fri: "Biy", Sat: "Sab", Sun: "Lin" },
-    status: { open: "Bukas", full: "Puno · Waitlist", invite: "Imbitasyon lang", preview: "Preview", ended: "Tapos na" },
+    status: { open: "Bukas", full: "Puno · Waitlist", invite: "Imbitasyon lang", preview: "Panukala", ended: "Tapos na" },
     book: "Mag-book",
     bookPrice: "Mag-book · {price}",
     waitlist: "Waitlist",
@@ -166,7 +166,7 @@ const fil: ScheduleUi = {
     eventsNone: "Walang session",
     eventsOne: "1 session",
     eventsMany: "{n} session",
-    preview: "Preview",
+    preview: "Panukala",
     weekOf: "Linggo ng {range}",
     calendarView: "View ng calendar",
     week: "Linggo",
@@ -192,7 +192,7 @@ const fil: ScheduleUi = {
   booking: {
     services: { class: "Planned class o open gym", appointment: "Launch sauna o ice bath", camp: "Phase 2 camp inquiry", corporate: "Corporate / group inquiry" },
     serviceHint: {
-      class: "Planned class, sample timetable session, o open gym; TBC pa ang eksaktong detalye.",
+      class: "Class o open-gym session sa panukalang linggo; panukala ang oras at slots, TBA ang coach.",
       appointment: "Launch sauna o ice-bath access; TBC pa ang oras at slots.",
       camp: "Phase 2 day clinics, weekend camps, at mas mahahabang immersive; inquiry only.",
       corporate: "Nakaplanong team at private-group formats; TBC pa ang detalye.",
@@ -209,7 +209,7 @@ const fil: ScheduleUi = {
       "Recovery bundle": "Recovery bundle",
     },
     groupClasses: "Mga planned class",
-    groupSessions: "Mga sample timetable session",
+    groupSessions: "Mga session sa panukalang timetable",
     groupAppointments: "Launch recovery",
     groupCamps: "Phase 2 camps at packages",
     doneTitle: "Natanggap na ang request mo.",

@@ -3,6 +3,7 @@ import { DetailTemplate } from "@/components/nav/PageTemplates";
 import { ChecklistSection, RowsSection, TileSection } from "@/components/sections/InfoSections";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
+import { PROPOSED_ACCESS_HOURS, PROPOSED_AGES } from "@/data/proposed";
 import { getSiteContent } from "@/content/get";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
@@ -47,11 +48,12 @@ export default async function FirstVisitPage() {
         t("A change of clothes if you plan to shower"),
       ]} />
 
-      <RowsSection id="to-confirm" eyebrow={t("Still to be confirmed")} title={t("Set before opening.")} intro={t("The BaseCamp team sets these details and publishes them here before opening.")} pendingLabel={tbc} rows={[
-        { label: t("Opening hours"), value: c.settings.contact.hours || undefined, pending: !c.settings.contact.hours },
-        { label: t("Minimum age"), value: t("The youngest age allowed to train, and the rules for under-18s."), pending: true },
-        { label: t("Parking"), value: t("Where to park inside the Capitol Complex."), pending: true },
-        { label: t("Free first class or trial"), value: t("Whether a first class or trial day is offered, and for whom."), pending: true },
+      <RowsSection id="to-confirm" eyebrow={t("Proposed before opening")} title={t("Hours, ages and what is still open.")} intro={t("Hours and ages are proposed for the owner's sign-off. Parking and any free first class are still to be confirmed.")} pendingLabel={t("Proposed")} rows={[
+        { label: t("Opening hours"), value: t(PROPOSED_ACCESS_HOURS.openGym), pending: true },
+        { label: t("Coach on the floor"), value: t(PROPOSED_ACCESS_HOURS.staffed), pending: true },
+        { label: t("Minimum age"), value: `${t(PROPOSED_AGES.training)} ${t(PROPOSED_AGES.recovery)}`, pending: true },
+        { label: t("Parking"), value: `${tbc}: ${t("where to park inside the Capitol Complex.")}` },
+        { label: t("Free first class or trial"), value: `${tbc}: ${t("whether a first class or trial day is offered, and for whom.")}` },
         { label: t("Health and recovery"), value: c.recovery.disclaimer },
       ]} />
     </DetailTemplate>

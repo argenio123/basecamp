@@ -8,6 +8,7 @@ import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
 import { formatPhp } from "@/content/format";
 import { getSiteContent } from "@/content/get";
+import { PROPOSED_ACCESS_HOURS, PROPOSED_AGES, PROPOSED_RECOVERY, PROPOSED_SAFETY_STAFF } from "@/data/proposed";
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
@@ -73,15 +74,18 @@ export default async function FacilitiesRecoveryPage() {
         t("Drink water before and after, and get out straight away if you feel dizzy, faint or numb."),
         t("Tell a team member at once if you or anyone near you feels unwell."),
         t("Stop the session, alert a team member and call emergency services when symptoms are severe or do not settle."),
+        `${t(PROPOSED_SAFETY_STAFF)} (${t("Proposed")})`,
       ]}>
         <p className="ib-note">{c.recovery.disclaimer}</p>
       </ChecklistSection>
       {/* Starter contrast circuit (benchmark report): general guidance with typical industry temperature ranges, not
           BaseCamp equipment settings. Those stay "to be confirmed" below, and staff confirm them on the day. */}
       <TileSection id="contrast-circuit" eyebrow={CONTRAST_CIRCUIT.eyebrow} title={CONTRAST_CIRCUIT.title} intro={CONTRAST_CIRCUIT.intro} items={CONTRAST_CIRCUIT.steps} />
-      <RowsSection id="recovery-rules" eyebrow={t("Recovery rules")} title={t("Set before opening.")} pendingLabel={t("To be confirmed")} rows={[
-        { label: t("Online booking age"), value: t("You must be 18 or older to request and pay online. Participation rules for under-18s are still to be confirmed.") },
-        { label: t("Session limits"), value: t("Time limits and water and air temperatures for each session."), pending: true },
+      <RowsSection id="recovery-rules" eyebrow={t("Recovery rules")} title={t("BaseCamp's proposed settings.")} intro={t("Proposed for the owner's sign-off. Staff confirm the settings on the day.")} pendingLabel={t("Proposed")} rows={[
+        { label: t("Minimum age"), value: t(PROPOSED_AGES.recovery), pending: true },
+        { label: t("Recovery hours"), value: t(PROPOSED_ACCESS_HOURS.recovery), pending: true },
+        ...PROPOSED_RECOVERY.map((r) => ({ label: t(r.label), value: t(r.value), pending: true })),
+        { label: t("Online booking age"), value: t("You must be 18 or older to request and pay online.") },
       ]} />
     </DetailTemplate>
   );

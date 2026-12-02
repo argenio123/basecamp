@@ -63,7 +63,7 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
         <div className="shell">
           <div className="pr-dev-statement">
             <p className="pr-dev-statement-text" data-reveal="stagger">{detail ? detail.statement.map((line) => <span key={line}>{line}</span>) : style.description}</p>
-            {/* Duration · level · intensity (src/data/workout-types.ts); the length is the planned one until booking opens. */}
+            {/* Duration · level · intensity (src/data/workout-types.ts); the 45–60 minute length is confirmed (owner, 2 Dec 2026). */}
             <dl className="pr-dev-specs" data-reveal data-reveal-delay="short">
               <div><dt>{t("Length")}</dt><dd>{style.duration}</dd></div>
               <div><dt>{t("Level")}</dt><dd>{style.level}</dd></div>

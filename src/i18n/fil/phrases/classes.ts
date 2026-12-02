@@ -49,10 +49,10 @@ export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   // ---------- /classes "Station classes at a glance" (StationGuide.tsx) + class-page specs line ----------
   "Station classes at a glance": "Mga station class sa isang tingin",
   "Pick your station.": "Piliin ang station mo.",
-  "Station classes are planned; final formats, coaches, loads and times are TBC. Listed intensity is Moderate → High or High.":
-    "Nakaplano ang station classes; TBC pa ang final format, coach, load at oras. Ang nakalistang intensity ay Katamtaman → Mataas o Mataas.",
-  "Lengths are planned; the final length of each class is shown before booking opens.":
-    "Nakaplano pa lang ang haba; ipapakita ang huling haba ng bawat class bago magbukas ang booking.",
+  "Each station class runs 45–60 minutes, with proposed times on the timetable. Coaches and loads are TBC. Listed intensity is Moderate → High or High.":
+    "Tumatagal nang 45–60 minuto ang bawat station class, at nasa timetable ang panukalang oras. TBC pa ang coach at load. Ang nakalistang intensity ay Katamtaman → Mataas o Mataas.",
+  "Every station class runs 45–60 minutes.":
+    "Tumatagal nang 45–60 minuto ang bawat station class.",
   "Station": "Station",
   "Format": "Format",
   "Length": "Haba",

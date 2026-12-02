@@ -7,6 +7,7 @@ import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
 import { ImageLabel, imageKind, labelledImageAlt } from "@/components/ui/AiImageLabel";
 import { getSiteContent } from "@/content/get";
+import { PROPOSED_ACCESS_HOURS, PROPOSED_OPENING_LABEL } from "@/data/proposed";
 import { alternatesFor } from "@/i18n/paths";
 import { getLocale, getUi, localHref, t } from "@/i18n/server";
 
@@ -41,9 +42,9 @@ export default async function SchedulePage() {
 
   // Hours by zone (CorePower / YMCA pattern): one schedule per kind of access, each with where it continues.
   const zones = [
-    { id: "classes", label: t("Planned group classes"), title: t("Sample class timetable"), hours: phase === "live" ? t("See the timetable") : t("Times and coaches TBC"), items: [t("Planned morning and evening sessions"), t("Friday Night Lights concept")], link: { href: localHref("/schedule/timetable"), label: t("View the sample timetable") } },
-    { id: "open-gym", label: t("Open gym"), title: t("Planned athlete hours"), hours: phase === "live" ? hours : t("Hours to be confirmed"), items: [t("Self-directed training"), t("Access windows TBC")], link: { href: localHref("/membership/price-guide#open-gym"), label: t("Open-gym passes") } },
-    { id: "recovery", label: t("Launch recovery"), title: t("Sauna & ice bath"), hours: phase === "live" ? hours : t("Hours to be confirmed"), items: [t("Sauna and ice bath planned for launch"), t("Access and booking times TBC")], link: { href: localHref("/schedule/book?service=appointment"), label: t("Send a recovery request") } },
+    { id: "classes", label: t("Coached classes"), title: t("Proposed class timetable"), hours: phase === "live" ? t("See the timetable") : t(PROPOSED_ACCESS_HOURS.staffed), items: [t("23 proposed sessions a week, 45–60 minutes each"), t("Friday Night Lights every Friday at 7:00 PM")], link: { href: localHref("/schedule/timetable"), label: t("View the proposed timetable") } },
+    { id: "open-gym", label: t("Open gym"), title: t("Proposed open-gym hours"), hours: phase === "live" ? hours : t(PROPOSED_ACCESS_HOURS.openGym), items: [t("Self-directed training"), t("Outdoor zone and running loop: daily 5:00 AM–6:30 PM")], link: { href: localHref("/membership/price-guide#open-gym"), label: t("Open-gym passes") } },
+    { id: "recovery", label: t("Launch recovery"), title: t("Sauna & ice bath"), hours: phase === "live" ? hours : t(PROPOSED_ACCESS_HOURS.recovery), items: [t("Sauna and ice bath at launch"), t("45-minute booked slots (proposed)")], link: { href: localHref("/schedule/book?service=appointment"), label: t("Send a recovery request") } },
   ];
 
   return (
@@ -51,9 +52,9 @@ export default async function SchedulePage() {
       path="/schedule"
       quote={false}
       cards={false}
-      hero={<PageHero variant="compact" title={t("Preview the planned week.")} intro={t("Sample sessions only. Exact class formats, coaches, hours and times remain TBC before opening.")} image="/images/programs/generated/personal-coaching.webp" imageAlt={t("Coach supporting an athlete during a training session")} imagePosition="35% 30%" />}
+      hero={<PageHero variant="compact" title={t("The proposed week.")} intro={`${t(PROPOSED_OPENING_LABEL)}. ${t("Hours, class times and places below are proposed for the owner's sign-off; coaches are announced before opening.")}`} image="/images/programs/generated/personal-coaching.webp" imageAlt={t("Coach supporting an athlete during a training session")} imagePosition="35% 30%" />}
       glance={{
-        summary: t("Sample week.\nPlanned access windows.\nExact details TBC."),
+        summary: t("Proposed hours.\nProposed class times.\nCoaches TBA."),
         statement: true,
       }}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}
@@ -61,7 +62,7 @@ export default async function SchedulePage() {
       <section className="section" id="hours">
         <div className="shell">
           <div className="section-heading split-heading light-split" data-reveal>
-            <div><p className="eyebrow">{t("Hours by zone")}</p><h2>{t("When each space is open.")}</h2></div>
+            <div><p className="eyebrow">{t("Proposed hours")}</p><h2>{t("When each space is open.")}</h2></div>
             <p>{t("Each zone keeps its own hours.")}</p>
           </div>
           <ul className="sd-hours" data-reveal="stagger">

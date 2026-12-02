@@ -35,7 +35,7 @@ export const GETTING_THERE = {
     { title: "Flights to Naga or Legazpi", body: "Airlines fly to both airports." },
     { title: "Car rental", body: "Car rental services.", transfer: true },
     { title: "Van transfers", body: "Van transfer operators.", transfer: true },
-    { title: "Partner shuttle", body: "Shuttle provider and booking details to be announced.", ownerPending: true, transfer: true },
+    { title: "Villa Del Rey shuttle", body: "Shuttle between Villa Del Rey, our partner stay, and BaseCamp for camp guests. Times are confirmed with your camp booking.", transfer: true },
   ] satisfies VisitItem[] as VisitItem[],
 };
 
@@ -212,7 +212,7 @@ export const TRIP_COST = {
     { id: "flights", title: "Flights to Naga or Legazpi", note: "Depends on the airline and travel date." },
     { id: "transfer", title: "Airport transfer to Pili", note: "Car rental or van transfer." },
     { id: "local", title: "Getting around Pili", note: "Local transport between your stay and BaseCamp." },
-    { id: "stay", title: "Accommodation", note: "Included in the all-inclusive camp package." },
+    { id: "stay", title: "Accommodation", note: "Villa Del Rey, our partner stay, included in the all-inclusive camp package." },
     { id: "meals", title: "Meals", note: "Included in the all-inclusive camp package." },
     { id: "training", title: "Training at BaseCamp", note: "Drop-ins and day passes." },
     { id: "camps", title: "Camp packages", note: "Training, with stay and meals in some packages." },

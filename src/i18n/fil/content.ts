@@ -7,26 +7,22 @@ import { FEATURED_PROGRAMMES } from "./data/featured-programmes";
 
 export type DeepPartial<T> = T extends (infer U)[] ? DeepPartial<U>[] : T extends object ? { [K in keyof T]?: DeepPartial<T[K]> } : T;
 
-// ---------- timetable (generated from a seeded pool in defaults.ts, so translated by English title/time) ----------
+// ---------- timetable (the proposed week in defaults.ts, translated by English title; times stay as written) ----------
 const SLOT_TITLE: Record<string, string> = {
-  "Sunrise session: planned group class": "Madaling-araw na session: nakaplanong group class",
-  "Sunrise HYROX-style stations": "HYROX-style stations sa madaling-araw",
-  "Sunrise run club: outdoor loop": "Run club sa madaling-araw: outdoor loop",
+  "CrossFit-style group class": "CrossFit-style na group class",
   "Foundations on-ramp": "Foundations on-ramp para sa baguhan",
-  "Open gym: athlete hours": "Open gym: oras ng mga atleta",
-  "Stretch & mobility deck": "Stretch at mobility deck",
-  "Ice bath + sauna circuit": "Ice bath + sauna circuit",
-  "Evening session: planned group class": "Panggabing session: nakaplanong group class",
-  "HYROX-style evening stations": "HYROX-style stations sa gabi",
+  "HYROX-style stations: SkiErg & Rowing": "HYROX-style stations: SkiErg at Rowing",
+  "HYROX-style stations: Sled Push & Sled Pull": "HYROX-style stations: Sled Push at Sled Pull",
+  "HYROX-style stations: Burpee Broad Jumps & Wall Balls": "HYROX-style stations: Burpee Broad Jumps at Wall Balls",
+  "HYROX-style stations: Farmer's Carry & Sandbag Lunges": "HYROX-style stations: Farmer's Carry at Sandbag Lunges",
+  "HYROX-style simulation: all 8 stations": "HYROX-style simulation: lahat ng 8 station",
+  "HYROX-style stations: open practice": "HYROX-style stations: open practice",
+  "Run club: outdoor loop": "Run club: outdoor loop",
   "Strength & conditioning": "Strength at conditioning",
+  "Stretch & mobility deck": "Stretch at mobility deck",
   "Friday Night Lights (CrossFit-style)": "Friday Night Lights (CrossFit-style)",
 };
-const SLOT_TIME: Record<string, string> = {
-  "Early morning (time TBA)": "Madaling-araw (oras: TBA)",
-  "Midday (time TBA)": "Tanghali (oras: TBA)",
-  "Afternoon (time TBA)": "Hapon (oras: TBA)",
-  "Evening (time TBA)": "Gabi (oras: TBA)",
-};
+const SLOT_TIME: Record<string, string> = {};
 const timetable = DEFAULT_CONTENT.schedule.timetable.map(({ id, title, time }) => ({
   id, title: SLOT_TITLE[title] ?? title, time: SLOT_TIME[time] ?? time,
 }));
@@ -63,7 +59,7 @@ const O = {
 export const filContent: DeepPartial<SiteContent> = {
   // ---------- settings ----------
   settings: {
-    contact: { hours: "Iaanunsyo pa ang oras ng operasyon" },
+    contact: { hours: "Panukalang oras: Lun–Biy 5:00 AM–10:00 PM · Sab–Lin 6:00 AM–8:00 PM" },
     founding: {
       title: "Founding members",
       summary: "Limitado sa unang 100 founding member: 30% off sa unang anim na buwan mo.",
@@ -327,7 +323,7 @@ export const filContent: DeepPartial<SiteContent> = {
       { id: "lake-loop", description: "Ang signature loop run namin paikot sa lawa.", when: "Detalye sa launch" },
       { id: "camsur-crucible", description: "Ang signature benchmark challenge namin.", when: "Detalye sa launch" },
       { id: "sunrise-strength", description: "Strength work sa unang liwanag, bago uminit.", when: "Madaling-araw" },
-      { id: "night-games", description: "HYROX-style na kompetisyon sa ilalim ng ilaw, may leaderboards.", when: "Lingguhan, pagsapit ng dilim" },
+      { id: "night-games", description: "HYROX-style na kompetisyon sa ilalim ng ilaw, may leaderboards.", when: "Buwanan, pagsapit ng dilim (panukala)" },
     ],
     assessment: {
       promise: "Nakaplano: baseline testing pagdating at ang parehong measurements bago ka umalis.",
@@ -445,8 +441,8 @@ export const filContent: DeepPartial<SiteContent> = {
         items: [
           { id: "camp-day-workshop", name: "Day Workshop o Clinic", unit: "bawat tao", badge: "Isang araw", description: "Phase 2 HYROX-style clinic o technique-workshop concept; inquiry lang.", features: ["Kukumpirmahin ang session plan bago mag-book", "Kukumpirmahin pa ang facilitator", "Isasama lang ang assessment kung nakumpirma"] },
           { id: "camp-weekend-training", name: "Weekend Camp · Training Lang", unit: "bawat tao", badge: "2 araw · 1 gabi", description: "Phase 2 training-only camp concept; inquiry lang.", features: ["Kukumpirmahin pa ang training format", "Kukumpirmahin pa ang facilitator", "Hindi kasama ang tutuluyan"] },
-          { id: "camp-weekend-all-inclusive", name: "Weekend Camp · All-Inclusive", unit: "bawat tao", badge: "2 araw · 1 gabi", description: "Phase 2 training, stay at meal concept; inquiry lang.", features: ["Kukumpirmahin pa ang training format", "Kukumpirmahin pa ang accommodation property", "Kukumpirmahin pa ang meal provider at inclusions"] },
-          { id: "camp-week-immersive", name: "Limang Araw na Immersive", unit: "bawat tao", badge: "5 araw", description: "Phase 2 five-day concept; nag-iiba ang presyo ayon sa nakumpirmang accommodation at inclusions.", features: ["Kukumpirmahin pa ang training format", "Kukumpirmahin pa ang recovery access", "Kukumpirmahin pa ang facilitator at final inclusions"] },
+          { id: "camp-weekend-all-inclusive", name: "Weekend Camp · All-Inclusive", unit: "bawat tao", badge: "2 araw · 1 gabi", description: "Phase 2 training, stay at meal concept; inquiry lang.", features: ["Kukumpirmahin pa ang training format", "Tutuloy sa Villa Del Rey, ang aming partner stay", "Kukumpirmahin pa ang meal provider at inclusions"] },
+          { id: "camp-week-immersive", name: "Limang Araw na Immersive", unit: "bawat tao", badge: "5 araw", description: "Phase 2 five-day concept; nag-iiba ang presyo ayon sa nakumpirmang accommodation at inclusions.", features: ["Kukumpirmahin pa ang training format", "May stay sa Villa Del Rey, kasama ang partner shuttle", "Kukumpirmahin pa ang facilitator at final inclusions"] },
         ],
       },
       {
@@ -488,8 +484,12 @@ export const filContent: DeepPartial<SiteContent> = {
       { id: "team-challenges", title: "3-Hour Team Challenges", description: "Endurance relays ng running, rowing, lifting, at skills, para makalikom ng pondo para sa mga proyekto ng lokal na komunidad." },
     ],
     events: [
-      { id: "founders-workout", dateLabel: "Opening day: iaanunsyo pa ang petsa", description: "Ang kauna-unahang workout sa BaseCamp, para sa mga early member." },
-      { id: "community-dinner", title: "Community Dinner", dateLabel: "Opening day: iaanunsyo pa ang petsa", description: "Ipagdiwang ang pagbubukas kasama ang BaseCamp community." },
+      { id: "founders-workout", title: "Founders Workout + open house", dateLabel: "Panukala: Sab, Marso 6, 2027, 7:00 AM", description: "Opening day. Ang unang workout na may coach para sa founding members, saka open house na may tour sa mga zone para sa lahat hanggang tanghali. Libre." },
+      { id: "community-dinner", title: "Community Dinner", dateLabel: "Panukala: Sab, Marso 6, 2027, 6:00 PM", description: "Opening night kasama ang BaseCamp community. Libre para sa founding members; may slots para sa bisita kapag nag-request." },
+      { id: "friday-night-lights", title: "Friday Night Lights (CrossFit-style)", dateLabel: "Panukala: tuwing Biyernes mula Marso 12, 2027, 7:00–8:00 PM", description: "Scaled na team workout sa ilalim ng ilaw, saka social hour. Hanggang 16 na atleta. Libre sa members; ₱650 day pass para sa hindi member." },
+      { id: "opening-race", title: "BaseCamp Opening Race (HYROX-style simulation)", dateLabel: "Panukala: Sab, Marso 27, 2027, 7:00 AM", description: "8 × 1 km na takbo at 8 station, sa mga heat na tig-20. Kasama ang timing, leaderboard, at sauna at ice bath pagkatapos. Libre sa members; ₱800 sa hindi member, ang weekend day pass." },
+      { id: "monthly-time-trial", title: "Buwanang time trial", dateLabel: "Panukala: unang Linggo kada buwan mula Abril 4, 2027, 7:00 AM", description: "HYROX-style benchmark na may oras, inuulit kada buwan para makita ang progreso. Hanggang 20 atleta. Libre sa members; ₱800 sa hindi member." },
+      { id: "night-games", title: "Night Games (HYROX-style)", dateLabel: "Panukala: huling Sabado kada buwan mula Abril 24, 2027, 6:00 PM", description: "Team relays sa ilalim ng ilaw, may manonood at leaderboard. Team na 2 hanggang 4. Libre sa members; ₱800 sa hindi member." },
       { id: "skill-clinics", dateLabel: "Regular: iaanunsyo pa ang mga petsa", description: "Mga technique workshop at HYROX-style clinic." },
       { id: "nutrition-seminars", dateLabel: "Regular: iaanunsyo pa ang mga petsa", description: "Performance nutrition, sa istilong pagkaing Pinoy." },
       { id: "community-comps", dateLabel: "Regular: iaanunsyo pa ang mga petsa", description: "Regular na kompetisyon na nagpapalakas ng lokal na pakikilahok." },

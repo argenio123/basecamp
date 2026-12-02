@@ -5,7 +5,7 @@ import { localHref, t } from "@/i18n/server";
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
- * /classes "Station classes at a glance": one row per station class with its format, planned length, level and
+ * /classes "Station classes at a glance": one row per station class with its format, length, level and
  * intensity (src/data/workout-types.ts, translated in fil/data/workout-types.ts). On phones each row becomes a card.
  * Styles: pr-guide-* in src/styles/programs.css, on the shared sd-ev / sd-tt-head section and heading.
  */
@@ -17,11 +17,11 @@ export default function StationGuide({ stations }: { stations: readonly WorkoutT
       <div className="shell">
         <div className="sd-tt-head sd-tt-head-light" data-reveal>
           <div><p className="sd-tt-eyebrow">{t("Station classes at a glance")}</p><h2 id="station-guide-title">{t("Pick your station.")}</h2></div>
-          <p>{t("Station classes are planned; final formats, coaches, loads and times are TBC. Listed intensity is Moderate → High or High.")}</p>
+          <p>{t("Each station class runs 45–60 minutes, with proposed times on the timetable. Coaches and loads are TBC. Listed intensity is Moderate → High or High.")}</p>
         </div>
         <div className="pr-guide-table-wrap" data-reveal>
           <table className="pr-guide-table">
-            <caption>{t("Lengths are planned; the final length of each class is shown before booking opens.")}</caption>
+            <caption>{t("Every station class runs 45–60 minutes.")}</caption>
             <thead>
               <tr><th scope="col">{t("Station")}</th><th scope="col">{cols.format}</th><th scope="col">{cols.duration}</th><th scope="col">{cols.level}</th><th scope="col">{cols.intensity}</th></tr>
             </thead>

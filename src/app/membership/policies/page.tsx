@@ -5,6 +5,7 @@ import { RowsSection } from "@/components/sections/InfoSections";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
 import { getSiteContent } from "@/content/get";
+import { PROPOSED_AGES, PROPOSED_TERMS } from "@/data/proposed";
 import { alternatesFor } from "@/i18n/paths";
 import { localHref, t } from "@/i18n/server";
 import { BOOKING_WINDOW_DAYS, CANCEL_CUTOFF_HOURS, HOLD_MINUTES } from "@/lib/bookings/types";
@@ -44,11 +45,10 @@ export default async function PoliciesPage() {
         ...validity.map((i) => ({ label: i.name, value: i.validity })),
       ]} />
 
-      <RowsSection id="to-confirm" eyebrow={t("Open before launch")} title={t("Terms that still need an owner decision.")} intro={<>{t("These are not hidden or guessed. The BaseCamp team will publish the final terms here and in the")} <Link href="/terms" className="fq-inline">{t("terms of use")}</Link>.</>} pendingLabel={tbc} rows={[
-        { label: t("No-shows"), value: t("Whether a missed class uses a class-pack credit or triggers another account consequence."), pending: true },
-        { label: t("Membership freeze"), value: t("Whether and for how long you can pause a membership."), pending: true },
-        { label: t("Other refunds"), value: t("Cancellation and refund windows for memberships, recovery appointments, camps and group bookings."), pending: true },
-        { label: t("Participation age"), value: t("The youngest age allowed to train or use recovery facilities, and the supervision rules for under-18s."), pending: true },
+      <RowsSection id="to-confirm" eyebrow={t("Proposed terms, pending legal review")} title={t("The membership terms we propose.")} intro={<>{t("Drafted for the owner's sign-off and a lawyer's review. The final terms are published here and in the")} <Link href="/terms" className="fq-inline">{t("terms of use")}</Link>.</>} pendingLabel={t("Proposed")} rows={[
+        ...PROPOSED_TERMS.map((r) => ({ label: t(r.label), value: t(r.value), pending: true })),
+        { label: t("Participation age"), value: `${t(PROPOSED_AGES.training)} ${t(PROPOSED_AGES.recovery)}`, pending: true },
+        { label: t("Camps and group bookings"), value: `${tbc}: ${t("cancellation and refund windows for camps and group bookings.")}` },
       ]}>
         <p className="ib-note">{t("Nothing in these rules limits rights provided by Philippine consumer law.")} {t("Have a question these do not answer yet?")} <Link href={localHref("/contact")} className="fq-inline">{t("Contact the team")}</Link>.</p>
       </RowsSection>
