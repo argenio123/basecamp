@@ -29,22 +29,15 @@ const GROUP_OF: Readonly<Record<string, string>> = {
   "recovery-pricing": "recover", "advanced-recovery": "recover",
   "camps-pricing": "camps", corporate: "camps",
 };
-const ACTION_LABEL: Readonly<Record<string, string>> = {
-  packs: "Get a Book",
-  "day-passes": "Get a Book",
-  "open-gym": "Get a Book",
-  yoga: "Get a Book",
-  "recovery-pricing": "Get a Book",
-  "advanced-recovery": "Get a Book",
-  "camps-pricing": "Get a Book",
-  corporate: "Inquire",
-};
-const CONTACT_INTEREST: Readonly<Record<string, string>> = {
-  yoga: "yoga",
-  "recovery-pricing": "recovery",
-  "advanced-recovery": "recovery",
-  "camps-pricing": "training-camp",
-  corporate: "corporate",
+/**
+ * Where a category with nothing payable online sends the visitor: the booking request form with the matching service
+ * preselected. Categories not listed (e.g. yoga) go to the contact page (email, phone, WhatsApp), which has no form.
+ */
+const REQUEST_HREF: Readonly<Record<string, string>> = {
+  "recovery-pricing": "/schedule/book?service=appointment",
+  "advanced-recovery": "/schedule/book?service=appointment",
+  "camps-pricing": "/schedule/book?service=camp",
+  corporate: "/schedule/book?service=corporate",
 };
 const GROUPS = [
   { id: "train", label: "Train" },
@@ -69,12 +62,14 @@ export default function FromPrices({ groups, disclaimer, id, eyebrow, title, int
     const payableIds = new Set(block.groups.filter((group) => PAYABLE_GROUP_IDS.includes(group.id)).flatMap((group) => group.items.map((item) => item.id)));
     const canPay = (item: PriceItem) =>
       payableIds.has(item.id) && !!item.price && item.price.min > 0 && item.availability !== "planned";
-    // Categories with something payable open a chooser of their items (each with its own checkout link);
-    // the rest (e.g. corporate) go straight to the contact form.
-    const href = blockItems(block).some(canPay) ? null : localHref(`/contact?interest=${CONTACT_INTEREST[block.anchor] ?? "membership-local"}`);
+    // Categories with something payable open a chooser of their items (each with its own checkout link); the rest
+    // (e.g. corporate) go to the booking request form, or to the contact page when no request type fits.
+    const payable = blockItems(block).some(canPay);
+    const request = REQUEST_HREF[block.anchor];
+    const href = payable ? null : localHref(request ?? "/contact");
     return [{
       key: block.key, anchor: block.anchor, title: block.groups[0].title,
-      href, ctaLabel: t(ACTION_LABEL[block.anchor] ?? "Get a Book"),
+      href, ctaLabel: payable ? t("Choose") : request ? t("Send a request") : t("Email or WhatsApp us"),
       audience: audienceKey(block), audienceText: t(audienceLabel(block)), availability: blockAvailability(block),
       price: priceText(price.label), unit: price.unit, group: GROUP_OF[block.anchor] ?? "train",
       note: isMedicalBlock(block) && disclaimer ? disclaimer : "",

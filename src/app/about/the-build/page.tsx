@@ -55,7 +55,7 @@ export default async function AboutBuildPage() {
       path="/about/the-build"
       hero={<PageHero title={BUILD_HERO.title} intro={BUILD_HERO.intro} image={BUILD_HERO.image} imageAlt={BUILD_HERO.imageAlt} />}
       glance={{ summary: ABOUT_GLANCE.build, statement: true }}
-      cta={<CtaBand title={ABOUT_CTA.title} body={ABOUT_CTA.body} label={c.settings.founding.enabled ? c.settings.founding.ctaLabel || undefined : undefined} href="/contact" />}
+      cta={<CtaBand title={ABOUT_CTA.title} body={ABOUT_CTA.body} label={c.settings.founding.enabled ? c.settings.founding.ctaLabel || undefined : undefined} href={c.settings.founding.enabled ? "/membership/founding" : "/contact"} />}
     >
       <section id="build" className="section sd-ev">
         <div className="shell">

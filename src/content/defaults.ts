@@ -209,8 +209,8 @@ const programmes: Programme[] = [
 
 const pricingGroups: PriceGroup[] = [
   group("memberships", "tiers", "Monthly memberships", "locals", "at-launch", [
-    ["local-basic", "Local Basic", 2500, null, { unit: "/month", usd: "≈ US$43", badge: "Entry level", description: "Self-directed training for budget-conscious members.", features: ["Unlimited open-gym access during staffed hours", "Self-directed training", "Entry-level option for budget-conscious members", "Coached classes not included"] }],
-    ["athlete", "Athlete", 4500, null, { unit: "/month", usd: "≈ US$78", featured: true, badge: "Core tier · Most popular", description: "Our primary membership for serious local athletes.", features: ["All coached group classes", "Unlimited open-gym access", "Programming for serious local athletes", "Community-focused training program"] }],
+    ["local-basic", "Local Basic", 2500, null, { unit: "/month", usd: "≈ US$43", badge: "Entry level", description: "Self-directed open-gym training during staffed hours, for budget-conscious members.", features: ["Unlimited open-gym access during staffed hours", "Self-directed training", "Entry-level option for budget-conscious members", "Coached classes not included"] }],
+    ["athlete", "Athlete", 4500, null, { unit: "/month", usd: "≈ US$78", featured: true, badge: "Core tier · Recommended", description: "Our primary membership for serious local athletes.", features: ["All coached group classes", "Unlimited open-gym access", "Programming for serious local athletes", "Community-focused training program"] }],
     ["premium", "Premium", 7500, null, { unit: "/month", usd: "≈ US$129", badge: "All access", description: "Every class, open gym and monthly recovery credits.", features: ["All classes", "Unlimited open-gym access", "4 monthly recovery credits: sauna, ice bath, therapy zones", "2 guest passes per month", "Priority booking", "Exclusive events"] }],
   ], "Proposed rates; final pricing is confirmed after market testing."),
   group("class-packs", "packs", "Class packs", "locals", "at-launch", [
@@ -225,7 +225,7 @@ const pricingGroups: PriceGroup[] = [
   group("open-gym", "open-gym", "Open-gym-only passes", "both", "at-launch", [
     ["gym-day", "Day Pass", 300, null, { unit: "per day", usd: "≈ US$5", badge: "No classes", description: "Basic open-gym and equipment access." }],
     ["gym-week", "Weekly Pass", 1200, null, { unit: "per week", usd: "≈ US$21", badge: "No classes", description: "Unlimited open-gym access for seven consecutive days." }],
-    ["gym-month", "Monthly Pass", 3500, null, { unit: "per month", usd: "≈ US$60", badge: "No classes", description: "Unlimited open-gym access during all operating hours." }],
+    ["gym-month", "Monthly Pass", 3500, null, { unit: "per month", usd: "≈ US$60", badge: "No classes", description: "Unlimited open-gym access during all operating hours, not only staffed hours (Local Basic covers staffed hours only)." }],
   ]),
   group("yoga", "yoga", "Yoga", "both", "phase-2", [
     ["yoga-single", "Single Yoga Class", 800, null, { unit: "per class", usd: "≈ US$14", description: "Any scheduled yoga class. For tourists and members trying yoga." }],
@@ -577,6 +577,9 @@ export const DEFAULT_CONTENT: SiteContent = {
   people: { coaches: [], partners: [], testimonials: [] },
 
   // ---------- gallery (§B.12b) ----------
+  // Only images the label rule recognises (src/components/ui/ai-image.ts): AI images under /generated/ and concept
+  // renders under /images/facilities/. BaseCamp is not built yet, so an unlabelled photo of a finished gym would
+  // read as the real place. Swap in dated construction photos (under /images/facilities/photos/) as they exist.
   gallery: {
     eyebrow: "Community", title: "Follow the movement.",
     intro: "Training intensity, nature, community, behind-the-scenes build updates, and coach spotlights.",
@@ -591,25 +594,25 @@ export const DEFAULT_CONTENT: SiteContent = {
         id: "training-purpose", platform: "Instagram", type: "Strength", pillar: "training", format: "Photo", badge: "Training intensity",
         title: "Built with purpose", caption: "Strength that carries into training, sport, and everyday life.",
         detail: "Purposeful sessions build durable strength, confidence, and the capacity to keep progressing—one considered repetition at a time.",
-        image: `${P}/program-strength.webp`, imagePosition: "center 42%", href: "https://www.instagram.com/basecampcamsur/",
+        image: `${G}/strength-conditioning.webp`, imagePosition: "center 42%", href: "https://www.instagram.com/basecampcamsur/",
       },
       {
         id: "recovery-reset", platform: "Instagram", type: "Recovery", pillar: "recovery", format: "Photo", badge: "Recovery rituals",
         title: "Reset and restore", caption: "Make space for the work ahead.",
         detail: "Recovery belongs inside the training rhythm. Follow the practices, spaces, and guided sessions built to help the Basecamp community return ready.",
-        image: `${P}/program-recovery.webp`, imagePosition: "center 42%", href: "https://www.instagram.com/basecampcamsur/",
+        image: `${G}/recovery-mobility.webp`, imagePosition: "center 42%", href: "https://www.instagram.com/basecampcamsur/",
       },
       {
         id: "coach-progress", platform: "Facebook", type: "Coaching", pillar: "coaches", format: "Photo", badge: "Coach spotlight",
         title: "Progress, guided", caption: "Focused coaching with room to grow.",
         detail: "Meet the coaching approach behind Basecamp: clear direction, thoughtful progressions, and support shaped around the person doing the work.",
-        image: `${P}/program-coaching.webp`, imagePosition: "center 38%", href: "https://www.facebook.com/basecampcamsur",
+        image: `${G}/personal-coaching.webp`, imagePosition: "center 38%", href: "https://www.facebook.com/basecampcamsur",
       },
       {
         id: "community-motion", platform: "X", type: "Training", pillar: "community", format: "Update", badge: "Community moments",
         title: "One movement at a time", caption: "Purpose-built sessions, shared by the community.",
         detail: "See the energy, coaching cues, and everyday work behind Basecamp training—from foundational movement to high-output sessions.",
-        image: `${P}/program-functional.webp`, imagePosition: "center 48%", href: "https://x.com/basecampcamsur",
+        image: `${G}/functional-training.webp`, imagePosition: "center 48%", href: "https://x.com/basecampcamsur",
       },
     ],
   },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FacilityShowcase, { type ShowcaseSlide } from "@/components/facilities/FacilityShowcase";
 import { statFact } from "@/components/facilities/facts";
 import { DetailTemplate } from "@/components/nav/PageTemplates";
+import { ChecklistSection, RowsSection } from "@/components/sections/InfoSections";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
 import { getSiteContent } from "@/content/get";
@@ -11,14 +12,15 @@ import { t } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Recovery level",
-  description: "Inside the BaseCamp CamSur recovery level: hot and cold plunge pools, a hyperbaric chamber, therapy rooms, a recovery lounge, and showers.",
+  description: "The BaseCamp CamSur recovery level as designed: sauna and ice bath at launch, with plunge pools, a hyperbaric chamber and therapy rooms planned, plus a recovery lounge and showers.",
   alternates: alternatesFor("/facilities/recovery"),
 };
 
 // Hero stats come from content (home.stats); getSiteContent() is cached, so the page still prerenders.
 // Copy comes from getData("facilities") and t() in the page's language (/fil/facilities/recovery reuses this page).
 export default async function FacilitiesRecoveryPage() {
-  const stats = (await getSiteContent()).home.stats.items;
+  const c = await getSiteContent();
+  const stats = c.home.stats.items;
   const { FACILITIES_CTA, RECOVERY_HERO, ROOMS } = getData("facilities");
   // Interior only (second-floor renders).
   const slides: ShowcaseSlide[] = [
@@ -39,6 +41,21 @@ export default async function FacilitiesRecoveryPage() {
       cta={<CtaBand {...FACILITIES_CTA} />}
     >
       <FacilityShowcase slides={slides} label={t("Recovery level")} />
+
+      {/* Safety box (benchmark report: Othership, Cedo): general cautions only. Minimum age and session limits are
+          owner decisions, shown as "to be confirmed". */}
+      <ChecklistSection id="safety" eyebrow={t("Safety first")} title={t("Before heat or cold.")} intro={t("Sauna and cold water are strong stimuli. Read this before your first session.")} items={[
+        t("Check with your doctor first if you are pregnant or have a heart condition, high or low blood pressure, or another medical condition."),
+        t("Skip the sauna and ice bath after alcohol, or if you feel unwell."),
+        t("Drink water before and after, and get out straight away if you feel dizzy, faint or numb."),
+        t("Tell a team member at once if you or anyone near you feels unwell."),
+      ]}>
+        <p className="ib-note">{c.recovery.disclaimer}</p>
+      </ChecklistSection>
+      <RowsSection id="recovery-rules" eyebrow={t("Recovery rules")} title={t("Set before opening.")} pendingLabel={t("To be confirmed")} rows={[
+        { label: t("Minimum age"), value: t("The youngest age allowed in the sauna and ice bath."), pending: true },
+        { label: t("Session limits"), value: t("Time limits and water and air temperatures for each session."), pending: true },
+      ]} />
     </DetailTemplate>
   );
 }

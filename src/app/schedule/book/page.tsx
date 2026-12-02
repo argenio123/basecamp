@@ -40,10 +40,14 @@ export default async function ScheduleBookPage() {
   const c = await getSiteContent();
   const { contact } = c.settings;
   const { SLOT_STATUS_LABEL, WEEKDAY_LABEL } = getData("programs-static");
+  // The 8 station classes first (their "Request this class" links pass the station slug), then any other bookable
+  // programme from content, so a preselected class is never dropped.
+  const stations = getData("workout-types").WORKOUT_TYPES.map((w) => ({ slug: w.slug, title: w.title }));
+  const others = c.programmes.featured.filter((p) => p.bookable && !stations.some((s) => s.slug === p.slug)).map((p) => ({ slug: p.slug, title: p.title }));
 
   const booking: BookingFormContent = {
     slots: c.schedule.timetable,
-    programmes: c.programmes.featured.filter((p) => p.bookable).map((p) => ({ slug: p.slug, title: p.title })),
+    programmes: [...stations, ...others],
     appointments: priceOptions(c.pricing.groups, ["recovery", "advanced-recovery", "optimisation"]),
     camps: priceOptions(c.pricing.groups, ["camps"]),
     submitLabel: getUi().labels.phase[c.settings.launchPhase].bookingSubmit,

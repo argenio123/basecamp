@@ -90,7 +90,7 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
               <p>{t("Tell us your level and when you want to train. The coaching team confirms times and places before opening, and early members get first access to every station class.")}</p>
               <div className="pr-dev-ask-actions">
                 <Link className="button pr-dev-button" href={requestHref}>{t("Request this class")}</Link>
-                <Link className="pr-dev-link pr-dev-link-light" href={localHref(`/contact?interest=${encodeURIComponent(style.slug)}`)}>{t("General inquiry")}</Link>
+                <Link className="pr-dev-link pr-dev-link-light" href={localHref("/contact")}>{t("Email or WhatsApp us")}</Link>
               </div>
             </div>
           </div>

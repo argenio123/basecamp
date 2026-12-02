@@ -44,7 +44,7 @@ const destinationPillars = [
   },
   {
     title: "TRANSFORM",
-    description: "Comprehensive recovery infrastructure featuring contrast therapy, cold plunge pools, saunas, and dedicated wellness facilities.",
+    description: "Recovery that starts with an ice bath and sauna at launch, with contrast therapy, plunge pools and a full wellness level planned.",
     href: "/facilities/recovery",
     image: "/images/facilities/2F Plunge.webp",
     imagePosition: "center",
@@ -94,7 +94,7 @@ export default async function Home() {
             <div className="hm-hero-text">
               <p className="hm-hero-status">{heroStatus(c.settings)}</p>
               <h1 className={`hm-hero-title ${gretaros.className}`}><span className="hm-hero-line">{t("Train & recover")}</span> <span className="hm-hero-line">{t("in Pili, CamSur")}</span></h1>
-              <p className="hm-hero-lede">{t("A gym, coached classes and recovery (cold plunge, sauna, therapy) in one place, in Camarines Sur, Philippines.")}</p>
+              <p className="hm-hero-lede">{t("A gym, coached classes and recovery (ice bath and sauna at launch) in one place, in Camarines Sur, Philippines.")}</p>
             </div>
             <div className="button-row home-hero-actions hm-hero-actions">
               <EarlyAccessLink className={`button home-hero-cta home-hero-cta--primary ${gretaros.className}`}>{t("Join early access")} <span aria-hidden="true">&rarr;</span></EarlyAccessLink>
@@ -108,8 +108,8 @@ export default async function Home() {
           <div className="shell">
             {/* h2: the page's h1 is the hero headline above. hm-intro-title keeps this heading's display size (home.css). */}
             <h2 className={`hm-intro-title ${gretaros.className}`} data-home-reveal>
-              {t("The Philippines' first")}<br />
-              {t("integrated sports, fitness")}<br />
+              {t("A new integrated")}<br />
+              {t("sports, fitness")}<br />
               {t("& wellness destination")}
             </h2>
             <p className="destination-summary" data-home-reveal data-home-reveal-delay="short">{t("Basecamp CamSur represents a bold new category in sports tourism: an integrated destination where elite performance training, evidence-based recovery, and authentic lifestyle converge to create transformative experiences.")}</p>

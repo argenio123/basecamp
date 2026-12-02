@@ -374,8 +374,8 @@ export const filContent: DeepPartial<SiteContent> = {
       {
         id: "memberships", title: "Monthly memberships", intro: "Proposed rates; kukumpirmahin ang final na presyo pagkatapos ng market testing.",
         items: [
-          { id: "local-basic", unit: "/buwan", badge: "Entry level", description: "Sariling training para sa mga member na nagtitipid.", features: ["Unlimited open-gym access sa mga oras na may staff", "Sariling training", "Entry-level na opsyon para sa mga member na nagtitipid", "Hindi kasama ang mga coached class"] },
-          { id: "athlete", unit: "/buwan", badge: "Core tier · Pinakasikat", description: "Ang pangunahing membership namin para sa mga seryosong lokal na atleta.", features: ["Lahat ng coached group class", "Unlimited open-gym access", "Programming para sa mga seryosong lokal na atleta", "Training program na nakatuon sa komunidad"] },
+          { id: "local-basic", unit: "/buwan", badge: "Entry level", description: "Sariling training sa open gym sa mga oras na may staff, para sa mga member na nagtitipid.", features: ["Unlimited open-gym access sa mga oras na may staff", "Sariling training", "Entry-level na opsyon para sa mga member na nagtitipid", "Hindi kasama ang mga coached class"] },
+          { id: "athlete", unit: "/buwan", badge: "Core tier · Inirerekomenda", description: "Ang pangunahing membership namin para sa mga seryosong lokal na atleta.", features: ["Lahat ng coached group class", "Unlimited open-gym access", "Programming para sa mga seryosong lokal na atleta", "Training program na nakatuon sa komunidad"] },
           { id: "premium", unit: "/buwan", badge: "All access", description: "Bawat class, open gym at buwanang recovery credits.", features: ["Lahat ng class", "Unlimited open-gym access", "4 na buwanang recovery credit: sauna, ice bath, therapy zones", "2 guest pass kada buwan", "Priority booking", "Mga eksklusibong event"] },
         ],
       },
@@ -399,7 +399,7 @@ export const filContent: DeepPartial<SiteContent> = {
         items: [
           { id: "gym-day", name: "Day Pass", unit: "bawat araw", badge: "Walang class", description: "Basic na open-gym at equipment access." },
           { id: "gym-week", name: "Weekly Pass", unit: "bawat linggo", badge: "Walang class", description: "Unlimited open-gym access sa loob ng pitong magkakasunod na araw." },
-          { id: "gym-month", name: "Monthly Pass", unit: "bawat buwan", badge: "Walang class", description: "Unlimited open-gym access sa lahat ng oras ng operasyon." },
+          { id: "gym-month", name: "Monthly Pass", unit: "bawat buwan", badge: "Walang class", description: "Unlimited open-gym access sa lahat ng oras ng operasyon, hindi lang sa mga oras na may staff (staffed hours lang ang sakop ng Local Basic)." },
         ],
       },
       {

@@ -1,0 +1,42 @@
+# BaseCamp CamSur
+
+> A training, recovery and sports-travel venue being built in the Capitol Complex, Pili, Camarines Sur, Philippines. It is not open yet: opening date, opening hours, class times and coaches are still to be announced. Prices on the site are proposed rates in Philippine pesos (PHP). The site is in English, with a Filipino version under /fil.
+
+Paths below are relative to the site root. Images marked "Concept render" or "AI-generated image" on the site are not photos of the finished building.
+
+## Membership and prices
+
+- [Membership](/membership): monthly membership tiers (Local Basic, Athlete, Premium) and what each includes
+- [Founding members](/membership/founding): the founding-member offer and how many spots remain
+- [Launch promotions](/membership/launch-promotions): launch rates for memberships, day passes and camps
+- [Passes, recovery and more](/membership/price-guide): class packs, day passes, open gym, yoga, recovery, camps and corporate bookings
+- [Booking rules and policies](/membership/policies): what is set and what is still to be confirmed before opening
+- [FAQ](/about/faq): class-pack validity, guest passes, founding offer
+
+## Classes and schedule
+
+- [Classes](/classes): eight HYROX-style station classes and where beginners start
+- [Weekly timetable](/schedule/timetable): a sample week; times are confirmed before opening
+- [Competitions and events](/schedule/events): planned weekly formats; dates are announced before opening
+- [Book a session](/schedule/book): request a class, recovery appointment, camp place or group session; the team confirms by email or phone
+
+## Facilities
+
+- [Facilities](/facilities): training rooms, the recovery level and social spaces (concept renders)
+- [Training zones](/facilities/training)
+- [Recovery level](/facilities/recovery): sauna and ice bath at launch; plunge pools, hyperbaric and therapy rooms planned
+- [Lounge, café and lockers](/facilities/lifestyle)
+
+## Visit
+
+- [Visit](/visit): address, map and ways to get to Pili (flights to Naga or Legazpi, car rental, van transfers)
+- [Your first visit](/visit/first-visit): what to expect and what to bring
+- [Camps and trips](/visit/camps): camp packages with proposed price ranges; dates to be announced
+- [Groups and teams](/visit/groups): how to request a group or team booking
+- [Why CamSur](/visit/why-camsur)
+
+## About and contact
+
+- [About](/about), [Design and place](/about/design), [The build](/about/the-build)
+- [Contact](/contact): email, phone, WhatsApp and address
+- [Privacy notice](/privacy), [Terms](/terms)

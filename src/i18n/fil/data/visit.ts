@@ -30,8 +30,8 @@ export const GETTING_THERE: Localized<typeof EN.GETTING_THERE> = {
     { title: "Flights papuntang Naga o Legazpi", body: "May mga airline na lumilipad sa parehong airport." },
     { title: "Car rental", body: "Mga serbisyo ng car rental." },
     { title: "Van transfers", body: "Mga operator ng van transfer." },
-    { title: "Villa Del Rey shuttle", body: "Koordinasyon ng shuttle: iaanunsyo pa ang detalye." },
-  ] satisfies VisitItem[],
+    { title: "Villa Del Rey shuttle", body: "Koordinasyon ng shuttle: iaanunsyo pa ang detalye.", ownerPending: true },
+  ] satisfies VisitItem[] as VisitItem[],
 };
 
 export const VISIT_CTA: Localized<typeof EN.VISIT_CTA> = { eyebrow: "Planuhin ang pagbisita mo" };

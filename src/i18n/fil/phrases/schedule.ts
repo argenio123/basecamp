@@ -68,16 +68,19 @@ export const PHRASES_SCHEDULE: Readonly<Record<string, string>> = {
   "Browse the week, filter your session, and request a place in two taps.": "Silipin ang linggo, i-filter ang session mo, at mag-request ng puwesto sa dalawang tap lang.",
   "Pick your day.\nFilter your session.\nRequest your place.": "Pumili ng araw.\nI-filter ang session.\nMag-request ng puwesto.",
   "This week at BaseCamp.": "Ngayong linggo sa BaseCamp.",
+  "Sample week: times confirmed before opening.": "Halimbawang linggo: kukumpirmahin ang oras bago magbukas.",
   "Pick a day, filter your session, and reserve in two taps.": "Pumili ng araw, i-filter ang session mo, at mag-reserve sa dalawang tap lang.",
   "Pick a day, filter your session, and request a place in two taps. Exact times are confirmed before opening.":
     "Pumili ng araw, i-filter ang session mo, at mag-request ng puwesto sa dalawang tap lang. Kukumpirmahin ang eksaktong oras bago magbukas.",
 
   // ---------- /schedule/events (+ components/schedule/EventCards) ----------
-  "Weekly gym competitions and BaseCamp CamSur leaderboards.": "Lingguhang gym competitions at leaderboards ng BaseCamp CamSur.",
-  "Race the floor. Compete every week.": "Makipagkarera sa floor. Makipagkumpitensya linggo-linggo.",
-  "Weekly competition and leaderboards.": "Lingguhang kompetisyon at leaderboards.",
-  "Race the floor.\nChase your best.\nCompete every week.": "Makipagkarera sa floor.\nHabulin ang best mo.\nMakipagkumpitensya linggo-linggo.",
-  "Every week": "Linggo-linggo",
+  "Planned weekly gym competitions and leaderboards at BaseCamp CamSur, starting when we open.":
+    "Nakaplanong lingguhang gym competitions at leaderboards sa BaseCamp CamSur, simula sa pagbubukas namin.",
+  "Race the floor. Events start when we open.": "Makipagkarera sa floor. Magsisimula ang mga event pagbukas namin.",
+  "Planned weekly competitions and leaderboards. Dates are announced before opening.":
+    "Nakaplanong lingguhang kompetisyon at leaderboards. Iaanunsyo ang mga petsa bago magbukas.",
+  "Race the floor.\nChase your best.\nEvents start when we open.": "Makipagkarera sa floor.\nHabulin ang best mo.\nMagsisimula pagbukas namin.",
+  "Planned formats": "Mga nakaplanong format",
   "Something to chase.": "Laging may hahabulin.",
   "Leaderboards": "Leaderboards",
   "Live leaderboards coming soon": "Malapit na ang live leaderboards",

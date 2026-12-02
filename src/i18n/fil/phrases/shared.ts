@@ -24,4 +24,9 @@ export const PHRASES_SHARED: Readonly<Record<string, string>> = {
   "Brand pillars": "Mga brand pillar",
   "Floor plan zones": "Mga zone sa floor plan",
   "Floor plan zone details": "Detalye ng mga zone sa floor plan",
+  // ---------- components/sections/InfoSections (first visit, groups, policies, camps, recovery safety) ----------
+  "To be confirmed": "Kukumpirmahin pa",
+  "Set before opening.": "Itatakda bago magbukas.",
+  "Minimum age": "Pinakamababang edad",
+  "The youngest age allowed to train, and the rules for under-18s.": "Ang pinakabatang edad na puwedeng mag-train, at ang mga patakaran para sa wala pang 18.",
 };

@@ -10,7 +10,7 @@ import { getProgrammeRefs } from "./programmes";
  * `current` is the (English) page path; `label` overrides the last crumb (e.g. a shorter programme name, already in
  * the page's language). Labels and links follow the page's language, JSON-LD `item`s point at the localized URLs.
  */
-export default async function Breadcrumbs({ current, label }: { current: string; label?: string }) {
+export default async function Breadcrumbs({ current, label, jsonLdOnly = false }: { current: string; label?: string; /** Emit only the BreadcrumbList JSON-LD (sections that hide the visible trail). */ jsonLdOnly?: boolean }) {
   const locale = getLocale();
   const crumbs = getBreadcrumbs(current, await getProgrammeRefs()).map((c) => localizePage(c, locale));
   if (crumbs.length === 0) return null;
@@ -28,6 +28,9 @@ export default async function Breadcrumbs({ current, label }: { current: string;
     })),
   };
 
+  const script = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />;
+  if (jsonLdOnly) return script;
+
   return (
     <nav className="nv-breadcrumbs" aria-label={getUi(locale).nav.breadcrumb}>
       <ol className="shell">
@@ -37,7 +40,7 @@ export default async function Breadcrumbs({ current, label }: { current: string;
           </li>
         ))}
       </ol>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {script}
     </nav>
   );
 }

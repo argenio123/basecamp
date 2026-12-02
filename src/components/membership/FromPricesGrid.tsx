@@ -42,6 +42,12 @@ export type FromPriceGroup = { id: string; label: string; cards: FromPriceCard[]
 
 const CYCLE_MS = 7000;
 
+/** An item's own status badge ("Planned", "Phase 2"), unless the whole category already shows the same badge. */
+function itemStatus(item: FromPriceItem, card: Pick<FromPriceCard, "availability">) {
+  if (item.availability === "at-launch" || item.availability === "available" || item.availability === card.availability) return null;
+  return <StatusBadge availability={item.availability} className="mb-px-item-status" />;
+}
+
 /**
  * Price guide in the "Events & booking" pattern: heading and a list of categories on the left (name + from price),
  * a dark price panel on the right that cross-fades to the active category's full item list. The list cycles on its
@@ -123,7 +129,7 @@ export default function FromPricesGrid({ groups, eyebrow, title, intro, pinFirst
             <ul className="mb-px-items">
               {c.items.map((item, n) => (
                 <li key={item.id} data-featured={item.featured ? "" : undefined} style={{ "--n": n } as CSSProperties}>
-                  <span className="mb-px-item-name">{item.name}{item.badge && <em>{item.badge}</em>}</span>
+                  <span className="mb-px-item-name">{item.name}{item.badge && <em>{item.badge}</em>}{itemStatus(item, c)}</span>
                   <span className="mb-px-dots" aria-hidden="true" />
                   <span className="mb-px-item-price"><strong><Money value={item.price} /></strong>{item.unit && <small>{item.unit}</small>}</span>
                 </li>
@@ -153,7 +159,7 @@ export default function FromPricesGrid({ groups, eyebrow, title, intro, pinFirst
                 const body = (
                   <>
                     <span className="mb-px-chooser-name">
-                      <strong>{item.name}{item.badge && <em>{item.badge}</em>}</strong>
+                      <strong>{item.name}{item.badge && <em>{item.badge}</em>}{itemStatus(item, chosen)}</strong>
                       {item.description && <small>{item.description}</small>}
                     </span>
                     <span className="mb-px-item-price"><strong><Money value={item.price} /></strong>{item.unit && <small>{item.unit}</small>}</span>

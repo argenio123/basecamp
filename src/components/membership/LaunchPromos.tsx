@@ -33,7 +33,7 @@ export function launchFoundingRate(founding: FoundingOffer, groups: readonly Pri
 
 type Promo = {
   tag: string; title: string; a: readonly [string, string]; b: readonly [string, string];
-  note: string; perks: readonly string[]; buy: { label: string; href: string };
+  note: string; perks: readonly string[]; buy: readonly { label: string; href: string }[];
 };
 
 /**
@@ -60,19 +60,20 @@ export default async function LaunchPromos() {
       cap: cap > 0 ? t(", for the first {cap} founding members", { cap }) : "",
     }),
     perks: findItem(pricing.groups, founding.tierId)?.features ?? [],
-    buy: { label: t("Purchase"), href: payHref(founding.tierId, "founding") },
+    buy: [{ label: t("Purchase"), href: payHref(founding.tierId, "founding") }],
   });
   if (prices.dayStandard != null && prices.dayWeekend != null) promos.push({
     tag: t("Visitors"), title: t("Day pass"), a: [t("Standard"), php(prices.dayStandard)], b: [t("Weekend"), php(prices.dayWeekend)],
     note: weekend?.description || t("Standard day pass compared with the weekend rate."),
     perks: [t("Full gym access for the day"), t("One coached class included"), t("Built for hotel guests and day travelers"), t("Weekend rate covers Saturdays, Sundays, and long weekends")],
-    buy: { label: t("Purchase"), href: "/pay?item=day-pass-standard" },
+    // One button per price shown, so the weekend rate can be bought too (each goes to its own checkout).
+    buy: [{ label: t("Buy standard"), href: payHref("day-pass-standard") }, { label: t("Buy weekend"), href: payHref("day-pass-weekend") }],
   });
   promos.push({
     tag: t("Camps"), title: t("Early booking"), a: [t("Book ahead"), t("60+ days")], b: [t("Discount"), CAMP_EARLY_DISCOUNT],
     note: t("Proposed for camps booked at least 60 days in advance."),
     perks: [t("{discount} off camp packages", { discount: CAMP_EARLY_DISCOUNT }), t("Day clinics, weekend camps, and five-day immersives"), t("Lock in your dates early"), t("Inquiry first: the team confirms dates and pricing")],
-    buy: { label: t("Book a camp"), href: localHref("/schedule/book?service=camp") },
+    buy: [{ label: t("Book a camp"), href: localHref("/schedule/book?service=camp") }],
   });
 
   return (
@@ -100,7 +101,7 @@ export default async function LaunchPromos() {
                 </ul>
               </div>
               <p className="mb-promo-actions">
-                <Link href={p.buy.href} className="mb-promo-buy">{p.buy.label}</Link>
+                {p.buy.map((b) => <Link key={b.href} href={b.href} className="mb-promo-buy">{b.label}</Link>)}
               </p>
             </li>
           ))}

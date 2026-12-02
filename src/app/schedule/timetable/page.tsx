@@ -44,7 +44,7 @@ export default async function TimetablePage() {
           <div className="sd-tt-head" data-reveal>
             <div>
               <p className="sd-tt-eyebrow">{t("Weekly timetable")}</p>
-              <h2>{t("This week at BaseCamp.")}</h2>
+              <h2>{phase === "live" ? t("This week at BaseCamp.") : t("Sample week: times confirmed before opening.")}</h2>
             </div>
             <p>{phase === "live" ? t("Pick a day, filter your session, and reserve in two taps.") : t("Pick a day, filter your session, and request a place in two taps. Exact times are confirmed before opening.")}</p>
           </div>

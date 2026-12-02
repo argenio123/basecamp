@@ -33,7 +33,7 @@ export default async function FacilitiesTrainingPage() {
       path="/facilities/training"
       hero={<PageHero {...TRAINING_HERO} variant="stat" facts={["sqm", "zones"].map((id) => statFact(stats, id))} />}
       glance={{
-        summary: t("Lift. Move. Sweat.\nThree rooms to train.\nAll under one roof."),
+        summary: t("Lift. Move. Sweat.\nTwo rooms at launch.\nAll under one roof."),
         statement: true,
       }}
       cta={<CtaBand {...FACILITIES_CTA} />}

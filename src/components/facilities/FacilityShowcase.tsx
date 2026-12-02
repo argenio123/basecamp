@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { useLocale } from "@/i18n/client";
+import type { Availability } from "@/content/types";
+import { useLocale, useUi } from "@/i18n/client";
 import { FACILITIES_UI } from "@/i18n/ui-sections/facilities";
 import { fmt } from "@/i18n/ui";
 
@@ -17,6 +18,8 @@ export type ShowcaseSlide = {
   imageAlt: string;
   /** Deep-link hash that opens this slide (e.g. "equipment"). */
   anchor?: string;
+  /** Set for rooms that are not part of the launch build: the tag then reads "Concept render · Planned". */
+  availability?: Availability;
 };
 
 /** Keeps hyphenated words ("CrossFit-style") on one line so a title never breaks after the hyphen. */
@@ -34,6 +37,7 @@ function keepHyphens(title: string) {
  */
 export default function FacilityShowcase({ slides, label }: { slides: ShowcaseSlide[]; label: string }) {
   const ui = FACILITIES_UI[useLocale()].showcase;
+  const status = useUi().labels.availability;
   const [active, setActive] = useState(0);
   const rootRef = useRef<HTMLElement>(null);
   const count = slides.length;
@@ -81,9 +85,10 @@ export default function FacilityShowcase({ slides, label }: { slides: ShowcaseSl
           <Image src={s.image} alt={s.imageAlt} fill sizes="100vw" className="fc-show-image" preload={i === 0} />
           <div className="fc-show-shade" aria-hidden="true" />
           {/* Room name and its short description over the photo. The tag is honest about what the image is:
-              every room here is an architectural render of the building under construction. */}
+              every room here is an architectural render of the building under construction, and rooms that are
+              not part of the launch build also say "Planned" or "Phase 2". */}
           <div className="fc-show-copy">
-            <p className="fc-show-tag">{ui.conceptRender}</p>
+            <p className="fc-show-tag">{ui.conceptRender}{s.availability && s.availability !== "at-launch" && s.availability !== "available" ? ` · ${status[s.availability]}` : ""}</p>
             <h3>{keepHyphens(s.title)}</h3>
             {s.body && <p className="fc-show-body">{s.body}</p>}
           </div>

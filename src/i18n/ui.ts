@@ -251,7 +251,7 @@ const en = {
   leads: {
     success: {
       "early-access": "You're on the early access list. We'll be in touch with early-member rates and opening updates.",
-      booking: "Request received. We'll confirm availability by email or phone.",
+      booking: "Request received. We'll confirm availability by email or phone within one business day. No reply by then? WhatsApp or call us.",
       enquiry: "Thanks, your inquiry is in. We'll reply by email.",
       newsletter: "You're on the list.",
     } as Record<LeadKind, string>,
@@ -620,7 +620,7 @@ const fil: UiDict = {
   leads: {
     success: {
       "early-access": "Nasa early access list ka na. Makikipag-ugnayan kami tungkol sa early-member rates at updates sa pagbubukas.",
-      booking: "Natanggap ang request. Kukumpirmahin namin ang availability sa email o telepono.",
+      booking: "Natanggap ang request. Kukumpirmahin namin ang availability sa email o telepono sa loob ng isang business day. Wala pang sagot? Mag-WhatsApp o tumawag sa amin.",
       enquiry: "Salamat, natanggap na namin ang iyong inquiry. Sasagot kami sa email.",
       newsletter: "Nasa listahan ka na.",
     },
@@ -764,22 +764,25 @@ const fil: UiDict = {
   },
   pages: {
     "/": { label: "Home", summary: "Ang Performance Playground ng Southeast Asia sa Camarines Sur." },
-    "/contact": { label: "Makipag-ugnayan", summary: "Paano kami makokontak, ang inquiry form, at direksyon papunta sa amin." },
+    "/contact": { label: "Makipag-ugnayan", summary: "Paano kami makokontak: email, telepono, WhatsApp, at direksyon papunta sa amin." },
     "/classes": { label: "Klase", summary: "Mga coach-led na klase para sa lakas, fitness, endurance, at recovery." },
     "/facilities": { label: "Pasilidad", summary: "Mga training room, recovery level, at mga lugar para magtagal." },
     "/facilities/training": { label: "Training zones", tabLabel: "Training", summary: "CrossFit-style na area, gym at yoga studio." },
-    "/facilities/recovery": { label: "Recovery", summary: "Plunge pools, hyperbaric at mga therapy room." },
+    "/facilities/recovery": { label: "Recovery", summary: "Sauna at ice bath sa pagbubukas; nakaplano ang plunge pools, hyperbaric at mga therapy room." },
     "/facilities/lifestyle": { label: "Lounge, café at lockers", tabLabel: "Lifestyle", summary: "Lobby, café, work area at lockers." },
     "/membership": { label: "Membership", summary: "Early rates, membership tiers, at kung ano ang kasama sa bawat isa." },
     "/membership/founding": { label: "Founding members", tabLabel: "Founding", summary: "30% off sa unang anim na buwan o naka-lock na lifetime rate, plus founding perks." },
     "/membership/launch-promotions": { label: "Launch promos", tabLabel: "Promos", summary: "Mga launch rate na sinusubukan: introductory membership, weekend day pass, at early-booking camps." },
     "/membership/price-guide": { label: "Passes, recovery at iba pa", tabLabel: "Price guide", summary: "Panimulang presyo ng packs, passes, yoga, recovery, camps, at corporate bookings." },
+    "/membership/policies": { label: "Booking rules at policies", tabLabel: "Policies", summary: "Ano na ang nakatakda, at ang booking terms na ilalathala bago magbukas." },
     "/schedule": { label: "Iskedyul", summary: "Ang lingguhang ritmo at ang timetable." },
     "/schedule/timetable": { label: "Lingguhang timetable", tabLabel: "Timetable", summary: "Piliin ang araw, i-filter ang session, at mag-request ng slot." },
     "/schedule/events": { label: "Competitions at events", tabLabel: "Events", summary: "Lingguhang competitions at leaderboards." },
     "/schedule/book": { label: "Mag-book ng session", tabLabel: "Mag-book", summary: "Mag-request ng klase, appointment, o slot sa camp." },
     "/visit": { label: "Bumisita", summary: "Paano pumunta sa BaseCamp CamSur, may mapa at direksyon." },
     "/visit/camps": { label: "Camps at trips", tabLabel: "Camps", summary: "Training camps at group trips para sa mga atletang bumibiyahe." },
+    "/visit/first-visit": { label: "Ang unang bisita mo", tabLabel: "Unang bisita", summary: "Limang hakbang mula booking hanggang recovery, at ang dapat dalhin." },
+    "/visit/groups": { label: "Mga grupo at team", tabLabel: "Grupo", summary: "School teams, gym, kumpanya at opisina: isang group request lang." },
     "/visit/why-camsur": { label: "Bakit CamSur", summary: "Training sa freshwater, gubat, at bundok ng Camarines Sur." },
     "/about": { label: "Tungkol sa Amin", summary: "Ang vision, brand pillars, at kung bakit naiiba ang BaseCamp CamSur." },
     "/about/design": { label: "Disenyo at lugar", summary: "Paano dinisenyo ang site para sa performance, kalikasan, at lugar." },
@@ -791,7 +794,7 @@ const fil: UiDict = {
     "/schedule/book?service=appointment": "Recovery appointments",
     "/about#different": "Kung bakit kami naiiba",
   },
-  classesMenuText: "{count} HYROX-style na station, bawat isa may coached class linggo-linggo.",
+  classesMenuText: "{count} HYROX-style na station, may coached class simula sa pagbubukas.",
 };
 
 export const UI: Record<Locale, UiDict> = { en, fil };

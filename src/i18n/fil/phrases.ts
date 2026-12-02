@@ -23,20 +23,20 @@ export const FIL_PHRASES: Readonly<Record<string, string>> = {
   "Now being built": "Itinatayo na ngayon",
   "Train & recover": "Mag-train at mag-recover",
   "in Pili, CamSur": "sa Pili, CamSur",
-  "A gym, coached classes and recovery (cold plunge, sauna, therapy) in one place, in Camarines Sur, Philippines.":
-    "Gym, mga coached class at recovery (cold plunge, sauna, therapy) sa iisang lugar, dito sa Camarines Sur.",
+  "A gym, coached classes and recovery (ice bath and sauna at launch) in one place, in Camarines Sur, Philippines.":
+    "Gym, mga coached class at recovery (ice bath at sauna sa pagbubukas) sa iisang lugar, dito sa Camarines Sur.",
   "Join early access": "Sumali sa early access",
   "See the facilities": "Tingnan ang mga pasilidad",
   // The three lines of the home statement are rebalanced in Filipino (similar lengths), so none overflows.
-  "The Philippines' first": "Ang kauna-unahang integrated",
-  "integrated sports, fitness": "sports, fitness at wellness",
+  "A new integrated": "Isang bagong integrated",
+  "sports, fitness": "sports, fitness at wellness",
   "& wellness destination": "destination sa Pilipinas",
   "Basecamp CamSur represents a bold new category in sports tourism: an integrated destination where elite performance training, evidence-based recovery, and authentic lifestyle converge to create transformative experiences.":
     "Bagong klase ng sports tourism ang Basecamp CamSur: isang integrated destination kung saan nagsasama ang elite performance training, recovery na batay sa siyensya, at tunay na lifestyle para sa mga karanasang talagang nagpapabago.",
   "Purpose-built performance training zones combining CrossFit, functional fitness, and endurance programming in a world-class outdoor environment.":
     "Mga training zone na ginawa para sa performance: CrossFit, functional fitness at endurance programming sa world-class na outdoor na kapaligiran.",
-  "Comprehensive recovery infrastructure featuring contrast therapy, cold plunge pools, saunas, and dedicated wellness facilities.":
-    "Kumpletong recovery facilities: contrast therapy, cold plunge pools, sauna, at mga pasilidad para sa wellness.",
+  "Recovery that starts with an ice bath and sauna at launch, with contrast therapy, plunge pools and a full wellness level planned.":
+    "Recovery na nagsisimula sa ice bath at sauna sa pagbubukas, at nakaplano ang contrast therapy, plunge pools at buong wellness level.",
   "A thriving community ecosystem where athletes connect, grow, and belong. Designed for long stays and lasting impact.":
     "Isang masiglang komunidad kung saan nagkakakilala, lumalago at may kinabibilangan ang mga atleta. Ginawa para sa mahabang pananatili at pangmatagalang resulta.",
   "Explore all classes": "Tingnan lahat ng klase",

@@ -52,7 +52,7 @@ export const SECTION_IDS: readonly SectionId[] = ["programs", "facilities", "mem
 export const CONTACT_PAGE: SitePage = {
   href: "/contact",
   label: "Contact",
-  summary: "Ways to reach BaseCamp CamSur, the inquiry form, and directions.",
+  summary: "Ways to reach BaseCamp CamSur: email, phone, WhatsApp, and directions.",
   image: "/images/facilities/facility-front.jpg",
   imageAlt: "The front of the BaseCamp CamSur facility",
   adminTab: "settings",
@@ -109,7 +109,7 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
       }),
       page({
         href: "/facilities/recovery", label: "Recovery",
-        summary: "Plunge pools, hyperbaric and therapy rooms.",
+        summary: "Sauna and ice bath at launch; plunge pools, hyperbaric and therapy rooms planned.",
         image: "/images/facilities/2F Plunge.webp", imageAlt: "Render of the BaseCamp plunge pools", adminTab: "recovery",
       }),
       page({
@@ -154,6 +154,11 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
         summary: "Starting prices for packs, passes, yoga, recovery, camps, and corporate bookings.",
         image: "/images/membership/generated/price-guide-gym-reception-v2.webp", imageAlt: "BaseCamp CamSur gym reception", adminTab: "pricing",
       }),
+      page({
+        href: "/membership/policies", label: "Booking rules & policies", tabLabel: "Policies",
+        summary: "What is set now, and the booking terms published before opening.",
+        image: "/images/membership/generated/price-guide-gym-reception-v2.webp", imageAlt: "BaseCamp CamSur gym reception", adminTab: "pricing",
+      }),
     ],
     menu: {
       text: "Early rates, membership tiers, passes, and recovery pricing.",
@@ -162,6 +167,7 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
         { href: "/membership/founding", label: "Founding members" },
         { href: "/membership/launch-promotions", label: "Launch promotions" },
         { href: "/membership/price-guide", label: "Passes, recovery & more" },
+        { href: "/membership/policies", label: "Booking rules & policies" },
         { href: "/membership#tiers", label: "Choose a plan" },
       ],
     },
@@ -219,6 +225,16 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
         image: "/images/visit/generated/basecamp-camp-group.webp", imageAlt: "BaseCamp camp guests relaxing with their coach between training blocks", adminTab: "pricing",
       }),
       page({
+        href: "/visit/first-visit", label: "Your first visit", tabLabel: "First visit",
+        summary: "Five steps from booking to recovery, and what to bring.",
+        image: "/images/schedule/generated/timetable-class-briefing.webp", imageAlt: "Coach briefing gym members beside a weekly session board", adminTab: "settings",
+      }),
+      page({
+        href: "/visit/groups", label: "Groups & teams", tabLabel: "Groups",
+        summary: "School teams, gyms, companies and offices: send one group request.",
+        image: "/images/visit/generated/basecamp-camp-group.webp", imageAlt: "BaseCamp camp guests relaxing with their coach between training blocks", adminTab: "pricing",
+      }),
+      page({
         href: "/visit/why-camsur", label: "Why CamSur",
         summary: "Freshwater, forest, and mountain training in Camarines Sur.",
         image: "/images/visit/generated/why-camsur-basecamp-community.webp", imageAlt: "Athletes and visitors gathering inside the BaseCamp CamSur cafeteria and lounge", adminTab: "whyCamsur",
@@ -230,6 +246,8 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
       image: "/images/programs/generated/endurance.webp", imageAlt: "Athlete running on a curved treadmill in the open-air gym with mountains behind",
       highlights: [
         { href: "/visit/camps", label: "Camps & trips" },
+        { href: "/visit/first-visit", label: "Your first visit" },
+        { href: "/visit/groups", label: "Groups & teams" },
         { href: "/visit/why-camsur", label: "Why CamSur" },
       ],
     },
@@ -286,7 +304,7 @@ export function getSections(_programmes: readonly ProgrammeRef[]): SiteSection[]
       pages: [...s.pages],
       menu: {
         ...s.menu,
-        text: `${NUMBER_WORDS[WORKOUT_TYPES.length] ?? WORKOUT_TYPES.length} HYROX-style stations, each with a weekly coached class.`,
+        text: `${NUMBER_WORDS[WORKOUT_TYPES.length] ?? WORKOUT_TYPES.length} HYROX-style stations, with coached classes from opening.`,
         // Highlights are the station classes (brand book 2026, "Eight stations. One engine."), in station order.
         highlights: WORKOUT_TYPES.map((w) => ({ href: `/classes/styles/${w.slug}`, label: w.title })),
       },

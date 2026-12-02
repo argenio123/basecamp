@@ -139,7 +139,7 @@ export const WORKOUT_GROUPS: readonly WorkoutGroup[] = [
   {
     id: "stations",
     title: "Eight stations. One engine.",
-    description: "Each station follows a 1 km run. Every station has a weekly coached class.",
+    description: "Each station follows a 1 km run. Coached station classes start when we open.",
     slugs: ["skierg-conditioning", "sled-push", "sled-pull", "burpee-broad-jumps", "rowing", "farmers-carry", "sandbag-lunges", "wall-balls"],
   },
 ] as const;

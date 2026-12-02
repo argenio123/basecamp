@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PriceGuidePage() {
-  const { pricing } = await getSiteContent();
+  const { pricing, recovery } = await getSiteContent();
   const tierGroups = groupsFor(pricing.groups, "overview");
   const otherGroups = pricing.groups.filter((g) => !tierGroups.includes(g));
 
@@ -29,10 +29,10 @@ export default async function PriceGuidePage() {
       glance={{ summary: t("Packs and day passes.\nYoga and recovery.\nCamps and teams."), statement: true }}
       related={["/membership#tiers", "/membership/launch-promotions"]}
       cta={<>
-        <CtaBand eyebrow={t("Price guide")} title={t("Need help choosing?")} label={t("Talk to us")} href="/membership#tiers" />
+        <CtaBand eyebrow={t("Price guide")} title={t("Need help choosing?")} label={t("Talk to us")} href="/contact" />
       </>}
     >
-      <FromPrices id="from-prices" groups={otherGroups} eyebrow={t("Price guide")} title={t("Passes, recovery and more.")} intro={t(AUDIENCE_INTRO)} />
+      <FromPrices id="from-prices" groups={otherGroups} disclaimer={recovery.disclaimer} eyebrow={t("Price guide")} title={t("Passes, recovery and more.")} intro={t(AUDIENCE_INTRO)} />
     </DetailTemplate>
   );
 }

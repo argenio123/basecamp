@@ -675,6 +675,9 @@ html main .mb-px-panel-head h3 { margin: 0; color: var(--white); font: 400 clamp
 .mb-px-items li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
 .mb-px-item-name { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; color: var(--white); font: 600 15px/1.3 var(--font-poppins), sans-serif; }
 .mb-px-item-name em { color: var(--signal); font: 400 9.5px/1.2 var(--font-geist-mono), monospace; font-style: normal; letter-spacing: .1em; text-transform: uppercase; }
+/* Per-item "Planned" / "Phase 2" pill on the price guide (only when the category itself has no shared badge). */
+.mb-px-item-status { align-self: center; padding: 2px 7px; font: 400 9px/1.2 var(--font-geist-mono), monospace; letter-spacing: .1em; }
+.mb-px-chooser-name .mb-px-item-status { margin-left: 8px; vertical-align: middle; }
 .mb-px-dots { flex: 1; min-width: 16px; border-bottom: 1px dotted rgba(255,255,255,.2); transform: translateY(-4px); }
 .mb-px-item-price { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 6px; max-width: 58%; text-align: right; }
 .mb-px-item-price strong { color: var(--white); font: 400 18px/1 var(--font-display), var(--font-poppins), sans-serif; white-space: nowrap; }
@@ -2273,3 +2276,25 @@ html main .mb-auth-plans-head h2 { margin: 0; color: var(--ink); font: 400 clamp
 .mb-auth--club .mb-auth-eye { top: auto; bottom: 5px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 8px; color: #6f6f66; transform: none; }
 .mb-auth--club .mb-auth-eye:hover, .mb-auth--club .mb-auth-eye:focus-visible { background: var(--paper); color: var(--ink); }
 .mb-auth-eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Information pages (src/components/sections/InfoSections.tsx): rows, checklist, tile extras ---------- */
+.ib-tiles { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.ib-points { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.ib-points li { position: relative; padding-left: 16px; color: rgba(255,255,255,.78); font-size: 13.5px; line-height: 1.45; }
+.ib-points li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 999px; background: var(--signal); }
+.ib-tile-link { margin-top: auto; color: var(--signal); font: 700 11px/1.3 var(--font-poppins), sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.ib-tile-link:hover, .ib-tile-link:focus-visible { text-decoration: underline; }
+.ib-rows { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ib-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+html main .ib-rows strong { color: var(--ink); font: 400 clamp(17px, 1.4vw, 21px)/1.1 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
+.ib-rows span { color: var(--olive); font-size: 15px; line-height: 1.55; }
+.ib-tbc { display: inline-block; margin: 0 10px 4px 0; padding: 3px 9px; border: 1px dashed currentColor; border-radius: 999px; color: var(--ink); font: 400 10px/1.3 var(--font-geist-mono), monospace; font-style: normal; letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; }
+.ib-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; margin: 0; padding: 0; list-style: none; }
+.ib-checks li { position: relative; padding-left: 28px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.ib-checks li::before { content: ""; position: absolute; left: 0; top: .4em; width: 12px; height: 12px; border-radius: 999px; background: var(--signal); box-shadow: inset 0 0 0 2px var(--ink); }
+.ib-note { margin: 24px 0 0; max-width: 70ch; color: var(--olive); font-size: 14px; line-height: 1.55; }
+.sd-ev-dark .ib-note { color: rgba(255,255,255,.66); }
+.ib-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+@media (max-width: 720px) {
+  .ib-rows > li, .ib-checks { grid-template-columns: 1fr; }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CheckoutPanel from "@/components/payments/CheckoutPanel";
@@ -7,6 +8,7 @@ import { dateLabel } from "@/components/payments/PaymentReceipt";
 import "@/components/payments/payments.css";
 import { formatPhp } from "@/content/format";
 import { getSiteContent } from "@/content/get";
+import { HINT_COOKIE } from "@/lib/auth/session";
 import { currentMember } from "@/lib/members/session";
 import { loginHref } from "@/lib/members/types";
 import { findPayable } from "@/lib/payments/catalog";
@@ -88,6 +90,8 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
   const spots = founding && !founding.returning && content.settings.founding.showCounter ? await foundingSpots(content) : null;
   const now = new Date();
   const start = status?.active ? new Date(status.paidThrough) : now;
+  // Staff (signed in to /admin) also see how to switch payments on; visitors only see when it opens and what to do now.
+  const staff = (await cookies()).get(HINT_COOKIE)?.value === "1";
 
   const details: { label: string; value: string }[] = [
     { label: kind === "membership" ? "Plan" : "Item", value: item.name },
@@ -149,7 +153,8 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
           <CheckoutPanel itemId={item.id} details={details} subtotal={amount} subtotalLabel={deposit ? "Deposit" : "Subtotal"} canPay={configured} canPaypal={paypalOn}
             founding={founding ? { discount: amount - founding.rate.amount, note: founding.returning ? "Your founding rate stays locked in." : spots ? `${spots.left} of ${spots.cap} founding spots left.` : "Limited founding spots." } : undefined} />
           {foundingMissed && <p className="py-error" role="status">{foundingMissed} Standard pricing applies.</p>}
-          {!configured && !paypalOn && <p className="py-error" role="status">Online payment isn&apos;t switched on yet. Add the PayMongo or PayPal keys to turn it on.</p>}
+          {!configured && !paypalOn && <p className="py-error" role="status">Online payment opens at launch. Until then, <Link href="/schedule/book">send a booking request</Link> and our team confirms it with you by email or phone.</p>}
+          {!configured && !paypalOn && staff && <p className="py-test">Staff only: add the PayMongo or PayPal keys to switch online payment on.</p>}
           {((configured && paymongoTestMode()) || (paypalOn && paypalTestMode())) && <p className="py-test">Test mode: no real money is charged.</p>}
           <p className="py-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Secure checkout by PayMongo and PayPal</p>
           <Link className="py-link" href="/membership/price-guide">Back to the price guide</Link>

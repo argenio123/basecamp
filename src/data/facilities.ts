@@ -266,23 +266,24 @@ export const SIGNATURE_PREVIEW = 6;
 export const FACILITIES_CTA = { eyebrow: "Come and see", title: "Experience the space.", body: "Join early access to receive preview and tour announcements when they become available.", label: "Register for previews" };
 
 /* ---------- Interior rooms: the only spaces shown on /facilities (1st floor = the v2 renders, 2nd floor = recovery level) ---------- */
-export type Room = { title: string; body: string; image: string; imageAlt: string };
+/** `availability` marks a room that is not part of the launch build (shown as "Planned" / "Phase 2" on its render). */
+export type Room = { title: string; body: string; image: string; imageAlt: string; availability?: Availability };
 const f1 = (name: string) => `/images/facilities/1st floor- ${name}-v2.webp`;
 const f2 = (name: string) => `/images/facilities/2F ${name}.webp`;
 
 export const ROOMS = {
   crossfit: { title: "CrossFit-style area", body: "Rigs, platforms, open floor.", image: f1("crossfit area"), imageAlt: "Render of the BaseCamp CrossFit-style training area" },
   gym: { title: "Fitness gym", body: "Strength and cardio, open access.", image: f1("gym area"), imageAlt: "Render of the BaseCamp fitness gym" },
-  yoga: { title: "Yoga studio", body: "Stretch, breathe, reset.", image: f1("yoga"), imageAlt: "Render of the BaseCamp yoga and movement studio" },
+  yoga: { title: "Yoga studio", body: "Stretch, breathe, reset.", image: f1("yoga"), imageAlt: "Render of the BaseCamp yoga and movement studio", availability: "phase-2" },
   lobby: { title: "Lobby", body: "Check in and meet up.", image: f1("lobby"), imageAlt: "Render of the BaseCamp lobby and reception" },
   cafe: { title: "Café", body: "Refuel after training.", image: f1("cafeteria"), imageAlt: "Render of the BaseCamp cafeteria" },
   work: { title: "Work area", body: "Laptop time between sessions.", image: f1("office area"), imageAlt: "Render of the BaseCamp work area" },
   lockersW: { title: "Women's lockers", body: "Store, change, go.", image: f1("women's locker room"), imageAlt: "Render of the women's locker room" },
   lockersM: { title: "Men's lockers", body: "Store, change, go.", image: f1("men's locker room"), imageAlt: "Render of the men's locker room" },
   showers: { title: "Showers", body: "Rinse off and reset.", image: f1("men's shower room"), imageAlt: "Render of the shower room" },
-  plunge: { title: "Plunge pools", body: "Hot and cold, side by side.", image: f2("Plunge"), imageAlt: "Render of the hot and cold plunge pools" },
-  hyperbaric: { title: "Hyperbaric chamber", body: "Oxygen therapy, screened first.", image: f2("New Hyperbaric"), imageAlt: "Render of the hyperbaric chamber room" },
-  therapy: { title: "Therapy rooms", body: "Massage and bodywork.", image: f2("Therapy"), imageAlt: "Render of a treatment room" },
+  plunge: { title: "Plunge pools", body: "Hot and cold, side by side.", image: f2("Plunge"), imageAlt: "Render of the hot and cold plunge pools", availability: "planned" },
+  hyperbaric: { title: "Hyperbaric chamber", body: "Oxygen therapy, screened first.", image: f2("New Hyperbaric"), imageAlt: "Render of the hyperbaric chamber room", availability: "planned" },
+  therapy: { title: "Therapy rooms", body: "Massage and bodywork.", image: f2("Therapy"), imageAlt: "Render of a treatment room", availability: "planned" },
   recoveryLounge: { title: "Recovery lounge", body: "Rest between sessions.", image: f2("New Lobby"), imageAlt: "Render of the recovery-level lounge" },
   recoveryShowers: { title: "Recovery showers", body: "Right on the recovery level.", image: f2("Shower"), imageAlt: "Render of the recovery-level showers" },
 } satisfies Record<string, Room>;

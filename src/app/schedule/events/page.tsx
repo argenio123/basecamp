@@ -10,7 +10,7 @@ import { getUi, t } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Competitions & events",
-  description: "Weekly gym competitions and BaseCamp CamSur leaderboards.",
+  description: "Planned weekly gym competitions and leaderboards at BaseCamp CamSur, starting when we open.",
   alternates: alternatesFor("/schedule/events"),
 };
 
@@ -25,14 +25,14 @@ export default async function ScheduleEventsPage() {
   return (
     <DetailTemplate
       path="/schedule/events"
-      hero={<PageHero variant="compact" title={t("Race the floor. Compete every week.")} intro={t("Weekly competition and leaderboards.")} image="/images/schedule/generated/gym-competition-night.webp" imageAlt={t("Athletes racing weighted sleds during a gym competition")} />}
-      glance={{ summary: t("Race the floor.\nChase your best.\nCompete every week."), statement: true }}
+      hero={<PageHero variant="compact" title={t("Race the floor. Events start when we open.")} intro={t("Planned weekly competitions and leaderboards. Dates are announced before opening.")} image="/images/schedule/generated/gym-competition-night.webp" imageAlt={t("Athletes racing weighted sleds during a gym competition")} />}
+      glance={{ summary: t("Race the floor.\nChase your best.\nEvents start when we open."), statement: true }}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}
     >
       <section className="section sd-ev" id="competition">
         <div className="shell">
           <div className="sd-tt-head sd-tt-head-light" data-reveal>
-            <div><p className="sd-tt-eyebrow">{t("Every week")}</p><h2>{t("Something to chase.")}</h2></div>
+            <div><p className="sd-tt-eyebrow">{t("Planned formats")}</p><h2>{t("Something to chase.")}</h2></div>
           </div>
           <div className="sd-ev-compete sd-ev-compete--short">
             <ul className="sd-ev-rows" data-reveal="stagger">{weekly.map((e, i) => <RecurringRow event={e} index={i} key={e.id} />)}</ul>

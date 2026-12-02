@@ -25,7 +25,7 @@ export default async function AboutDesignPage() {
       path="/about/design"
       hero={<PageHero title={DESIGN_HERO.title} intro={DESIGN_HERO.intro} image={DESIGN_HERO.image} imageAlt={DESIGN_HERO.imageAlt} />}
       glance={{ summary: ABOUT_GLANCE.design, statement: true }}
-      cta={<CtaBand title={ABOUT_CTA.title} body={ABOUT_CTA.body} label={c.settings.founding.enabled ? c.settings.founding.ctaLabel || undefined : undefined} href="/contact" />}
+      cta={<CtaBand title={ABOUT_CTA.title} body={ABOUT_CTA.body} label={c.settings.founding.enabled ? c.settings.founding.ctaLabel || undefined : undefined} href={c.settings.founding.enabled ? "/membership/founding" : "/contact"} />}
     >
       <Plan id="place" {...FLOOR_PLAN} />
     </DetailTemplate>

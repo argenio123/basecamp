@@ -29,6 +29,12 @@ export const metadata: Metadata = {
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
+/** FAQ topics by question id (content ids). Questions added in the admin with other ids land in "More questions". */
+const FAQ_GROUPS = [
+  { title: "Passes and booking", ids: ["validity", "guest-passes", "freeze", "cancel"] },
+  { title: "Prices and offers", ids: ["peak", "founding", "recovery-bundle", "early-booking"] },
+];
+
 // Detail template: hero → statement → Common questions (numbered accordion rows) → Member platform (Ink board of
 // tiles) → CTA. Same heading / row / board language as the other pages. Anchors kept: #faq, #platform.
 export default async function MembershipFaqPage() {
@@ -36,6 +42,11 @@ export default async function MembershipFaqPage() {
   // "{foundingCap}" in an answer shows the founding member cap from Settings, so the FAQ can't drift from it.
   const cap = String(Math.max(0, Math.floor(settings.founding.cap)));
   const faq = pricing.faq.map((f) => ({ ...f, answer: f.answer.replaceAll("{foundingCap}", cap) }));
+  const known = FAQ_GROUPS.flatMap((g) => g.ids);
+  const groups = [...FAQ_GROUPS.map((g) => ({ title: t(g.title), items: faq.filter((f) => g.ids.includes(f.id)) })), { title: t("More questions"), items: faq.filter((f) => !known.includes(f.id)) }]
+    .filter((g) => g.items.length > 0);
+  // Numbers run on across the groups.
+  const start = groups.map((_, i) => groups.slice(0, i).reduce((sum, g) => sum + g.items.length, 0));
   // Once real online payment is on, joining and paying online is live: drop it from the coming-soon list.
   const live = paymentsLive();
   const platform = (live ? PLATFORM.filter((p) => !("live" in p && p.live)) : PLATFORM).map((p) => ({ title: t(p.title), body: t(p.body) }));
@@ -53,18 +64,26 @@ export default async function MembershipFaqPage() {
           <div className="shell">
             <div className="sd-tt-head sd-tt-head-light" data-reveal>
               <div><p className="sd-tt-eyebrow">{t("Common questions")}</p><h2>{t("Answers before you join.")}</h2></div>
-              <p>{t("Tap a question to open the answer. Can't find yours?")} <Link href={localHref("/contact")} className="fq-inline">{t("Contact the team")}</Link>.</p>
+              <p>{t("Tap a question to open the answer. Can't find yours?")} <Link href={localHref("/contact")} className="fq-inline">{t("Contact the team")}</Link>. {t("Terms still being set:")} <Link href={localHref("/membership/policies")} className="fq-inline">{t("Booking rules")}</Link>.</p>
             </div>
-            <ol className="fq-list" data-reveal="stagger">
-              {faq.map((f, n) => (
-                <li key={f.id} style={{ "--i": n } as CSSProperties}>
-                  <details className="fq-item">
-                    <summary><span className="fq-num">{pad(n)}</span><span className="fq-q">{f.question}</span><i aria-hidden="true" /></summary>
-                    <p>{f.answer}</p>
-                  </details>
-                </li>
-              ))}
-            </ol>
+            {groups.map((g, gi) => (
+              <div className="sd-ev-group" key={g.title}>
+                <h3 className="sd-ev-subhead">{g.title}</h3>
+                <ol className="fq-list" start={start[gi] + 1} data-reveal="stagger">
+                  {g.items.map((f, i) => {
+                    const n = start[gi] + i;
+                    return (
+                      <li key={f.id} style={{ "--i": i } as CSSProperties}>
+                        <details className="fq-item">
+                          <summary><span className="fq-num">{pad(n)}</span><span className="fq-q">{f.question}</span><i aria-hidden="true" /></summary>
+                          <p>{f.answer}</p>
+                        </details>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            ))}
           </div>
         </section>
       )}

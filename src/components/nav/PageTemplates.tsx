@@ -93,7 +93,8 @@ export function DetailTemplate({ path, hero, glance, crumbLabel, related, relate
   return (
     <>
       {hero}
-      {!NO_BREADCRUMBS.has(sectionKeyFor(path)) && !MEMBERSHIP_STYLE_PAGES.has(path) && <Breadcrumbs current={path} label={crumbLabel} />}
+      {/* Sections without the visible trail still get the BreadcrumbList JSON-LD for search results. */}
+      <Breadcrumbs current={path} label={crumbLabel} jsonLdOnly={NO_BREADCRUMBS.has(sectionKeyFor(path)) || MEMBERSHIP_STYLE_PAGES.has(path)} />
       <AtAGlance ghost={SECTION_FEATURES[sectionKeyFor(path)].ghost} {...glance} />
       {children}
       {marquee && showsMarquee(path) && <Marquee text={SECTION_FEATURES[sectionKeyFor(path)].marquee} tone="stone" />}

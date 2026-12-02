@@ -55,8 +55,10 @@ export const PHRASES_MEMBERSHIP: Readonly<Record<string, string>> = {
   "Benefits": "Mga benepisyo",
 
   // FromPrices (price guide board)
-  "Get a Book": "Mag-book",
-  "Inquire": "Magtanong",
+  "Choose": "Pumili",
+  "Send a request": "Magpadala ng request",
+  "Buy standard": "Bilhin ang standard",
+  "Buy weekend": "Bilhin ang weekend",
   "Choose what to book": "Piliin ang ibu-book",
   "Coming soon": "Malapit na",
   "Close": "Isara",
@@ -112,4 +114,36 @@ export const PHRASES_MEMBERSHIP: Readonly<Record<string, string>> = {
   "Every price beyond the monthly tiers in one place: class packs, day passes and open gym, yoga, recovery, camps, and team bookings, each with its full details.":
     "Lahat ng presyo bukod sa buwanang tiers sa iisang lugar: class packs, day passes at open gym, yoga, recovery, camps, at team bookings, bawat isa kumpleto ang detalye.",
   // "Price guide", "Need help choosing?" and "Talk to us" are shared with /contact and /membership (../phrases.ts).
+  // ---------- /membership/policies ----------
+  "Booking rules & policies": "Booking rules at policies",
+  "BaseCamp CamSur booking rules and membership policies: what is already set (pass validity, how bookings are confirmed) and what is published before opening.":
+    "Booking rules at membership policies ng BaseCamp CamSur: ano na ang nakatakda (validity ng pass, paano kinukumpirma ang booking) at ano ang ilalathala bago magbukas.",
+  "Booking rules.": "Booking rules.",
+  "What is already set, and the terms we publish before opening.": "Ano na ang nakatakda, at ang mga tuntuning ilalathala namin bago magbukas.",
+  "What is set.\nWhat is still open.\nNo surprises.": "Ano na ang nakatakda.\nAno pa ang bukas.\nWalang sorpresa.",
+  "Questions?": "May tanong?",
+  "Ask before you join.": "Magtanong bago sumali.",
+  "Set now": "Nakatakda na",
+  "What we can tell you today.": "Ang masasabi namin ngayon.",
+  "Booking requests": "Mga booking request",
+  "Every request is confirmed by the team by email or phone. A request is not a booking until it is confirmed.":
+    "Kinukumpirma ng team ang bawat request sa email o telepono. Hindi pa booking ang request hangga't hindi ito nakukumpirma.",
+  "To be confirmed before opening": "Kukumpirmahin bago magbukas",
+  "Still being set.": "Itinatakda pa.",
+  "The BaseCamp team publishes these terms here and in the": "Ilalathala ng BaseCamp team ang mga tuntuning ito dito at sa",
+  "terms of use": "terms of use",
+  "before opening.": "bago magbukas.",
+  "Booking window": "Booking window",
+  "How far ahead you can book a class.": "Gaano kaaga ka puwedeng mag-book ng class.",
+  "Late cancellation": "Late cancellation",
+  "How late you can cancel a class without losing it.": "Hanggang kailan ka puwedeng magkansela ng class nang hindi ito nasasayang.",
+  "No-shows": "Mga no-show",
+  "What happens if you miss a booked class.": "Ano ang mangyayari kung hindi ka sumipot sa na-book na class.",
+  "Waitlist": "Waitlist",
+  "How a place is offered when a full class frees up.": "Paano iniaalok ang puwesto kapag may nabakante sa punong class.",
+  "Membership freeze": "Membership freeze",
+  "Whether and for how long you can pause a membership.": "Kung puwede at gaano katagal mo puwedeng i-pause ang membership.",
+  "Refunds": "Mga refund",
+  "When a payment can be refunded.": "Kailan puwedeng i-refund ang bayad.",
+  "Have a question these do not answer yet?": "May tanong na hindi pa nasasagot dito?",
 };

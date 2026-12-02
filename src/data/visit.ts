@@ -2,7 +2,8 @@
 // Stage 3 (§1): /visit = getting there + map; /visit/camps = camps + pricing; /visit/why-camsur = destination reasons + lake training.
 import type { Availability } from "@/content/types";
 
-export type VisitItem = { title: string; body?: string; availability?: Availability };
+/** `ownerPending`: written but not shown until the owner confirms the partner can be named publicly. */
+export type VisitItem = { title: string; body?: string; availability?: Availability; ownerPending?: boolean };
 
 // ---------- /visit (overview) ----------
 export const VISIT_META = {
@@ -31,8 +32,8 @@ export const GETTING_THERE = {
     { title: "Flights to Naga or Legazpi", body: "Airlines fly to both airports." },
     { title: "Car rental", body: "Car rental services." },
     { title: "Van transfers", body: "Van transfer operators." },
-    { title: "Villa Del Rey shuttle", body: "Shuttle coordination: details to be announced." },
-  ] satisfies VisitItem[],
+    { title: "Villa Del Rey shuttle", body: "Shuttle coordination: details to be announced.", ownerPending: true },
+  ] satisfies VisitItem[] as VisitItem[],
 };
 
 export const VISIT_CTA = { eyebrow: "Plan your visit" };

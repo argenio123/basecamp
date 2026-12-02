@@ -121,7 +121,7 @@ export const WORKOUT_GROUPS: readonly WorkoutGroup[] = [
   {
     id: "stations",
     title: "Walong station. Iisang engine.",
-    description: "Bawat station ay sinusundan ng 1 km na takbo. Bawat station ay may lingguhang coached class.",
+    description: "Bawat station ay sinusundan ng 1 km na takbo. Magsisimula ang mga coached station class pagbukas namin.",
     slugs: ["skierg-conditioning", "sled-push", "sled-pull", "burpee-broad-jumps", "rowing", "farmers-carry", "sandbag-lunges", "wall-balls"],
   },
 ];

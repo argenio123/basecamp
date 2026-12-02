@@ -24,7 +24,7 @@ export const PHRASES_FACILITIES: Readonly<Record<string, string>> = {
   "Training zones": "Mga training zone",
   "Inside the BaseCamp CamSur training floor: a CrossFit-style area, a complete fitness gym, a yoga studio, and the planned equipment.":
     "Silipin ang training floor ng BaseCamp CamSur: CrossFit-style na area, kumpletong fitness gym, yoga studio, at ang mga nakaplanong equipment.",
-  "Lift. Move. Sweat.\nThree rooms to train.\nAll under one roof.": "Buhat. Galaw. Pawis.\nTatlong kuwarto para mag-train.\nLahat sa iisang bubong.",
+  "Lift. Move. Sweat.\nTwo rooms at launch.\nAll under one roof.": "Buhat. Galaw. Pawis.\nDalawang kuwarto sa pagbubukas.\nLahat sa iisang bubong.",
   "Zones": "Mga zone",
   "Strength & cardio": "Strength at cardio",
   "Racks, barbells, bikes and rowers. Open access.": "Racks, barbells, bikes at rowers. Open access.",
@@ -32,8 +32,8 @@ export const PHRASES_FACILITIES: Readonly<Record<string, string>> = {
   "Sleds, ropes, wall balls and sandbags.": "Sleds, ropes, wall balls at sandbags.",
 
   // ---------- /facilities/recovery ----------
-  "Inside the BaseCamp CamSur recovery level: hot and cold plunge pools, a hyperbaric chamber, therapy rooms, a recovery lounge, and showers.":
-    "Silipin ang recovery level ng BaseCamp CamSur: mainit at malamig na plunge pools, hyperbaric chamber, mga therapy room, recovery lounge, at mga shower.",
+  "The BaseCamp CamSur recovery level as designed: sauna and ice bath at launch, with plunge pools, a hyperbaric chamber and therapy rooms planned, plus a recovery lounge and showers.":
+    "Ang recovery level ng BaseCamp CamSur ayon sa disenyo: sauna at ice bath sa pagbubukas, at nakaplano ang plunge pools, hyperbaric chamber at mga therapy room, kasama ang recovery lounge at mga shower.",
   "Cold. Heat. Contrast.\nA full recovery level.\nBuilt for camp volume.": "Lamig. Init. Contrast.\nIsang buong recovery level.\nKayang-kaya ang dami ng camp.",
 
   // ---------- /facilities/lifestyle ----------
@@ -54,4 +54,18 @@ export const PHRASES_FACILITIES: Readonly<Record<string, string>> = {
   "Recovery": "Recovery",
   "At launch": "Sa pagbukas",
   "Phase 2 or planned": "Phase 2 o nakaplano",
+  // ---------- /facilities/recovery (safety) ----------
+  "Safety first": "Kaligtasan muna",
+  "Before heat or cold.": "Bago ang init o lamig.",
+  "Sauna and cold water are strong stimuli. Read this before your first session.": "Malakas ang epekto ng sauna at malamig na tubig sa katawan. Basahin ito bago ang unang session mo.",
+  "Check with your doctor first if you are pregnant or have a heart condition, high or low blood pressure, or another medical condition.":
+    "Kumonsulta muna sa doktor kung buntis ka o may sakit sa puso, mataas o mababang presyon, o iba pang kondisyong medikal.",
+  "Skip the sauna and ice bath after alcohol, or if you feel unwell.": "Huwag munang mag-sauna o mag-ice bath kung nakainom ka ng alak, o kung masama ang pakiramdam mo.",
+  "Drink water before and after, and get out straight away if you feel dizzy, faint or numb.":
+    "Uminom ng tubig bago at pagkatapos, at umahon agad kapag nahihilo ka, parang hihimatayin, o namamanhid.",
+  "Tell a team member at once if you or anyone near you feels unwell.": "Sabihan agad ang team member kung masama ang pakiramdam mo o ng sinumang malapit sa iyo.",
+  "Recovery rules": "Mga patakaran sa recovery",
+  "The youngest age allowed in the sauna and ice bath.": "Ang pinakabatang edad na puwede sa sauna at ice bath.",
+  "Session limits": "Limitasyon bawat session",
+  "Time limits and water and air temperatures for each session.": "Limitasyon sa oras, at temperatura ng tubig at hangin para sa bawat session.",
 };
