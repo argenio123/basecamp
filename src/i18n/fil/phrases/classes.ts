@@ -45,4 +45,16 @@ export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   "Three ways in: a beginner on-ramp, the coached group class, and open gym once you train on your own.":
     "Tatlong paraan para magsimula: beginner on-ramp, ang coached group class, at open gym kapag kaya mo nang mag-train nang mag-isa.",
   "Request a first session": "Mag-request ng unang session",
+  // ---------- /classes "Station classes at a glance" (StationGuide.tsx) + class-page specs line ----------
+  "Station classes at a glance": "Mga station class sa isang tingin",
+  "Pick your station.": "Piliin ang station mo.",
+  "Every station class is coach-led and scaled to you. Intensity runs on one scale: Easy, Moderate, High, Max.":
+    "May coach ang bawat station class at ini-scale ito sa iyo. Iisang scale ang intensity: Magaan, Katamtaman, Mataas, Todo.",
+  "Lengths are planned; the final length of each class is shown before booking opens.":
+    "Nakaplano pa lang ang haba; ipapakita ang huling haba ng bawat class bago magbukas ang booking.",
+  "Station": "Station",
+  "Format": "Format",
+  "Length": "Haba",
+  "Level": "Level",
+  "Intensity": "Intensity",
 };

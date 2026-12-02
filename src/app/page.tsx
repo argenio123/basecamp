@@ -11,6 +11,7 @@ import Marquee from "@/components/features/Marquee";
 import EarlyAccessLink from "@/components/members/EarlyAccessLink";
 import { TrainAndRecover } from "@/components/home/HomeSections";
 import HomeFoundingSpots from "@/components/home/HomeFoundingSpots";
+import AudienceMenu from "@/components/home/AudienceMenu";
 import { getSiteContent } from "@/content/get";
 import { formatDateLabel } from "@/content/format";
 import type { SiteContent } from "@/content/types";
@@ -119,6 +120,9 @@ export default async function Home() {
       </div>
 
       <Marquee text={SECTION_FEATURES.home.marquee} tone="dark" className={`${gretaros.className} ft-marquee--brand`} gymMarks />
+
+      {/* "Who are you?": one way in per visitor (first time, local member, traveling athlete, group or team). */}
+      <AudienceMenu titleClassName={gretaros.className} />
 
       <section id="ways-to-move" className="section section-dark hm-section" data-home-reveal>
         <ProgramCoverflow titleClassName={gretaros.className} programs={WORKOUT_TYPES.map((w) => ({ title: w.title, description: w.description, image: w.image, href: localHref(`/classes/styles/${w.slug}`) }))} />

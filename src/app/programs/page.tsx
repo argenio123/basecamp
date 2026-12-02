@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { OverviewTemplate } from "@/components/nav/PageTemplates";
 import ClassesEditorialHero from "@/components/programs/ClassesEditorialHero";
+import StationGuide from "@/components/programs/StationGuide";
 import ScheduleExplore from "@/components/schedule/ScheduleExplore";
 import CtaBand from "@/components/sections/CtaBand";
 import { TileSection } from "@/components/sections/InfoSections";
@@ -23,10 +24,10 @@ export default async function ProgramsPage() {
   const { WORKOUT_GROUPS, WORKOUT_TYPES } = getData("workout-types");
   // Station classes in the same list-plus-photo layout as Membership categories and Schedule "Events & booking".
   const group = WORKOUT_GROUPS[0];
-  const stations = group.slugs
+  const stationTypes = group.slugs
     .map((slug) => WORKOUT_TYPES.find((item) => item.slug === slug))
-    .filter((item): item is WorkoutType => item !== undefined)
-    .map(({ slug, title, description, image, imageAlt }) => ({ href: localHref(`/classes/styles/${slug}`), label: title, summary: description, image, imageAlt }));
+    .filter((item): item is WorkoutType => item !== undefined);
+  const stations = stationTypes.map(({ slug, title, description, image, imageAlt }) => ({ href: localHref(`/classes/styles/${slug}`), label: title, summary: description, image, imageAlt }));
   // "Start here": the beginner on-ramp, then the coached group class and open gym most members will buy
   // (programme content, admin-editable and translated in fil/content.ts).
   const start = START_HERE.flatMap((slug) => c.programmes.programmes.filter((p) => p.slug === slug))
@@ -52,6 +53,7 @@ export default async function ProgramsPage() {
       <div id="workout-types">
         <ScheduleExplore eyebrow={t("Classes")} title={group.title} intro={group.description} items={stations} />
       </div>
+      <StationGuide stations={stationTypes} />
     </OverviewTemplate>
   );
 }

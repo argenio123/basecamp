@@ -63,6 +63,12 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
         <div className="shell">
           <div className="pr-dev-statement">
             <p className="pr-dev-statement-text" data-reveal="stagger">{detail ? detail.statement.map((line) => <span key={line}>{line}</span>) : style.description}</p>
+            {/* Duration · level · intensity (src/data/workout-types.ts); the length is the planned one until booking opens. */}
+            <dl className="pr-dev-specs" data-reveal data-reveal-delay="short">
+              <div><dt>{t("Length")}</dt><dd>{style.duration}</dd></div>
+              <div><dt>{t("Level")}</dt><dd>{style.level}</dd></div>
+              <div><dt>{t("Intensity")}</dt><dd>{style.intensity}</dd></div>
+            </dl>
           </div>
         </div>
       </section>
@@ -90,7 +96,7 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
               <p>{t("Tell us your level and when you want to train. The coaching team confirms times and places before opening, and early members get first access to every station class.")}</p>
               <div className="pr-dev-ask-actions">
                 <Link className="button pr-dev-button" href={requestHref}>{t("Request this class")}</Link>
-                <Link className="pr-dev-link pr-dev-link-light" href={localHref("/contact")}>{t("Email or WhatsApp us")}</Link>
+                <Link className="pr-dev-link pr-dev-link-light" href={localHref(`/contact?program=${style.slug}#inquiry`)}>{t("Send us a message")}</Link>
               </div>
             </div>
           </div>

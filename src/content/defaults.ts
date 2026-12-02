@@ -340,10 +340,10 @@ export const DEFAULT_CONTENT: SiteContent = {
       items: [
         { id: "prove-results", title: "Prove results", body: "Outcome-based, not experience-based: baseline testing on arrival and reassessment before you leave.", link: { label: "Learn more", href: "/classes" }, availability: "planned" },
         { id: "recovery-forward", title: "Recovery-forward", body: "Recovery is as important as training. Adaptation happens during recovery, not during training.", link: { label: "Learn more", href: "/facilities/recovery" }, availability: "at-launch" },
-        { id: "own-the-night", title: "Own the night", body: "Weekly training under lights: Night Games, Friday Night Lights and night runs.", link: { label: "Learn more", href: "/schedule/events#night" }, availability: "planned" },
+        { id: "own-the-night", title: "Own the night", body: "Weekly training under lights: Night Games, Friday Night Lights and night runs.", link: { label: "Learn more", href: "/schedule/events#competition" }, availability: "planned" },
         { id: "competition", title: "Constant competition", body: "There's always something to train for, always a leaderboard to climb, always a challenge to attempt.", link: { label: "Learn more", href: "/schedule/events#competition" }, availability: "planned" },
         { id: "food", title: "Performance food", body: "Filipino food isn't just delicious: it's performance fuel.", link: { label: "Learn more", href: "/facilities/lifestyle" }, availability: "planned" },
-        { id: "multi-sport", title: "Multi-sport village", body: "Southeast Asia's first Multi-Sport Training Village: stay for weeks without repeating a session.", link: { label: "Learn more", href: "/classes#disciplines" }, availability: "at-launch" },
+        { id: "multi-sport", title: "Multi-sport village", body: "Southeast Asia's first Multi-Sport Training Village: stay for weeks without repeating a session.", link: { label: "Learn more", href: "/classes#workout-types" }, availability: "at-launch" },
       ],
     },
     afterDark: {
@@ -351,7 +351,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       body: "Lakefront lighting, music, and energy rivaling a concert, and athletes training under the stars. Train hard without the afternoon sun.",
       highlights: ["Night Games (HYROX-style) · weekly", "Friday Night Lights (CrossFit-style) · weekly", "Night runs · weekly"],
       image: `${P}/program-endurance.webp`,
-      cta: { label: "See night programming", href: "/schedule/events#night" },
+      cta: { label: "See night programming", href: "/schedule/events#competition" },
     },
     recoveryTeaser: {
       enabled: true, eyebrow: "Transform", title: "Recovery is infrastructure.",

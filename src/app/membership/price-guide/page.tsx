@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FromPrices from "@/components/membership/FromPrices";
+import StayPicker from "@/components/membership/StayPicker";
 import { groupsFor } from "@/components/membership/pricing";
 import { DetailTemplate } from "@/components/nav/PageTemplates";
 import CtaBand from "@/components/sections/CtaBand";
@@ -7,6 +8,7 @@ import PageHero from "@/components/sections/PageHero";
 import { getSiteContent } from "@/content/get";
 import { alternatesFor } from "@/i18n/paths";
 import { t } from "@/i18n/server";
+import "./price-guide.css";
 
 const PATH = "/membership/price-guide";
 const AUDIENCE_INTRO = "Every price beyond the monthly tiers in one place: class packs, day passes and open gym, yoga, recovery, camps, and team bookings, each with its full details.";
@@ -33,6 +35,7 @@ export default async function PriceGuidePage() {
       </>}
     >
       <FromPrices id="from-prices" groups={otherGroups} disclaimer={recovery.disclaimer} eyebrow={t("Price guide")} title={t("Passes, recovery and more.")} intro={t(AUDIENCE_INTRO)} />
+      <StayPicker id="price-per-day" groups={pricing.groups} />
     </DetailTemplate>
   );
 }

@@ -455,6 +455,8 @@ html main .fc-sec-intro p { margin: 0; color: var(--fc-text); font-size: 17px; l
 html main .fc-show-copy h3 { max-width: 14ch; margin: 0; color: var(--white); font: 400 clamp(38px, 4.6vw, 76px)/.95 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; overflow-wrap: normal; }
 .fc-nowrap { white-space: nowrap; }
 html main .fc-show-body { margin: 0; color: rgba(255,255,255,.9); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; }
+/* Optional spec line under the room line (Room.specs, owner-confirmed numbers only). */
+html main .fc-show-specs { margin: 0; color: var(--white); font: 600 clamp(13px, 1vw, 15px)/1.4 var(--font-geist-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
 .fc-show-points { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
 .fc-show-points li { display: inline-flex; align-items: center; gap: 10px; color: var(--white); font-size: clamp(16px, 1.25vw, 19px); }
 .fc-show-points li::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--signal); }

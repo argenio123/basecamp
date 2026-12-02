@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import BookingRequestForm, { type BookingFormContent } from "@/components/schedule/BookingRequestForm";
 import BookingRequestFormWithParams from "@/components/schedule/BookingRequestFormWithParams";
@@ -8,7 +9,7 @@ import type { PriceGroup } from "@/content/types";
 import { bookingNote } from "@/data/programs-static";
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
-import { getUi, t } from "@/i18n/server";
+import { getUi, localHref, t } from "@/i18n/server";
 import { isClassSlot, sessionPayable } from "@/lib/bookings/schedule";
 import { bookingPaymentsOn } from "@/lib/bookings/service";
 import { pesoLabel } from "@/lib/bookings/types";
@@ -66,6 +67,7 @@ export default async function ScheduleBookPage() {
         <Suspense fallback={<BookingRequestForm content={booking} />}>
           <BookingRequestFormWithParams content={booking} />
         </Suspense>
+        <p className="pr-rules-line">{t("Booking, cancellation and waitlist terms:")} <Link href={localHref("/membership/policies")}>{t("Booking rules")}</Link></p>
       </div>
     </section>
   );

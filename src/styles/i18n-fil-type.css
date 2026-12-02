@@ -52,6 +52,7 @@ html[lang="fil"] .home-hero .hm-hero-status { letter-spacing: .084em; }
 html[lang="fil"] .home-hero .hm-hero-title { letter-spacing: -.035em; }
 html[lang="fil"] .destination-intro .hm-intro-title { letter-spacing: -.045em; }
 @media (max-width: 760px) { html[lang="fil"] .home-hero .hm-hero-status { letter-spacing: .06em; } }
+html[lang="fil"] .hm-audience-link strong { letter-spacing: -.03em; }
 /* src/styles/programs.css */
 html[lang="fil"] .pr-index { letter-spacing: .048em; }
 html[lang="fil"] .pr-meta { letter-spacing: .036em; }
@@ -151,6 +152,12 @@ html[lang="fil"] .pr-dev-outcomes button, html[lang="fil"] .pr-dev-gain-static {
 html[lang="fil"] .pr-dev-gallery-hint { letter-spacing: .096em; }
 html[lang="fil"] .pr-viewer-label { letter-spacing: .12em; }
 html[lang="fil"] .pr-viewer-copy h3 { letter-spacing: -.02em; }
+html[lang="fil"] .pr-guide-table caption { letter-spacing: .084em; }
+html[lang="fil"] .pr-guide-table thead th { letter-spacing: .084em; }
+html[lang="fil"] .pr-guide-table tbody th { letter-spacing: -.01em; }
+html[lang="fil"] .pr-guide-num { letter-spacing: .096em; }
+@media (max-width: 760px) { html[lang="fil"] .pr-guide-table td::before { letter-spacing: .084em; } }
+html[lang="fil"] .pr-dev-specs dt { letter-spacing: .12em; }
 /* src/styles/facilities.css */
 html[lang="fil"] .fc-subhead { letter-spacing: .084em; }
 html[lang="fil"] .fc-pull { letter-spacing: -.03em; }
@@ -186,6 +193,7 @@ html[lang="fil"] .fc-tab { letter-spacing: .06em; }
 html[lang="fil"] .fc-show-tag { letter-spacing: .096em; }
 html[lang="fil"] .fc-show-eyebrow { letter-spacing: .12em; }
 html[lang="fil"] main .fc-show-copy h3 { letter-spacing: -.02em; }
+html[lang="fil"] main .fc-show-specs { letter-spacing: .048em; }
 html[lang="fil"] .fc-show-cta { letter-spacing: .084em; }
 html[lang="fil"] .fc-show-count { letter-spacing: .072em; }
 /* src/styles/membership.css */
@@ -248,6 +256,13 @@ html[lang="fil"] .vt-reasons h3 { letter-spacing: -.02em; }
 html[lang="fil"] #why-camsur .lx-stats li::before { letter-spacing: .096em; }
 html[lang="fil"] .vt-camps h3 { letter-spacing: -.02em; }
 html[lang="fil"] .vt-camp-price strong { letter-spacing: -.03em; }
+html[lang="fil"] .vt-table thead th { letter-spacing: .084em; }
+html[lang="fil"] .vt-table tbody th { letter-spacing: -.01em; }
+html[lang="fil"] .vt-table td[data-tba] { letter-spacing: .06em; }
+html[lang="fil"] .vt-cost td strong, html[lang="fil"] .vt-compare strong { letter-spacing: -.02em; }
+html[lang="fil"] .vt-compare thead th, html[lang="fil"] .vt-compare thead td { letter-spacing: -.01em; }
+html[lang="fil"] .vt-compare tbody th { letter-spacing: .084em; }
+@media (max-width: 640px) { html[lang="fil"] .vt-table td::before { letter-spacing: .084em; } }
 html[lang="fil"] .vc-journey-eyebrow { letter-spacing: .12em; }
 html[lang="fil"] .vc-journey-dot { letter-spacing: .048em; }
 html[lang="fil"] .vc-journey-step { letter-spacing: .12em; }
@@ -333,6 +348,7 @@ html[lang="fil"] .ct-purpose-head h2, html[lang="fil"] .ct-details-head h2, html
 html[lang="fil"] .ct-purpose-grid button small { letter-spacing: .072em; }
 html[lang="fil"] .ct-purpose-grid button strong { letter-spacing: -.04em; }
 html[lang="fil"] .ct-change-purpose { letter-spacing: .06em; }
+html[lang="fil"] .ct-topic span { letter-spacing: .06em; }
 html[lang="fil"] .ct-success-time { letter-spacing: .06em; }
 html[lang="fil"] .ct7-section-head h2 { letter-spacing: -.065em; }
 html[lang="fil"] .ct7-channel-grid a > span { letter-spacing: .072em; }
@@ -406,6 +422,7 @@ html[lang="fil"] main .mb-px-panel-head h3 { letter-spacing: -.02em; }
 html[lang="fil"] .mb-px-panel-from strong { letter-spacing: -.02em; }
 html[lang="fil"] .mb-px-panel-from > span { letter-spacing: .072em; }
 html[lang="fil"] .mb-px-item-name em { letter-spacing: .06em; }
+html[lang="fil"] .mb-px-item-status { letter-spacing: .06em; }
 html[lang="fil"] .mb-px-item-price small { letter-spacing: .048em; }
 html[lang="fil"] .mb-px-inquire { letter-spacing: .06em; }
 html[lang="fil"] main .mb-px-chooser-head h3, html[lang="fil"] .mb-px-chooser-head h3 { letter-spacing: -.02em; }
@@ -543,6 +560,9 @@ html[lang="fil"] main .lx-card-copy strong { letter-spacing: -.01em; }
 html[lang="fil"] .mb-auth-tabs a { letter-spacing: .072em; }
 html[lang="fil"] main .mb-auth--club .mb-auth-field label { letter-spacing: .084em; }
 html[lang="fil"] main .mb-auth-plans-head h2 { letter-spacing: -.03em; }
+html[lang="fil"] .ib-tile-link { letter-spacing: .06em; }
+html[lang="fil"] main .ib-rows strong { letter-spacing: -.01em; }
+html[lang="fil"] .ib-tbc { letter-spacing: .072em; }
 /* src/app/globals.css */
 html[lang="fil"] .eyebrow { letter-spacing: .12em; }
 html[lang="fil"] h2 { letter-spacing: -.055em; }

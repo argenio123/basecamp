@@ -225,6 +225,11 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
         image: "/images/visit/generated/basecamp-camp-group.webp", imageAlt: "BaseCamp camp guests relaxing with their coach between training blocks", adminTab: "pricing",
       }),
       page({
+        href: "/visit/getting-here", label: "Getting here", tabLabel: "Getting here",
+        summary: "Airports, transfers to Pili, and a checklist of what a trip costs.",
+        image: "/images/visit/generated/camps-and-trips-arrival.webp", imageAlt: "Training camp guests arriving with travel bags and meeting their coach", adminTab: "pricing",
+      }),
+      page({
         href: "/visit/first-visit", label: "Your first visit", tabLabel: "First visit",
         summary: "Five steps from booking to recovery, and what to bring.",
         image: "/images/schedule/generated/timetable-class-briefing.webp", imageAlt: "Coach briefing gym members beside a weekly session board", adminTab: "settings",
@@ -414,13 +419,13 @@ export const LEGACY_HASH_REDIRECTS: Readonly<Record<string, Readonly<Record<stri
   "/": {
     "complete-system": "/about#complete-system",
     differentiators: "/about#differentiators",
-    "founders-vision": "/about#founders",
+    "founders-vision": "/about#vision",
     build: "/about/the-build",
     "day-at-basecamp": "/classes",
     "who-its-for": "/classes",
   },
   "/classes": {
-    disciplines: "/classes#disciplines",
+    disciplines: "/classes#workout-types",
     modalities: "/classes",
     formats: "/classes",
     signature: "/classes",
@@ -460,6 +465,9 @@ export const LEGACY_HASH_REDIRECTS: Readonly<Record<string, Readonly<Record<stri
     events: "/schedule/events",
     book: "/schedule/book",
     platform: "/schedule/book#platform",
+  },
+  "/schedule/events": {
+    night: "/schedule/events#competition",
   },
   "/visit": {
     camps: "/visit/camps",

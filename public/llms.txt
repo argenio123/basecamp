@@ -30,6 +30,7 @@ Paths below are relative to the site root. Images marked "Concept render" or "AI
 ## Visit
 
 - [Visit](/visit): address, map and ways to get to Pili (flights to Naga or Legazpi, car rental, van transfers)
+- [Getting here](/visit/getting-here): airports (Naga, Legazpi), transfer options to Pili, and a trip-cost checklist; drive times and transfer prices to be confirmed
 - [Your first visit](/visit/first-visit): what to expect and what to bring
 - [Camps and trips](/visit/camps): camp packages with proposed price ranges; dates to be announced
 - [Groups and teams](/visit/groups): how to request a group or team booking
@@ -38,5 +39,5 @@ Paths below are relative to the site root. Images marked "Concept render" or "AI
 ## About and contact
 
 - [About](/about), [Design and place](/about/design), [The build](/about/the-build)
-- [Contact](/contact): email, phone, WhatsApp and address
+- [Contact](/contact): inquiry form, email, phone, WhatsApp, Facebook Messenger and address
 - [Privacy notice](/privacy), [Terms](/terms)

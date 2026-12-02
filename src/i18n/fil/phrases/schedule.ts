@@ -107,4 +107,6 @@ export const PHRASES_SCHEDULE: Readonly<Record<string, string>> = {
     "Kinukumpirma ng aming team ang mga request sa email o telepono. Puwede nang bayaran online ang memberships, passes at camps mula sa price guide.",
   "Requests are confirmed by our team by email or phone. Online payment and instant confirmation are coming soon.":
     "Kinukumpirma ng aming team ang mga request sa email o telepono. Malapit na ang online payment at instant confirmation.",
+  // Booking-rules line under the timetable and the booking flow ("Booking rules" itself is in phrases/visit-about.ts)
+  "Booking, cancellation and waitlist terms:": "Mga tuntunin sa booking, pagkansela at waitlist:",
 };

@@ -31,7 +31,7 @@ const GROUP_OF: Readonly<Record<string, string>> = {
 };
 /**
  * Where a category with nothing payable online sends the visitor: the booking request form with the matching service
- * preselected. Categories not listed (e.g. yoga) go to the contact page (email, phone, WhatsApp), which has no form.
+ * preselected. Categories not listed (e.g. yoga) go to the contact page (inquiry form, email, phone, WhatsApp, Messenger).
  */
 const REQUEST_HREF: Readonly<Record<string, string>> = {
   "recovery-pricing": "/schedule/book?service=appointment",

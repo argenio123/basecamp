@@ -1,0 +1,28 @@
+/* Price guide (/membership/price-guide and /fil/membership/price-guide). Prefix: mb-. Tokens as src/styles/membership.css. */
+
+/* ---------- "How long are you training with us?" (StayPicker) ---------- */
+/* Follows the paper-coloured price board (.mb-from-section), so a rule marks where the board ends. */
+.mb-stay-section { border-top: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.mb-stay-tabs { margin-bottom: 40px; }
+.mb-stay-panel[hidden] { display: none; }
+.mb-stay-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.mb-stay-list > * { min-width: 0; }
+.mb-stay-option { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(22px, 2.4vw, 30px); border: 1px solid var(--line); background: var(--white); }
+.mb-stay-option[data-featured] { border: 2px solid var(--olive-dark); }
+.mb-stay-group { margin: 0; color: var(--olive); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+html main .mb-stay-name { margin: 0; font-size: 22px; line-height: 1.15; letter-spacing: -.03em; font-weight: 600; }
+.mb-stay-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 6px 0 0; }
+.mb-stay-price strong { font-size: clamp(30px, 3vw, 40px); line-height: 1; letter-spacing: -.04em; font-weight: 560; }
+.mb-stay-price span { color: var(--olive); font-size: 13px; }
+.mb-stay-perday { margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--signal); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.mb-stay-buy { align-self: stretch; margin-top: auto; }
+.mb-stay-note { max-width: 860px; margin: 40px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--olive); font-size: 12px; line-height: 1.6; }
+
+/* Filipino labels run longer: the same 0.6 tracking scale as src/styles/i18n-fil-type.css (this file is not in its
+   generator's SOURCES, so the override sits here). */
+html[lang="fil"] .mb-stay-group { letter-spacing: .084em; }
+
+@media (max-width: 480px) {
+  .mb-stay-tabs { margin-bottom: 28px; }
+  .mb-stay-list { grid-template-columns: 1fr; }
+}

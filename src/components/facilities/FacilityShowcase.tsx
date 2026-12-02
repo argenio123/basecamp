@@ -14,6 +14,8 @@ export type ShowcaseSlide = {
   body?: string;
   /** Short bullet points under the line (e.g. equipment). */
   points?: string[];
+  /** Measured facts for the room (data `Room.specs`, owner-confirmed numbers only), shown as a spec line when present. */
+  specs?: string[];
   image: string;
   imageAlt: string;
   /** Deep-link hash that opens this slide (e.g. "equipment"). */
@@ -91,6 +93,7 @@ export default function FacilityShowcase({ slides, label }: { slides: ShowcaseSl
             <p className="fc-show-tag">{ui.conceptRender}{s.availability && s.availability !== "at-launch" && s.availability !== "available" ? ` · ${status[s.availability]}` : ""}</p>
             <h3>{keepHyphens(s.title)}</h3>
             {s.body && <p className="fc-show-body">{s.body}</p>}
+            {s.specs && s.specs.length > 0 && <p className="fc-show-specs">{s.specs.join(" · ")}</p>}
           </div>
         </div>
       ))}

@@ -26,6 +26,7 @@ export const GETTING_THERE: Localized<typeof EN.GETTING_THERE> = {
   directionsLabel: "Kunin ang direksyon",
   line: "Madaling puntahan mula Manila.",
   airports: "Naga o Legazpi",
+  hereLabel: "Paano pumunta at magkano ang biyahe",
   options: [
     { title: "Flights papuntang Naga o Legazpi", body: "May mga airline na lumilipad sa parehong airport." },
     { title: "Car rental", body: "Mga serbisyo ng car rental." },
@@ -113,3 +114,91 @@ export const CAMPS: Localized<typeof EN.CAMPS> = {
 };
 
 export const CAMPS_CTA: Localized<typeof EN.CAMPS_CTA> = { eyebrow: "Camps at trips" };
+
+export const CAMPS_WHO: Localized<typeof EN.CAMPS_WHO> = {
+  eyebrow: "Para kanino",
+  title: "Para kanino ang camps.",
+  intro: "Para sa mga atletang bumibiyahe at mga team na sabay na nagte-train.",
+  items: [
+    { title: "Mga bumibiyaheng atleta", body: "Lumipad papunta rito, mag-train kasama ang BaseCamp coach, at manatili nang isang weekend o limang araw." },
+    { title: "Mga atletang nakatutok sa race", body: "HYROX-style clinics, technique workshops, at testing days." },
+    { title: "Mga lokal na atleta", body: "Training-only na weekend camp para sa mga atletang hindi na kailangan ng kuwarto." },
+    { title: "Mga team at club", body: "Mag-train, kumain, at manatili kasama ang grupo mo." },
+  ] satisfies VisitItem[],
+  groupsLabel: "May kasamang grupo? Tingnan ang mga grupo at team",
+};
+
+export const CAMPS_COMPARE: Localized<typeof EN.CAMPS_COMPARE> = {
+  eyebrow: "Ikumpara",
+  title: "Magkakatabi.",
+  intro: "Lahat ng package sa iisang table. Proposed rates ang mga presyo hangga't hindi pa kumpirmado.",
+  caption: "Paghahambing ng mga camp package",
+  length: "Haba",
+  price: "Presyo",
+  usd: "Sa US$ (humigit-kumulang)",
+  included: "Ano ang kasama",
+  status: "Status",
+  notListed: "Hindi nakalista",
+};
+
+export const CAMPS_INCLUDED: Localized<typeof EN.CAMPS_INCLUDED> = {
+  eyebrow: "Bawat package",
+  title: "May coach, anuman ang piliin mo.",
+  intro: "Nakalista sa card nito at sa table sa itaas kung ano pa ang kasama sa bawat package.",
+};
+
+// ---------- /visit/getting-here ----------
+export const GETTING_HERE_META: Localized<typeof EN.GETTING_HERE_META> = {
+  title: "Paano pumunta",
+  description: "Paano makarating sa BaseCamp CamSur sa Pili, Camarines Sur: lumipad papuntang Naga o Legazpi, magpatuloy sa car rental o van transfer, at planuhin ang gastos sa biyahe.",
+};
+
+export const GETTING_HERE_HERO: Localized<typeof EN.GETTING_HERE_HERO> = {
+  title: "Papuntang Pili.",
+  intro: "Lumipad papuntang Naga o Legazpi, tapos magbiyahe sa kalsada papuntang BaseCamp.",
+  image: "/images/visit/generated/camps-and-trips-arrival.webp",
+  imageAlt: "Mga guest ng training camp na dumarating dala ang kanilang travel bags at sinasalubong ang kanilang coach",
+};
+
+export const GETTING_HERE_GLANCE: Localized<typeof EN.GETTING_HERE_GLANCE> = {
+  summary: "Dalawang airport.\nSa kalsada papuntang Pili.\nPlanuhin ang gastos sa biyahe.",
+};
+
+export const GETTING_HERE_AIRPORTS: Localized<typeof EN.GETTING_HERE_AIRPORTS> = {
+  eyebrow: "Mga airport",
+  title: "Lumipad papuntang Naga o Legazpi.",
+  intro: "May mga airline na lumilipad sa parehong airport. Mula sa alinman, magbiyahe sa kalsada papuntang BaseCamp sa Pili.",
+  driveLabel: "Oras ng biyahe papuntang Pili",
+  items: [
+    { title: "Naga", body: "Lumipad papuntang Naga, tapos magbiyahe sa kalsada papuntang BaseCamp sa Pili." },
+    { title: "Legazpi", body: "Lumipad papuntang Legazpi, tapos magbiyahe sa kalsada papuntang BaseCamp sa Pili." },
+  ] satisfies VisitItem[],
+};
+
+export const GETTING_HERE_TRANSFERS: Localized<typeof EN.GETTING_HERE_TRANSFERS> = {
+  eyebrow: "Mula sa airport",
+  title: "Piliin ang transfer mo.",
+  intro: "Kukumpirmahin bago magbukas ang presyo at booking details ng bawat option.",
+};
+
+export const TRIP_COST: Localized<typeof EN.TRIP_COST> = {
+  eyebrow: "Gastos sa biyahe",
+  title: "Magkano ang biyahe.",
+  intro: "Ang kaya naming presyuhan ngayon, at ang kukumpirmahin pa.",
+  caption: "Checklist ng gastos sa biyahe",
+  itemLabel: "Gastos",
+  detailLabel: "Saklaw nito",
+  priceLabel: "Presyo",
+  note: "Sa training, ang pinakamababang rate ng drop-in at day pass ang nakalagay; sa camps, ang pinakamababang rate ng camp package. Parehong proposed rate ang mga ito. Kukumpirmahin bago magbukas ang iba pang gastos.",
+  pricesLink: "Tingnan ang presyo ng drop-in at day pass",
+  campsLink: "Tingnan ang mga camp package",
+  rows: [
+    { id: "flights", title: "Flights papuntang Naga o Legazpi", note: "Depende sa airline at petsa ng biyahe." },
+    { id: "transfer", title: "Airport transfer papuntang Pili", note: "Car rental o van transfer." },
+    { id: "local", title: "Paglibot sa Pili", note: "Lokal na transportasyon mula sa tinutuluyan mo papuntang BaseCamp." },
+    { id: "stay", title: "Tutuluyan", note: "Kasama sa all-inclusive na camp package." },
+    { id: "meals", title: "Pagkain", note: "Kasama sa all-inclusive na camp package." },
+    { id: "training", title: "Training sa BaseCamp", note: "Drop-ins at day passes." },
+    { id: "camps", title: "Mga camp package", note: "Training, at may tutuluyan at pagkain sa ilang package." },
+  ],
+};

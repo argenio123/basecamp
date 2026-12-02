@@ -8,7 +8,13 @@ export type WorkoutType = {
   theme: "race" | "industrial" | "documentary" | "restore" | "team";
   focus: string;
   format: string;
+  /** Effort range on one plain scale, Easy → Moderate → High → Max (shown on /classes with duration and level). */
   intensity: string;
+  /** Who the class suits, as "Label: detail" (same pattern as programme levels). */
+  level: string;
+  /** Planned class length: the launch plan is 45 to 60 minutes per class (CLASS_FAQ in programs-static.ts); the final
+   *  duration is shown on each class before booking opens. */
+  duration: string;
   session: readonly string[];
   outcomes: readonly string[];
 };
@@ -31,7 +37,9 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     theme: "race",
     focus: "Lats + core + cardio",
     format: "1,000 m efforts and intervals",
-    intensity: "Moderate–high",
+    intensity: "Moderate → High",
+    level: "All levels: pace scaled",
+    duration: "45–60 min (planned)",
     session: ["Technique", "Cadence", "Intervals", "Reset"],
     outcomes: ["Efficient pulls", "Better pacing", "Full-body endurance"],
   },
@@ -46,6 +54,8 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     focus: "Leg power + drive",
     format: "50 m push intervals",
     intensity: "High",
+    level: "All levels: load scaled",
+    duration: "45–60 min (planned)",
     session: ["Position", "Drive", "Heavy pushes", "Recover"],
     outcomes: ["Stronger legs", "Better body angle", "Race-ready power"],
   },
@@ -60,6 +70,8 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     focus: "Grip + posterior chain",
     format: "50 m rope-pull intervals",
     intensity: "High",
+    level: "All levels: load scaled",
+    duration: "45–60 min (planned)",
     session: ["Brace", "Hand rhythm", "Heavy pulls", "Recover"],
     outcomes: ["Stronger grip", "Powerful pulls", "Better trunk control"],
   },
@@ -74,6 +86,8 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     focus: "Full-body power",
     format: "80 m movement intervals",
     intensity: "High",
+    level: "All levels: movement scaled",
+    duration: "45–60 min (planned)",
     session: ["Landing prep", "Burpee rhythm", "Distance sets", "Reset"],
     outcomes: ["Stronger jumps", "Smoother rhythm", "Work capacity"],
   },
@@ -87,7 +101,9 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     theme: "race",
     focus: "Cardio + posterior chain",
     format: "1,000 m rows and intervals",
-    intensity: "Moderate–high",
+    intensity: "Moderate → High",
+    level: "All levels: pace scaled",
+    duration: "45–60 min (planned)",
     session: ["Stroke setup", "Rate control", "Working rows", "Easy finish"],
     outcomes: ["Efficient strokes", "Stronger pacing", "Aerobic power"],
   },
@@ -101,7 +117,9 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     theme: "industrial",
     focus: "Grip + core",
     format: "200 m loaded carries",
-    intensity: "Moderate–high",
+    intensity: "Moderate → High",
+    level: "All levels: load scaled",
+    duration: "45–60 min (planned)",
     session: ["Brace", "Pick up", "Carry sets", "Unload"],
     outcomes: ["Stronger grip", "Stable posture", "Loaded endurance"],
   },
@@ -115,7 +133,9 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     theme: "industrial",
     focus: "Legs + stability",
     format: "100 m loaded lunges",
-    intensity: "Moderate–high",
+    intensity: "Moderate → High",
+    level: "All levels: load scaled",
+    duration: "45–60 min (planned)",
     session: ["Position", "Step control", "Distance sets", "Release"],
     outcomes: ["Single-leg strength", "Better balance", "Load control"],
   },
@@ -130,6 +150,8 @@ export const WORKOUT_TYPES: readonly WorkoutType[] = [
     focus: "Legs + overhead power",
     format: "Technique and rep sets",
     intensity: "High",
+    level: "All levels: load and reps scaled",
+    duration: "45–60 min (planned)",
     session: ["Target setup", "Squat rhythm", "Rep sets", "Recover"],
     outcomes: ["Better accuracy", "Squat endurance", "Finishing strength"],
   },

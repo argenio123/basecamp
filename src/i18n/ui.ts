@@ -781,6 +781,7 @@ const fil: UiDict = {
     "/schedule/book": { label: "Mag-book ng session", tabLabel: "Mag-book", summary: "Mag-request ng klase, appointment, o slot sa camp." },
     "/visit": { label: "Bumisita", summary: "Paano pumunta sa BaseCamp CamSur, may mapa at direksyon." },
     "/visit/camps": { label: "Camps at trips", tabLabel: "Camps", summary: "Training camps at group trips para sa mga atletang bumibiyahe." },
+    "/visit/getting-here": { label: "Paano pumunta", tabLabel: "Paano pumunta", summary: "Mga airport, transfer papuntang Pili, at checklist ng gastos sa biyahe." },
     "/visit/first-visit": { label: "Ang unang bisita mo", tabLabel: "Unang bisita", summary: "Limang hakbang mula booking hanggang recovery, at ang dapat dalhin." },
     "/visit/groups": { label: "Mga grupo at team", tabLabel: "Grupo", summary: "School teams, gym, kumpanya at opisina: isang group request lang." },
     "/visit/why-camsur": { label: "Bakit CamSur", summary: "Training sa freshwater, gubat, at bundok ng Camarines Sur." },

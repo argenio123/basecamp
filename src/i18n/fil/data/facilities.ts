@@ -154,6 +154,19 @@ export const RECOVERY: Localized<typeof EN.RECOVERY> = {
   pricingLink: { label: "Tingnan ang presyo ng recovery", href: "/membership/price-guide#recovery-pricing" },
 };
 
+export const CONTRAST_CIRCUIT: Localized<typeof EN.CONTRAST_CIRCUIT> = {
+  eyebrow: "Para sa first-timers",
+  title: "Panimulang contrast circuit.",
+  intro: "Pangkalahatang gabay para sa unang session sa sauna at ice bath, hindi protocol ng BaseCamp. Karaniwang range sa industriya ang mga temperatura, hindi settings ng BaseCamp: kukumpirmahin ng staff ang settings sa mismong araw.",
+  steps: [
+    { title: "Sauna · 10–15 min", body: "Magsimula sa mas maikli. Karaniwang nasa 70–100°C ang tradisyonal na sauna, at nasa 45–65°C ang infrared sauna." },
+    { title: "Pahinga · 2–5 min", body: "Lumabas, magpalamig sa normal na temperatura, uminom ng kaunting tubig at hayaang kumalma ang paghinga." },
+    { title: "Ice bath · 1–3 min", body: "Karaniwang nasa 10–15°C ang ice bath. Dahan-dahang lumubog, panatilihing nasa ibabaw ng tubig ang ulo at huminga nang mahaba at mabagal." },
+    { title: "Pahinga · 5–10 min", body: "Magpatuyo, hayaang uminit nang natural ang katawan at uminom ng tubig bago ang susunod na round." },
+    { title: "Ulitin · 2–3 round", body: "Sapat na ang dalawa o tatlong round sa unang session. Tumigil agad kung nahihilo ka, namamanhid o masama ang pakiramdam." },
+  ] satisfies FacilityItem[],
+};
+
 export const SOCIAL: Localized<typeof EN.SOCIAL> = {
   title: "Social at lounge.",
   items: [

@@ -113,6 +113,20 @@ export const PHRASES_MEMBERSHIP: Readonly<Record<string, string>> = {
   "Passes, recovery and more.": "Passes, recovery at iba pa.",
   "Every price beyond the monthly tiers in one place: class packs, day passes and open gym, yoga, recovery, camps, and team bookings, each with its full details.":
     "Lahat ng presyo bukod sa buwanang tiers sa iisang lugar: class packs, day passes at open gym, yoga, recovery, camps, at team bookings, bawat isa kumpleto ang detalye.",
+  // StayPicker ("How long are you training with us?")
+  "Price per day": "Presyo bawat araw",
+  "How long are you training with us?": "Gaano katagal ka magte-training sa amin?",
+  "Pick the length of your stay to compare the passes and memberships that cover it, with each price worked out per day.":
+    "Piliin kung gaano katagal ka rito para maikumpara ang mga pass at membership na sakop nito, kasama ang presyo bawat araw.",
+  "Length of stay": "Tagal ng pananatili",
+  "A day": "Isang araw",
+  "A week": "Isang linggo",
+  "A month": "Isang buwan",
+  "{amount} a day": "{amount} bawat araw",
+  "about {amount} a day": "humigit-kumulang {amount} bawat araw",
+  "Purchase {name}": "Bumili ng {name}",
+  "Per-day figures divide the listed price by the days it covers (a month counts as 30 days), rounded to the nearest peso. All rates are proposed and may change after market testing.":
+    "Hinati ang nakalistang presyo sa bilang ng araw na sakop nito (30 araw ang isang buwan) at ni-round sa pinakamalapit na piso. Proposed ang lahat ng rate at puwedeng magbago pagkatapos ng market testing.",
   // "Price guide", "Need help choosing?" and "Talk to us" are shared with /contact and /membership (../phrases.ts).
   // ---------- /membership/policies ----------
   "Booking rules & policies": "Booking rules at policies",

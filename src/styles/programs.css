@@ -1057,3 +1057,43 @@ html[data-route="page"] main .pr-dev-continue h2 { max-width: 14ch; margin: 0 0 
 .pr-workout-card-flow { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; align-self: end; }
 .pr-workout-card-grid a:hover .pr-workout-card-flow, .pr-workout-card-grid a:focus-visible .pr-workout-card-flow { max-height: 120px; }
 .pr-workout-chip { align-self: end; }
+
+/* /classes "Station classes at a glance" (StationGuide.tsx): one row per station on the light sd-ev band.
+   On phones each row becomes a card and every cell shows its column name. */
+.pr-guide-table-wrap { overflow: hidden; border-radius: 20px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.pr-guide-table { width: 100%; border-collapse: collapse; color: var(--ink); font-size: 14.5px; line-height: 1.4; }
+.pr-guide-table caption { caption-side: bottom; padding: 14px 22px 18px; color: var(--olive); font: 400 11px/1.4 var(--font-geist-mono), monospace; letter-spacing: .14em; text-align: left; text-transform: uppercase; }
+.pr-guide-table th, .pr-guide-table td { padding: 16px 22px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.pr-guide-table thead th { color: var(--olive); font: 400 10.5px/1.3 var(--font-geist-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.pr-guide-table tbody th { font: 400 clamp(17px, 1.4vw, 20px)/1.05 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
+.pr-guide-table tbody th a { color: inherit; text-decoration: none; }
+.pr-guide-table tbody th a:hover, .pr-guide-table tbody th a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.pr-guide-table tbody tr:last-child > * { border-bottom: 0; }
+.pr-guide-num { display: block; margin-bottom: 6px; color: var(--olive); font: 400 10.5px/1 var(--font-geist-mono), monospace; letter-spacing: .16em; }
+@media (max-width: 760px) {
+  .pr-guide-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .pr-guide-table, .pr-guide-table tbody, .pr-guide-table tr, .pr-guide-table th, .pr-guide-table td { display: block; }
+  .pr-guide-table tr { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .pr-guide-table tbody tr:last-child { border-bottom: 0; }
+  .pr-guide-table th, .pr-guide-table td { padding: 0; border: 0; }
+  .pr-guide-table tbody th { margin-bottom: 10px; }
+  .pr-guide-table td { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; padding: 4px 0; }
+  .pr-guide-table td::before { content: attr(data-label); color: var(--olive); font: 400 10px/1.7 var(--font-geist-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .pr-guide-table caption { display: block; padding: 14px 18px; }
+}
+
+/* Class pages: duration · level · intensity line under the statement (centred, stopwatch labels). */
+.pr-dev-specs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(20px, 3vw, 44px); margin: clamp(28px, 3.4vw, 44px) 0 0; }
+.pr-dev-specs > div { display: grid; gap: 6px; }
+.pr-dev-specs > div + div { padding-left: clamp(20px, 3vw, 44px); border-left: 1px solid var(--line); }
+.pr-dev-specs dt { color: var(--olive); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
+.pr-dev-specs dd { margin: 0; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.35; }
+@media (max-width: 760px) {
+  .pr-dev-specs { flex-direction: column; align-items: center; }
+  .pr-dev-specs > div + div { padding-left: 0; border-left: 0; }
+}
+
+/* "Booking rules" line under the timetable and the booking flow (both on Ink): links /membership/policies. */
+.pr-rules-line { margin: clamp(20px, 2.4vw, 28px) 0 0; color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.5; }
+.pr-rules-line a { color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pr-rules-line a:hover, .pr-rules-line a:focus-visible { color: var(--signal); }

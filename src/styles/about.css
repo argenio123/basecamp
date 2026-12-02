@@ -715,12 +715,16 @@
 .ct-change-purpose:hover, .ct-change-purpose:focus-visible { color: var(--ink); }
 .ct-details-head { margin-bottom: 42px; }
 .ct-details-head .eyebrow { margin-bottom: 14px; }
+/* "You asked about": the class or interest a link preselected (?program= / ?interest=). */
+.ct-topic { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 14px; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.ct-topic span { color: var(--olive); font: 10px var(--font-geist-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }
 .ct-fields { padding-top: 36px; border-top: 1px solid var(--line); }
 .ct-fields input[type="number"] { appearance: textfield; }
 .ct-success { min-height: 580px; }
 .ct-success h2:focus { outline: none; }
 .ct-success-mark { display: grid; place-items: center; width: 58px; height: 58px; margin: 76px 0 30px; border-radius: 50%; background: var(--signal); font-size: 22px; }
 .ct-success-time { margin-top: 18px !important; color: var(--ink) !important; font: 10px var(--font-geist-mono), monospace !important; letter-spacing: .1em; text-transform: uppercase; }
+.ct-success-time a, .ct7-enquire-aside dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .ct-success .button-row { margin-top: 34px; align-items: center; }
 .ct-success .text-link { border: 0; background: transparent; cursor: pointer; }
 

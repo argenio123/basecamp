@@ -86,6 +86,19 @@ export const PHRASES_VISIT_ABOUT: Readonly<Record<string, string>> = {
   "{count} sessions listed": "{count} session ang nakalista",
   "What comes next": "Ang susunod",
   "Goal": "Layunin",
+  "Sample week only": "Halimbawang linggo lang",
+  // Status log (#status); "Facilities", "Recovery", "Classes", "Opening {date}" and "Date to be announced" are in other groups.
+  "Status log": "Status log",
+  "What's open. What's not yet.": "Ano ang bukas. Ano ang hindi pa.",
+  "Every space, recovery service and class, with the status it has today. Nothing is marked open until it is.":
+    "Bawat espasyo, recovery service at class, kasama ang status nito ngayon. Walang mamarkahang bukas hangga't hindi pa talaga bukas.",
+  "Open now": "Bukas na ngayon",
+  "Opening at launch": "Magbubukas sa launch",
+  "After opening: phase 2": "Pagkatapos magbukas: phase 2",
+  "Planned, not scheduled": "Nakaplano, wala pang iskedyul",
+  "Nothing is open yet.": "Wala pang bukas.",
+  "Nothing in this group right now.": "Wala pang laman ang grupong ito sa ngayon.",
+  "{count} in this group": "{count} sa grupong ito",
 
   // ---------- /about/faq ----------
   "Membership FAQ": "FAQ sa Membership",
@@ -139,6 +152,13 @@ export const PHRASES_VISIT_ABOUT: Readonly<Record<string, string>> = {
   "What a first visit looks like, from booking to recovery, and what to bring.": "Ganito ang unang bisita, mula booking hanggang recovery, at ang dapat dalhin.",
   "School teams, gyms, companies and offices: tell us who is coming in one request.": "School teams, gym, kumpanya at opisina: sabihin sa isang request kung sino ang darating.",
   "Travel times and transfer prices are confirmed before opening.": "Kukumpirmahin bago magbukas ang oras ng biyahe at presyo ng transfer.",
+  // components/visit/HoursTable ("Opening hours", "Hours" and "To be announced" are in other groups)
+  "When each zone is open.": "Kailan bukas ang bawat zone.",
+  "Each zone keeps its own hours. Hours and planned closures are published here before opening.":
+    "May sariling oras ang bawat zone. Ilalathala dito ang oras at mga nakaplanong pagsasara bago magbukas.",
+  "Opening hours and planned closures by zone": "Oras ng pagbubukas at mga nakaplanong pagsasara ng bawat zone",
+  "Zone": "Zone",
+  "Planned closures": "Mga nakaplanong pagsasara",
 
   // ---------- /visit/first-visit ----------
   "Your first visit": "Ang unang bisita mo",

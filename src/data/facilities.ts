@@ -157,6 +157,21 @@ export const RECOVERY = {
   pricingLink: { label: "See recovery pricing", href: "/membership/price-guide#recovery-pricing" },
 };
 
+/** /facilities/recovery: a starter contrast circuit. General guidance only: the temperatures are typical industry ranges,
+ *  not BaseCamp equipment settings (staff confirm those on the day). The page's own safety box stays as it is. */
+export const CONTRAST_CIRCUIT = {
+  eyebrow: "First-timers",
+  title: "A starter contrast circuit.",
+  intro: "General guidance for a first sauna and ice bath session, not a BaseCamp protocol. Temperatures are typical industry ranges, not BaseCamp settings: staff will confirm the settings on the day.",
+  steps: [
+    { title: "Sauna · 10–15 min", body: "Start at the shorter end. Traditional saunas typically run at about 70–100°C, infrared saunas at about 45–65°C." },
+    { title: "Rest · 2–5 min", body: "Step out, cool down at room temperature, sip water and let your breathing settle." },
+    { title: "Ice bath · 1–3 min", body: "Ice baths typically run at about 10–15°C. Lower in slowly, keep your head above water and breathe out long and slow." },
+    { title: "Rest · 5–10 min", body: "Dry off, warm up naturally and drink water before the next round." },
+    { title: "Repeat · 2–3 rounds", body: "Two or three rounds is plenty for a first session. Stop early if you feel dizzy, numb or unwell." },
+  ] satisfies FacilityItem[],
+};
+
 export const SOCIAL = {
   title: "Social & lounge.",
   items: [
@@ -266,8 +281,10 @@ export const SIGNATURE_PREVIEW = 6;
 export const FACILITIES_CTA = { eyebrow: "Come and see", title: "Experience the space.", body: "Join early access to receive preview and tour announcements when they become available.", label: "Register for previews" };
 
 /* ---------- Interior rooms: the only spaces shown on /facilities (1st floor = the v2 renders, 2nd floor = recovery level) ---------- */
-/** `availability` marks a room that is not part of the launch build (shown as "Planned" / "Phase 2" on its render). */
-export type Room = { title: string; body: string; image: string; imageAlt: string; availability?: Availability };
+/** `availability` marks a room that is not part of the launch build (shown as "Planned" / "Phase 2" on its render).
+ *  `specs`: optional short measured facts (sizes, counts, temperatures), shown as a spec line on the showcase only when
+ *  present. Fill it only with numbers the owner has confirmed; leave it out rather than estimate. */
+export type Room = { title: string; body: string; image: string; imageAlt: string; availability?: Availability; specs?: string[] };
 const f1 = (name: string) => `/images/facilities/1st floor- ${name}-v2.webp`;
 const f2 = (name: string) => `/images/facilities/2F ${name}.webp`;
 

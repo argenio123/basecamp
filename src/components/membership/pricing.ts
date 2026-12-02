@@ -137,6 +137,45 @@ export function blockAvailability(block: PriceBlockData): Availability | null {
   return values.length === 1 ? values[0] : null;
 }
 
+/**
+ * "How long are you training with us?" on the price guide. Each stay lists only items that already carry a price in
+ * the pricing content (no new prices): a day (day passes), a week (the open-gym weekly pass) and a month (the
+ * monthly memberships and the open-gym monthly pass). A month counts as 30 days for the per-day figure. There is no
+ * two-week stay: no item is priced for it.
+ */
+export const STAYS = [
+  { id: "day", label: "A day", days: 1, itemIds: ["day-pass-standard", "day-pass-weekend", "gym-day"] },
+  { id: "week", label: "A week", days: 7, itemIds: ["gym-week"] },
+  { id: "month", label: "A month", days: 30, itemIds: ["local-basic", "gym-month", "athlete", "premium"] },
+] as const;
+
+export type StayOption = { item: PriceItem; group: PriceGroup; price: number; perDay: number; exact: boolean };
+export type Stay = { id: string; label: string; days: number; options: StayOption[] };
+
+/**
+ * The stays with at least one visible, fixed-price, non-planned item, each item with its price per day (rounded to
+ * the peso; `exact` when the division is whole). Stays with nothing priced are left out.
+ */
+export function stayOptions(groups: readonly PriceGroup[]): Stay[] {
+  const find = (id: string) => {
+    for (const group of groups) {
+      const item = group.items.find((i) => i.id === id);
+      if (item) return { item, group };
+    }
+    return null;
+  };
+  return STAYS.map((stay) => ({
+    id: stay.id, label: stay.label, days: stay.days,
+    options: stay.itemIds.flatMap((id): StayOption[] => {
+      const found = find(id);
+      const price = found?.item.price;
+      if (!found || !found.item.visible || found.item.availability === "planned" || !price || price.max != null || !(price.min > 0)) return [];
+      const raw = price.min / stay.days;
+      return [{ ...found, price: price.min, perDay: Math.round(raw), exact: Number.isInteger(raw) }];
+    }),
+  })).filter((stay) => stay.options.length > 0);
+}
+
 export function audienceLabel(block: PriceBlockData): string {
   const set = new Set(block.groups.map((g) => g.audience));
   if (set.has("both") || (set.has("locals") && set.has("travellers"))) return "Locals & travelers";

@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
+import { resolveHomeHref } from "@/components/home/HomeLink";
 import ScheduleExplore from "@/components/schedule/ScheduleExplore";
 import PageHero from "@/components/sections/PageHero";
+import { ImageLabel, imageKind, labelledImageAlt } from "@/components/ui/AiImageLabel";
+import StatusBadge from "@/components/ui/StatusBadge";
+import { getSiteContent } from "@/content/get";
 import { alternatesFor } from "@/i18n/paths";
-import { localHref, t } from "@/i18n/server";
+import { getLocale, localHref, t } from "@/i18n/server";
 
 /** "Inside BaseCamp" links: the About sub-pages, each with a photo. */
 const ABOUT_LINKS = [
@@ -27,8 +33,16 @@ export const metadata: Metadata = {
   alternates: alternatesFor("/about"),
 };
 
+const pad = (n: number) => String(n + 1).padStart(2, "0");
+
 // Module-level lists hold the English text; it is translated here, in the request locale (/fil/about reuses this page).
-export default function AboutPage() {
+// The founders' vision (#vision) and the six reasons to choose BaseCamp (#differentiators) are editable content
+// (story.founders, home.differentiators), already in the page's language; each reason shows its availability badge.
+export default async function AboutPage() {
+  const c = await getSiteContent();
+  const vision = c.story.founders;
+  const diff = c.home.differentiators;
+  const visionAlt = labelledImageAlt(t("BaseCamp CamSur set within the CamSur landscape"), imageKind(vision.image), getLocale());
   return (
     <>
       <PageHero eyebrow="BaseCamp CamSur" title={t("Built for more.")} intro={t("Train. Recover. Thrive. In CamSur.")} image="/images/facilities/facility-aerial-render.jpg" imageAlt={t("Aerial view of the BaseCamp CamSur building, lawns, and parking")} imagePosition="center 45%" />
@@ -43,6 +57,25 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {vision.paragraphs.length > 0 && (
+        <section id="vision" className="section sd-ev sd-ev-band lx-split-section">
+          <div className="shell lx-split">
+            {vision.image && (
+              <div className="lx-split-media" data-reveal>
+                <Image src={vision.image} alt={visionAlt} fill sizes="(max-width: 900px) 100vw, 50vw" className="cover-image" />
+                <ImageLabel src={vision.image} className="ai-label--corner" hidden />
+              </div>
+            )}
+            <div className="lx-split-copy" data-reveal data-reveal-delay="short">
+              <p className="sd-tt-eyebrow">{vision.eyebrow}</p>
+              <h2>{vision.title}</h2>
+              {vision.paragraphs.map((p) => <p key={p} className="lx-split-body">{p}</p>)}
+              {vision.signature && <p className="sd-ev-desc">{vision.signature}</p>}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section sd-ev sd-ev-dark" id="different">
         <div className="shell">
@@ -63,6 +96,32 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {diff.enabled && diff.items.length > 0 && (
+        <section id="differentiators" className="section sd-ev">
+          <div className="shell">
+            <div className="sd-tt-head sd-tt-head-light" data-reveal>
+              <div><p className="sd-tt-eyebrow">{diff.eyebrow}</p><h2>{diff.title}</h2></div>
+              {diff.intro && <p>{diff.intro}</p>}
+            </div>
+            <ol className="sd-ev-rows" data-reveal="stagger">
+              {diff.items.map((item, n) => (
+                <li key={item.id} className="sd-ev-row" style={{ "--i": n } as CSSProperties}>
+                  <Link href={resolveHomeHref(item.link.href)}>
+                    <span className="sd-ev-when"><strong>{pad(n)}</strong></span>
+                    <span className="sd-ev-body">
+                      <span className="sd-ev-title">{item.title}</span>
+                      <span className="sd-ev-desc">{item.body}</span>
+                      <StatusBadge availability={item.availability} />
+                    </span>
+                    <span className="sd-ev-go" aria-hidden="true">{item.link.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       <ScheduleExplore
         eyebrow={t("Explore")}

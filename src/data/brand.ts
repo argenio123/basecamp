@@ -29,6 +29,26 @@ export function directionsUrl(mapsQuery: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
 }
 
+/** WhatsApp chat link for the contact phone (settings.contact.phoneE164), with an optional opening message; "" without a number. */
+export function whatsappUrl(phoneE164: string, text?: string): string {
+  const digits = phoneE164.replace(/\D/g, "");
+  if (!digits) return "";
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
+
+/**
+ * Messenger link (m.me/<page>) for the Facebook entry in settings.socials: the page name from its URL
+ * (facebook.com/<page>), else its handle. "" when no Facebook page or handle is set, so no Messenger link shows.
+ */
+export function messengerUrl(socials: readonly { platform: string; url: string; handle?: string }[]): string {
+  const facebook = socials.find((s) => s.platform.trim().toLowerCase() === "facebook" && (s.url || s.handle));
+  if (!facebook) return "";
+  let page = "";
+  try { page = new URL(facebook.url).pathname.split("/").filter(Boolean)[0] ?? ""; } catch { /* not a URL: use the handle */ }
+  if (!page || ["profile.php", "pages", "people", "groups", "share"].includes(page)) page = (facebook.handle ?? "").trim().replace(/^@/, "");
+  return /^[\w.-]+$/.test(page) ? `https://m.me/${page}` : "";
+}
+
 /**
  * Facilities walkthrough video (Cloudinary H.264 copies of the 1920×1080 source Sequence_75_1). Width AND height are
  * pinned (c_scale) at 16:9: a width-only resize came back 4:3 and stretched the picture.

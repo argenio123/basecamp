@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DetailTemplate } from "@/components/nav/PageTemplates";
 import Timetable, { type TimetableEntry } from "@/components/schedule/Timetable";
 import CtaBand from "@/components/sections/CtaBand";
@@ -55,6 +56,7 @@ export default async function TimetablePage() {
             statusLabel={getUi().labels.phase[phase].bookingSubmit}
             labels={{ weekday: WEEKDAY_LABEL, category: SLOT_CATEGORY_LABEL, caption: TIMETABLE_CAPTION }}
           />
+          <p className="pr-rules-line">{t("Booking, cancellation and waitlist terms:")} <Link href={localHref("/membership/policies")}>{t("Booking rules")}</Link></p>
         </div>
       </section>
     </DetailTemplate>

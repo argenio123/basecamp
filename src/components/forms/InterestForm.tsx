@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import FormStatus, { FieldError, fieldA11y } from "@/components/forms/FormStatus";
 import PrivacyNote from "@/components/ui/PrivacyNote";
 import { INTEREST_OPTIONS, TIER_OPTIONS } from "@/content/constants";
@@ -14,7 +14,16 @@ import { localizedHref } from "@/i18n/paths";
 import { fmt, UI, type InquiryIntent } from "@/i18n/ui";
 
 export type ProgrammeOption = { slug: string; title: string; interest: InterestValue };
-type Props = { programmes: ProgrammeOption[]; program?: string; interests?: string[]; enquiry?: string };
+/** Topic line on the details step ("You asked about: …"): heading and interest labels in the page language, from the page. */
+export type InquiryTopics = { heading: string; labels: Partial<Record<string, string>> };
+/**
+ * `brief`: text a link carried in (e.g. the corporate configurator's team · duration · objective), prefilled in the
+ * message box so it reaches staff. `replyPromise`: shown on the "Request received" step (components/forms/ReplyPromise).
+ */
+type Props = {
+  programmes: ProgrammeOption[]; program?: string; interests?: string[]; enquiry?: string;
+  brief?: string; topics?: InquiryTopics; replyPromise?: ReactNode;
+};
 type IntentConfig = { kind: LeadKind; nextHref: string };
 
 // Text per intent (label, description, success copy…) is in src/i18n/ui.ts inquiry.intents. The message sent to
@@ -40,7 +49,7 @@ function inferredIntent(programme: ProgrammeOption | undefined, interests: strin
   return null;
 }
 
-export default function InterestForm({ programmes, program, interests = [], enquiry }: Props) {
+export default function InterestForm({ programmes, program, interests = [], enquiry, brief, topics, replyPromise }: Props) {
   const selectedProgramme = programmes.find((item) => item.slug === program);
   const preselected = [...new Set([...(selectedProgramme ? [selectedProgramme.interest] : []), ...interests.filter((value) => INTEREST_VALUES.includes(value))])];
   const [intent, setIntent] = useState<InquiryIntent | null>(() => inferredIntent(selectedProgramme, preselected, enquiry));
@@ -50,6 +59,8 @@ export default function InterestForm({ programmes, program, interests = [], enqu
   if (preselected.length && !selectedProgramme) query.set("interest", preselected.join(","));
   if (intent) query.set("enquiry", intent);
   const source = `/contact${query.size ? `?${query.toString()}` : ""}`;
+  // What the visitor came from: the class or programme, else the interests a link passed (?interest=events…).
+  const topic = selectedProgramme ? [selectedProgramme.title] : preselected.map((value) => topics?.labels[value] ?? "").filter(Boolean);
 
   if (!intent) return <PurposeStep onSelect={setIntent} />;
 
@@ -60,6 +71,9 @@ export default function InterestForm({ programmes, program, interests = [], enqu
       source={source}
       preselected={preselected}
       programmeTitle={selectedProgramme?.title}
+      topic={topics && topic.length ? { heading: topics.heading, text: topic.join(" · ") } : undefined}
+      brief={brief}
+      replyPromise={replyPromise}
       onBack={() => setIntent(null)}
     />
   );
@@ -257,7 +271,10 @@ const DETAIL_LABELS: Record<string, string> = {
   detailPublication: "Publication / channel", detailRequest: "Media request", detailDeadline: "Deadline",
 };
 
-function InquiryDetails({ intent, source, preselected, programmeTitle, onBack }: { intent: InquiryIntent; source: string; preselected: string[]; programmeTitle?: string; onBack: () => void }) {
+function InquiryDetails({ intent, source, preselected, programmeTitle, topic, brief, replyPromise, onBack }: {
+  intent: InquiryIntent; source: string; preselected: string[]; programmeTitle?: string;
+  topic?: { heading: string; text: string }; brief?: string; replyPromise?: ReactNode; onBack: () => void;
+}) {
   const config = INTENTS[intent];
   const locale = useLocale();
   const ui = useUi();
@@ -277,7 +294,7 @@ function InquiryDetails({ intent, source, preselected, programmeTitle, onBack }:
       <p className="eyebrow">{ui.inquiry.received}</p>
       <h2 ref={heading} tabIndex={-1}>{text.successTitle}</h2>
       <p>{text.successBody}</p>
-      <p className="ct-success-time">{ui.inquiry.expected}</p>
+      {replyPromise ?? <p className="ct-success-time">{ui.inquiry.expected}</p>}
       <div className="button-row">
         <Link href={localizedHref(config.nextHref, locale)} className="button button-dark">{text.nextLabel}</Link>
         <button type="button" className="text-link" onClick={onBack}>{ui.inquiry.another}</button>
@@ -313,6 +330,7 @@ function InquiryDetails({ intent, source, preselected, programmeTitle, onBack }:
       <div className="ct-details-head">
         <p className="eyebrow">{text.short}</p>
         <h2>{text.label}</h2>
+        {topic && <p className="ct-topic"><span>{topic.heading}</span> {topic.text}</p>}
         <p>{text.description} {ui.inquiry.replyAim}</p>
       </div>
       <form className="interest-form ct-fields" action={formAction} onSubmit={onSubmit} noValidate>
@@ -321,7 +339,7 @@ function InquiryDetails({ intent, source, preselected, programmeTitle, onBack }:
         <ContactFields id={id} state={state} />
         <IntentFields intent={intent} id={id} />
         <label htmlFor={`${id}-message`}>{ui.inquiry.anythingElse}
-          <textarea id={`${id}-message`} name="message" rows={4} maxLength={1200} placeholder={ui.inquiry.messagePlaceholder} {...fieldA11y(state, `${id}-message`, "message")} />
+          <textarea id={`${id}-message`} name="message" rows={4} maxLength={1200} placeholder={ui.inquiry.messagePlaceholder} defaultValue={brief} {...fieldA11y(state, `${id}-message`, "message")} />
           <FieldError id={`${id}-message`} state={state} name="message" />
         </label>
         <Consent id={id} state={state} />

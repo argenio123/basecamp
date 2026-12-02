@@ -40,6 +40,16 @@ export const FIL_PHRASES: Readonly<Record<string, string>> = {
   "A thriving community ecosystem where athletes connect, grow, and belong. Designed for long stays and lasting impact.":
     "Isang masiglang komunidad kung saan nagkakakilala, lumalago at may kinabibilangan ang mga atleta. Ginawa para sa mahabang pananatili at pangmatagalang resulta.",
   "Explore all classes": "Tingnan lahat ng klase",
+  // components/home/AudienceMenu ("Start here" is in phrases/classes.ts)
+  "Who are you?": "Sino ka?",
+  "First time": "Unang beses",
+  "How a first visit works, step by step, and what to bring.": "Paano ang unang bisita, hakbang-hakbang, at ano ang dadalhin.",
+  "Local member": "Lokal na member",
+  "Monthly memberships, passes and early-member rates.": "Buwanang membership, passes at early-member rates.",
+  "Traveling athlete": "Atletang bumibiyahe",
+  "Training camps and trips to CamSur.": "Training camps at trips papuntang CamSur.",
+  "Group or team": "Grupo o team",
+  "Schools, gyms, clubs and companies: send a group request.": "Mga paaralan, gym, club at kumpanya: magpadala ng group request.",
 
   // ---------- /membership ----------
   "Membership & Pricing": "Membership at Presyo",
@@ -114,6 +124,35 @@ export const FIL_PHRASES: Readonly<Record<string, string>> = {
   "Build updates, training clips, and community news before we open.": "Build updates, training clips, at balita mula sa komunidad bago kami magbukas.",
   "Follow": "I-follow",
   " BaseCamp on {platform} (opens in a new tab)": " ang BaseCamp sa {platform} (magbubukas sa bagong tab)",
+  // Messenger card, the #inquiry form section and ReplyPromise ("Best for" is in phrases/facilities.ts)
+  "Messenger": "Messenger",
+  "Send us a message": "Mag-message sa amin",
+  "Tell us where to begin.": "Sabihin kung saan tayo magsisimula.",
+  "Membership, classes, camps, and team requests need different details. Pick a path and we'll only ask what matters.":
+    "Magkakaiba ang detalyeng kailangan sa membership, classes, camps, at team requests. Pumili ng isa at itatanong lang namin ang mahalaga.",
+  "Response": "Sagot",
+  "Within one business day": "Sa loob ng isang business day",
+  "Detailed or non-urgent requests": "Mahahabang tanong o hindi apurahang request",
+  "Quick question": "Mabilis na tanong",
+  "We reply within one business day.": "Sumasagot kami sa loob ng isang business day.",
+  "No reply by then? Message us on": "Wala pa ring sagot pagkatapos noon? Mag-message sa amin sa",
+  "or": "o",
+  // Inquiry form topic line: "You asked about" + INTEREST_OPTIONS labels (src/content/constants.ts)
+  "You asked about": "Tanong mo tungkol sa",
+  "Membership (local)": "Membership (lokal)",
+  "Drop-in / day pass / open gym": "Drop-in / day pass / open gym",
+  "Class schedule and launch timetable": "Iskedyul ng class at timetable sa pagbubukas",
+  "Yoga": "Yoga",
+  "Recovery services": "Mga recovery service",
+  "Performance testing": "Performance testing",
+  "Day workshop / clinic": "Isang araw na workshop / clinic",
+  "Training camp / trip": "Training camp / trip",
+  "HYROX-style program": "HYROX-style na programa",
+  "Competition prep": "Paghahanda sa competition",
+  "Corporate off-site / wellness": "Corporate off-site / wellness",
+  "Extended stay / digital nomad": "Extended stay / digital nomad",
+  "Events & community comps": "Events at community comps",
+  "Coach bringing a group": "Coach na may dalang grupo",
   // ---------- section files (src/i18n/fil/phrases/*) ----------
   ...PHRASES_CLASSES,
   ...PHRASES_FACILITIES,

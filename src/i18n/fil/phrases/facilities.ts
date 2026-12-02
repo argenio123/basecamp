@@ -32,8 +32,8 @@ export const PHRASES_FACILITIES: Readonly<Record<string, string>> = {
   "Sleds, ropes, wall balls and sandbags.": "Sleds, ropes, wall balls at sandbags.",
 
   // ---------- /facilities/recovery ----------
-  "The BaseCamp CamSur recovery level as designed: sauna and ice bath at launch, with plunge pools, a hyperbaric chamber and therapy rooms planned, plus a recovery lounge and showers.":
-    "Ang recovery level ng BaseCamp CamSur ayon sa disenyo: sauna at ice bath sa pagbubukas, at nakaplano ang plunge pools, hyperbaric chamber at mga therapy room, kasama ang recovery lounge at mga shower.",
+  "The BaseCamp CamSur recovery level as designed: sauna and ice bath at launch, with plunge pools, a hyperbaric chamber and therapy rooms planned, plus a recovery lounge, showers and a starter contrast circuit.":
+    "Ang recovery level ng BaseCamp CamSur ayon sa disenyo: sauna at ice bath sa pagbubukas, at nakaplano ang plunge pools, hyperbaric chamber at mga therapy room, kasama ang recovery lounge, mga shower at panimulang contrast circuit.",
   "Cold. Heat. Contrast.\nA full recovery level.\nBuilt for camp volume.": "Lamig. Init. Contrast.\nIsang buong recovery level.\nKayang-kaya ang dami ng camp.",
 
   // ---------- /facilities/lifestyle ----------
