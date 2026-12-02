@@ -151,7 +151,7 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
         <aside className="py-checkout-side" aria-label="Order summary">
           <h2>Order summary</h2>
           <CheckoutPanel itemId={item.id} details={details} subtotal={amount} subtotalLabel={deposit ? "Deposit" : "Subtotal"} canPay={configured} canPaypal={paypalOn}
-            founding={founding ? { discount: amount - founding.rate.amount, note: founding.returning ? "Your founding rate stays locked in." : spots ? `${spots.left} of ${spots.cap} founding spots left.` : "Limited founding spots." } : undefined} />
+            founding={founding ? { discount: amount - founding.rate.amount, note: founding.returning ? `Founding-rate month ${founding.monthsUsed + 1} of 6.` : spots ? `${spots.left} of ${spots.cap} founding spots left. The rate applies to your first six paid months.` : "Limited founding spots. The rate applies to your first six paid months." } : undefined} />
           {foundingMissed && <p className="py-error" role="status">{foundingMissed} Standard pricing applies.</p>}
           {!configured && !paypalOn && <p className="py-error" role="status">Online payment opens at launch. Until then, <Link href="/schedule/book">send a booking request</Link> and our team confirms it with you by email or phone.</p>}
           {!configured && !paypalOn && staff && <p className="py-test">Staff only: add the PayMongo or PayPal keys to switch online payment on.</p>}

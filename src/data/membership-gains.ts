@@ -4,19 +4,19 @@ import type { Gain } from "@/components/programs/GainList";
 // pricing deck in src/content/defaults.ts; keep them in step when prices change.
 export const MEMBERSHIP_GAINS: Readonly<Record<string, readonly Gain[]>> = {
   "/membership": [
-    { title: "Coached classes every week", detail: "Athlete and Premium include every coached group class, with programming built for serious local athletes." },
+    { title: "Scheduled classes every week", detail: "Athlete and Premium include scheduled group classes; the final timetable and coaching line-up remain TBC." },
     { title: "Open gym on your schedule", detail: "Every tier includes unlimited open-gym access during staffed hours, so you can train between classes." },
-    { title: "Recovery built in", detail: "Premium adds four monthly recovery credits for sauna, ice bath and therapy zones, plus two guest passes a month." },
+    { title: "Launch recovery included", detail: "Premium adds four monthly credits for launch sauna or ice-bath sessions, plus two guest passes a month. Planned therapies are included only after confirmation." },
   ],
   "/membership/founding": [
-    { title: "A lower monthly rate", detail: "30% off for your first six months, or a lifetime alumni rate that stays locked in." },
+    { title: "A lower monthly rate", detail: "30% off for your first six months, limited to the first 100 founding members." },
     { title: "First access", detail: "Priority booking for camps, workshops, and special events before they open to everyone." },
     { title: "A place in the story", detail: "Founding-community recognition and an invitation to the exclusive launch event." },
   ],
   "/membership/launch-promotions": [
     { title: "A founding Athlete rate", detail: "Php 3,150 a month for your first six months against the Php 4,500 standard: 30% off for founding members." },
-    { title: "Weekend day access", detail: "A day pass with gym access and one coached class: Php 650 standard and Php 800 on weekends." },
-    { title: "Camp savings", detail: "A proposed 20% off camps booked at least 60 days ahead." },
+    { title: "Weekend day access", detail: "A day pass with gym access and one scheduled class when available: Php 650 standard and Php 800 on weekends." },
+    { title: "Camp savings", detail: "20% off camps booked at least 60 days ahead." },
   ],
   "/membership/price-guide": [
     { title: "Every price in one place", detail: "Packs, passes, open gym, yoga, recovery, camps, and corporate bookings, each with its starting price." },

@@ -104,21 +104,21 @@ export const INTEREST_PRICE_ITEMS: Partial<Record<InterestValue, readonly string
 export const OUTCOMES_NOTE = "These are the markers we track, not a promise: progress depends on your starting point, consistency, and recovery.";
 export const SCHEDULE_SOON = "Schedule releasing soon";
 
-/** Clear, outcome-led labels used on the flagship program overview. */
+/** Clear, activity-led labels used on the flagship program overview. */
 export const FEATURED_PROGRAMME_OUTCOMES: Readonly<Record<string, string>> = {
-  "strength-conditioning": "Build durable, whole-body strength",
-  "functional-training": "Move better and build all-round fitness",
+  "strength-conditioning": "Whole-body strength sessions",
+  "functional-training": "Scalable functional-movement sessions",
   "personal-coaching": "Follow a plan shaped around you",
-  endurance: "Develop pace, resilience, and aerobic capacity",
-  "recovery-mobility": "Restore range of motion and recover well",
+  endurance: "Pacing and aerobic-work sessions",
+  "recovery-mobility": "Mobility and low-intensity recovery sessions",
 };
 
 export const TRAINING_PATHWAYS = [
   { id: "start", label: "Start", text: "Learn the movements and build a repeatable training rhythm.", href: "/classes" },
-  { id: "build", label: "Build", text: "Develop strength, movement quality and work capacity.", href: "/classes" },
+  { id: "build", label: "Build", text: "Practise strength, movement quality and work-capacity sessions.", href: "/classes" },
   { id: "perform", label: "Perform", text: "Train with intent around a goal, sport or personal benchmark.", href: "/classes" },
   { id: "compete", label: "Compete", text: "Prepare for endurance events and fitness racing under fatigue.", href: "/classes" },
-  { id: "recover", label: "Recover", text: "Restore range, regulate load and arrive ready for the next session.", href: "/classes" },
+  { id: "recover", label: "Recover", text: "Use mobility and load-management work between harder sessions.", href: "/classes" },
 ] as const;
 
 export const FIRST_WEEK = [
@@ -141,7 +141,7 @@ export const HYROX_STATIONS = [
 ] as const;
 
 export const HYROX_SOURCE_LINKS = [
-  { label: "Red Bull’s HYROX station guide", href: "https://www.redbull.com/int-en/hyrox-exercise-stations-guide" },
+  { label: "Red Bull race-station guide", href: "https://www.redbull.com/int-en/hyrox-exercise-stations-guide" },
 ] as const;
 
 export type ClassPreview = {
@@ -170,11 +170,11 @@ export const CLASS_FILTERS: readonly { value: "all" | ClassFilter; label: string
   { value: "conditioning", label: "Conditioning" },
   { value: "endurance", label: "Endurance" },
   { value: "recovery", label: "Recovery" },
-  { value: "one-to-one", label: "1:1 coaching" },
+  { value: "one-to-one", label: "Individual session" },
 ];
 
 /**
- * Launch catalogue: programs describe the training outcome; these are the sessions members will book.
+ * Launch catalogue: programmes describe the training focus; these are the sessions members will book.
  * Exact coaches and times remain deliberately uncommitted until the operating timetable is confirmed.
  */
 export const CLASS_PREVIEW: readonly ClassPreview[] = [
@@ -183,7 +183,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "Sunrise Strength",
     programmeSlug: "strength-conditioning",
     programme: "Strength & Conditioning",
-    goal: "Progress the major lifts and build usable strength.",
+    goal: "Practise the major lifts through a planned strength session.",
     intensity: "4 / 5",
     level: "All levels",
     duration: "60 min",
@@ -199,7 +199,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "BaseCamp Conditioning",
     programmeSlug: "functional-training",
     programme: "Functional Training",
-    goal: "Build work capacity through scalable, varied movement.",
+    goal: "Use scalable, varied movement in a planned conditioning session.",
     intensity: "3 / 5",
     level: "All levels",
     duration: "50 min",
@@ -215,7 +215,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "Engine Room",
     programmeSlug: "endurance",
     programme: "Endurance",
-    goal: "Improve pacing and repeatable aerobic output.",
+    goal: "Practise pacing through repeatable aerobic intervals.",
     intensity: "4 / 5",
     level: "Intermediate+",
     duration: "45 min",
@@ -228,7 +228,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
   },
   {
     id: "hyrox-race-lab",
-    title: "HYROX Race Lab",
+    title: "HYROX-style Race Lab",
     programmeSlug: "endurance",
     programme: "Endurance",
     goal: "Practice running transitions and all eight race stations with controlled pacing.",
@@ -247,7 +247,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "Mobility Reset",
     programmeSlug: "recovery-mobility",
     programme: "Recovery & Mobility",
-    goal: "Restore movement quality between harder sessions.",
+    goal: "Use mobility work between harder sessions.",
     intensity: "1 / 5",
     level: "Beginner friendly",
     duration: "45 min",
@@ -278,9 +278,9 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
 
 export const CLASS_RHYTHM_PREVIEW = [
   { id: "sunrise", window: "Early morning", title: "Sunrise strength & conditioning", note: "Before the heat" },
-  { id: "open", window: "Midday", title: "Open gym & 1:1 coaching", note: "Independent and private training" },
+  { id: "open", window: "Midday", title: "Open gym & planned appointments", note: "Independent training; appointment providers TBC" },
   { id: "recovery", window: "By appointment", title: "Recovery & mobility", note: "Book a guided reset" },
-  { id: "evening", window: "Evening", title: "Team conditioning", note: "Coach-led group sessions" },
+  { id: "evening", window: "Evening", title: "Team conditioning", note: "Planned group sessions; coaching line-up TBC" },
   { id: "weekend", window: "Weekend", title: "Endurance sessions", note: "Longer outdoor work" },
 ] as const;
 
@@ -288,7 +288,7 @@ export const CLASS_FAQ = [
   { question: "Do I need experience?", answer: "No. Beginner-friendly sessions are clearly labelled and coaches scale movements, loads, and pace to the athlete in front of them." },
   { question: "How long are classes?", answer: "Most launch classes are planned for 45 to 60 minutes. The final duration is shown on each class before booking opens." },
   { question: "What should I bring?", answer: "Wear comfortable training clothes and suitable shoes. Class-specific equipment is provided; hydration and any personal supports are your responsibility." },
-  { question: "Do I need to book in advance?", answer: "Coached classes, appointments, and recovery sessions will require advance booking. Open-gym access will follow the access rules of your membership or pass." },
+  { question: "Do I need to book in advance?", answer: "Planned classes, confirmed appointments, and recovery sessions will require advance booking. Open-gym access will follow the access rules of your membership or pass." },
   { question: "Which membership includes classes?", answer: "Access depends on the class. Each listing identifies whether it is included in a membership, uses a class pass or requires a separate appointment." },
   { question: "What happens when a class is full?", answer: "When live booking launches, full classes will offer a waitlist. Members will be notified if a place becomes available." },
 ] as const;
@@ -304,10 +304,10 @@ export const MODALITY_FILTERS: { value: "all" | Modality["category"]; label: str
 ];
 
 export const MODALITY_REASONS: StaticItem[] = [
-  { id: "appeal", title: "Broader market appeal", description: "Couples and groups with different interests all find programming they love." },
-  { id: "stays", title: "Longer stays", description: "Variety prevents staleness: stay for weeks without repeating." },
-  { id: "cross-training", title: "Cross-training benefits", description: "CrossFitters benefit from yoga; runners improve with strength work." },
-  { id: "positioning", title: "Unique positioning", description: "Phuket is known for fight sports. Bali for yoga and surf. CamSur is building for multi-sport athleticism." },
+  { id: "appeal", title: "Broader programme mix", description: "Couples and groups with different interests can choose from varied programming." },
+  { id: "stays", title: "Longer stays", description: "A varied programme mix supports multi-day and longer stays." },
+  { id: "cross-training", title: "Cross-training options", description: "Functional-fitness athletes can add yoga; runners can add strength work." },
+  { id: "positioning", title: "Multi-sport positioning", description: "CamSur is building a programme around multi-sport athleticism and its natural setting." },
 ];
 
 export const FUSION_CHIPS = ["Hard / soft", "Hot / cold", "Fast / slow", "Social / solo"] as const;
@@ -315,24 +315,24 @@ export const FUSION_CHIPS = ["Hard / soft", "Hot / cold", "Fast / slow", "Social
 export const TESTING_LAB = {
   title: "Performance Testing Lab",
   availability: "planned" as Availability,
-  description: "VO2 testing, InBody scanning, grip dynamometer, mobility assessment tools and data tracking create baseline data for every guest.",
+  description: "Planned VO2, body-composition, grip and mobility measurements establish a starting point for each guest.",
   cta: { label: "Register interest in testing", href: "/contact?interest=performance-testing" },
 };
 
 export const PERSONALISATION: StaticItem[] = [
-  { id: "hrv", title: "HRV tracking", description: "Daily morning readiness: hard sessions when fresh, recovery when depleted." },
-  { id: "sleep", title: "Sleep cycle analysis", description: "Wearable sleep tracking, with training load adjusted when sleep is poor." },
-  { id: "stress", title: "Stress mapping", description: "Check-ins combined with HRV, resting heart rate and sleep quality, with breathwork when stress runs high." },
-  { id: "form", title: "Form analytics cameras", description: "AI movement analysis to spot form breakdown under fatigue and track technique across sessions." },
-  { id: "load", title: "Intelligent load progression", description: "Weight and volume progressions guided by your performance data and recovery capacity." },
-  { id: "wearables", title: "Wearable integration", description: "Apple Watch, Garmin, Whoop in a single dashboard. Guests own their data and can export it." },
+  { id: "hrv", title: "HRV tracking", description: "Planned daily readiness check-ins using guest-provided measurements." },
+  { id: "sleep", title: "Sleep cycle analysis", description: "Planned wearable sleep tracking alongside training notes." },
+  { id: "stress", title: "Stress mapping", description: "Planned check-ins using HRV, resting heart rate and sleep-quality notes." },
+  { id: "form", title: "Form analytics cameras", description: "Planned movement-analysis tools for reviewing technique." },
+  { id: "load", title: "Training-load review", description: "Planned review of training volume alongside guest-provided performance data." },
+  { id: "wearables", title: "Wearable integration", description: "Planned imports from common wearables, with guest-controlled data export." },
 ];
-export const PERSONALISATION_CLOSING = "Every guest leaves smarter, not just happier.";
+export const PERSONALISATION_CLOSING = "Planned tools help guests understand their own training data.";
 
-export const MINDSET_INTRO = "Physical training without mental training is incomplete.";
+export const MINDSET_INTRO = "Mindset work can sit alongside physical training.";
 export const MINDSET: StaticItem[] = [
-  { id: "focus", title: "Focus training", description: "Structured attention drills during workouts and meditation practice that sharpen concentration under distraction." },
-  { id: "decisions", title: "Decision-making under fatigue", description: "Cognitive tasks and quick-thinking challenges built into rest intervals, training focus for crucial moments." },
+  { id: "focus", title: "Focus training", description: "Structured attention drills during workouts and optional meditation practice." },
+  { id: "decisions", title: "Decision-making under fatigue", description: "Cognitive tasks and quick-thinking challenges built into selected rest intervals." },
   { id: "visualisation", title: "Visualization work", description: "Guided imagery before challenging workouts and mental rehearsal of competition scenarios." },
   { id: "sessions", title: "Guided mindset sessions", description: "Group workshops on growth mindset, self-talk, stress reframing, goal-setting and confidence." },
 ];
@@ -344,16 +344,16 @@ export const COACHES_PLACEHOLDER = {
 
 // Deck p66 "Wellness providers": titles only (spec C.2.11), no invented descriptions.
 export const WELLNESS_PARTNERS: { id: string; title: string }[] = [
-  { id: "physio", title: "Licensed physiotherapists" },
-  { id: "massage", title: "Massage therapists" },
-  { id: "nutrition", title: "Nutrition consultants" },
-  { id: "mental", title: "Mental performance coaches" },
+  { id: "physio", title: "Planned physiotherapy providers" },
+  { id: "massage", title: "Planned massage providers" },
+  { id: "nutrition", title: "Planned nutrition providers" },
+  { id: "mental", title: "Planned mental-performance providers" },
 ];
-export const PARTNER_TERMS = "By request · partner-based";
+export const PARTNER_TERMS = "Planned · provider to be confirmed";
 
 export const CORPORATE_BAND = {
   title: "Corporate groups & off-sites.",
-  body: "Team-building and wellness off-sites with customized programming: for companies seeking unique venues for team off-sites, leadership development, and wellness programming that actually engages participants. Recovery infrastructure is designed for groups.",
+  body: "Team-building and wellness off-sites with customized programming for companies planning team sessions, leadership activities, and active breaks. Planned recovery spaces can be included in group itineraries.",
   cta: { label: "Inquire about corporate groups", href: "/contact?enquiry=corporate" },
 };
 
@@ -389,7 +389,7 @@ export const PLATFORM_CARDS: StaticItem[] = [
   { id: "booking", title: "Class & facility booking", description: "Reservations for daily classes, open gym slots and facility access." },
   { id: "membership", title: "Membership management", description: "Subscriptions, payments and member communications in one place." },
   { id: "camps", title: "Camp reservations", description: "Booking for multi-day training camps and travel packages." },
-  { id: "tracking", title: "Performance tracking", description: "Log workouts, track progress and see your improvement over time." },
+  { id: "tracking", title: "Performance tracking", description: "Log workouts and compare repeated measurements over time." },
 ];
 export const PLATFORM_COMING_SOON = ["Member app", "Online payments (cards, digital wallets, multi-currency)", "SMS reminders", "Virtual classes", "Daily WOD preview"] as const;
 

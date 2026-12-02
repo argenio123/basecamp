@@ -13,7 +13,7 @@ import { getUi, localHref, t } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Classes",
-  description: "Eight coach-led HYROX-style station classes at BaseCamp CamSur: SkiErg, sled push, sled pull, burpee broad jumps, row, farmers carry, sandbag lunges, and wall balls.",
+  description: "Eight planned HYROX-style station-class concepts at BaseCamp CamSur. Final class formats, coaches, tracking details and times are TBC.",
   alternates: alternatesFor("/classes"),
 };
 
@@ -28,7 +28,7 @@ export default async function ProgramsPage() {
     .map((slug) => WORKOUT_TYPES.find((item) => item.slug === slug))
     .filter((item): item is WorkoutType => item !== undefined);
   const stations = stationTypes.map(({ slug, title, description, image, imageAlt }) => ({ href: localHref(`/classes/styles/${slug}`), label: title, summary: description, image, imageAlt }));
-  // "Start here": the beginner on-ramp, then the coached group class and open gym most members will buy
+  // "Start here": the beginner on-ramp, planned group class and open gym
   // (programme content, admin-editable and translated in fil/content.ts).
   const start = START_HERE.flatMap((slug) => c.programmes.programmes.filter((p) => p.slug === slug))
     .map((p, i) => ({
@@ -39,9 +39,9 @@ export default async function ProgramsPage() {
   return (
     <OverviewTemplate
       path="/classes"
-      hero={<ClassesEditorialHero chapter="00" eyebrow={t("Classes")} title={t("Built to perform.")} intro={t("Eight stations. Every session coach-led. Every result tracked.")} image="/images/programs/classes-hero.jpg" imageAlt={t("Athlete doing dumbbell lunges while a coach sets up a barbell in a brick-and-concrete gym")} variant="overview" minimalMeta fullImage />}
+      hero={<ClassesEditorialHero chapter="00" eyebrow={t("Classes")} title={t("Built to perform.")} intro={t("Eight planned stations. Final class formats, coaches and tracking details are TBC.")} image="/images/programs/classes-hero.jpg" imageAlt={t("Athlete doing dumbbell lunges while a coach sets up a barbell in a brick-and-concrete gym")} variant="overview" minimalMeta fullImage />}
       glance={{
-        summary: t("Eight HYROX-style stations.\nCoached classes from opening,\nscaled to your level."),
+        summary: t("Eight HYROX-style concepts.\nClass formats and coaches TBC.\nTimes TBC."),
         statement: true,
       }}
       cards={false}
@@ -49,7 +49,7 @@ export default async function ProgramsPage() {
       marquee={false}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[c.settings.launchPhase].ctaLabel} className="pr-cta-expanded" />}
     >
-      {start.length > 0 && <TileSection id="start-here" eyebrow={t("Start here")} title={t("New to this? Start with Foundations.")} intro={t("Three ways in: a beginner on-ramp, the coached group class, and open gym once you train on your own.")} items={start} />}
+      {start.length > 0 && <TileSection id="start-here" eyebrow={t("Start here")} title={t("New to this? Start with Foundations.")} intro={t("Three planned ways in: a beginner on-ramp, group sessions, and open gym. Final formats, coaches and times are TBC.")} items={start} />}
       <div id="workout-types">
         <ScheduleExplore eyebrow={t("Classes")} title={group.title} intro={group.description} items={stations} />
       </div>

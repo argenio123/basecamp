@@ -1,0 +1,6195 @@
+{
+  "generatedAt": "2026-12-02T08:00:42.901Z",
+  "baseUrl": "http://localhost:3000/",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 1,
+    "mobile": true
+  },
+  "emulatedMedia": {
+    "prefersReducedMotion": "reduce"
+  },
+  "screenshotDirectory": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots",
+  "screenshots": [
+    {
+      "route": "/",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\en-home.png"
+    },
+    {
+      "route": "/fil",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\fil-home.png"
+    },
+    {
+      "route": "/facilities/recovery",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\facilities--recovery.png"
+    },
+    {
+      "route": "/membership/price-guide",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\membership--price-guide.png"
+    },
+    {
+      "route": "/schedule/timetable",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\schedule--timetable.png"
+    },
+    {
+      "route": "/schedule/book",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\schedule--book.png"
+    },
+    {
+      "route": "/visit/guides/manila",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\visit--guides--manila.png"
+    },
+    {
+      "route": "/fil/visit/guides/manila",
+      "path": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\fil--visit--guides--manila.png"
+    }
+  ],
+  "interactions": [
+    {
+      "route": "/",
+      "triggerFocusable": true,
+      "expanded": true,
+      "panelVisible": true,
+      "firstControlFocusable": true,
+      "panelOverflowPx": 0,
+      "pageOverflowPx": 0,
+      "closed": true,
+      "focusRestored": true,
+      "passed": true
+    },
+    {
+      "route": "/fil",
+      "triggerFocusable": true,
+      "expanded": true,
+      "panelVisible": true,
+      "firstControlFocusable": true,
+      "panelOverflowPx": 0,
+      "pageOverflowPx": 0,
+      "closed": true,
+      "focusRestored": true,
+      "passed": true
+    }
+  ],
+  "missingScreenshots": [],
+  "totalRoutes": 78,
+  "passedRoutes": 78,
+  "failedRoutes": 0,
+  "failures": [],
+  "results": [
+    {
+      "route": "/",
+      "ok": true,
+      "title": "BaseCamp CamSur | Train. Transform. Thrive.",
+      "h1": "Train & recover in Pili, CamSur",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false,
+      "mobileMenu": {
+        "triggerFocusable": true,
+        "expanded": true,
+        "panelVisible": true,
+        "firstControlFocusable": true,
+        "panelOverflowPx": 0,
+        "pageOverflowPx": 0,
+        "closed": true,
+        "focusRestored": true,
+        "passed": true
+      },
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\en-home.png"
+    },
+    {
+      "route": "/fil",
+      "ok": true,
+      "title": "BaseCamp CamSur | Train. Transform. Thrive.",
+      "h1": "Mag-train at mag-recover sa Pili, CamSur",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false,
+      "mobileMenu": {
+        "triggerFocusable": true,
+        "expanded": true,
+        "panelVisible": true,
+        "firstControlFocusable": true,
+        "panelOverflowPx": 0,
+        "pageOverflowPx": 0,
+        "closed": true,
+        "focusRestored": true,
+        "passed": true
+      },
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\fil-home.png"
+    },
+    {
+      "route": "/classes",
+      "ok": true,
+      "title": "Classes | BaseCamp CamSur",
+      "h1": "Built to perform.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes",
+      "ok": true,
+      "title": "Klase | BaseCamp CamSur",
+      "h1": "Ginawa para mag-perform.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/facilities",
+      "ok": true,
+      "title": "Facilities | BaseCamp CamSur",
+      "h1": "The plan, made visible.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/facilities",
+      "ok": true,
+      "title": "Mga Pasilidad | BaseCamp CamSur",
+      "h1": "Nakikitang plano.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/facilities/training",
+      "ok": true,
+      "title": "Training zones | BaseCamp CamSur",
+      "h1": "Training zones.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/facilities/training",
+      "ok": true,
+      "title": "Mga training zone | BaseCamp CamSur",
+      "h1": "Mga training zone.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/facilities/recovery",
+      "ok": true,
+      "title": "Recovery level | BaseCamp CamSur",
+      "h1": "Recovery-forward, not workout-forward.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false,
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\facilities--recovery.png"
+    },
+    {
+      "route": "/fil/facilities/recovery",
+      "ok": true,
+      "title": "Recovery level | BaseCamp CamSur",
+      "h1": "Recovery-forward, hindi workout-forward.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/facilities/lifestyle",
+      "ok": true,
+      "title": "Lounge, café & lockers | BaseCamp CamSur",
+      "h1": "Social spaces, phased in.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/facilities/lifestyle",
+      "ok": true,
+      "title": "Lounge, café at lockers | BaseCamp CamSur",
+      "h1": "Mga social space na phased ang pagbubukas.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/membership",
+      "ok": true,
+      "title": "Membership & Pricing | BaseCamp CamSur",
+      "h1": "Choose access that fits how you train.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/membership",
+      "ok": true,
+      "title": "Membership at Presyo | BaseCamp CamSur",
+      "h1": "Piliin ang access na bagay sa paraan ng training mo.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/membership/founding",
+      "ok": true,
+      "title": "Founding Members | BaseCamp CamSur",
+      "h1": "Be one of the first.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/membership/founding",
+      "ok": true,
+      "title": "Founding Members | BaseCamp CamSur",
+      "h1": "Maging isa sa mga nauna.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/membership/launch-promotions",
+      "ok": true,
+      "title": "Launch Promotions | BaseCamp CamSur",
+      "h1": "Launch rates.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/membership/launch-promotions",
+      "ok": true,
+      "title": "Launch Promos | BaseCamp CamSur",
+      "h1": "Mga launch rate.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/membership/price-guide",
+      "ok": true,
+      "title": "Passes, Recovery & More | BaseCamp CamSur",
+      "h1": "Passes, recovery, and more.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false,
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\membership--price-guide.png"
+    },
+    {
+      "route": "/fil/membership/price-guide",
+      "ok": true,
+      "title": "Passes, Recovery at Iba Pa | BaseCamp CamSur",
+      "h1": "Passes, recovery, at iba pa.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/membership/policies",
+      "ok": true,
+      "title": "Booking rules & policies | BaseCamp CamSur",
+      "h1": "Booking rules.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/membership/policies",
+      "ok": true,
+      "title": "Booking rules at policies | BaseCamp CamSur",
+      "h1": "Booking rules.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/schedule",
+      "ok": true,
+      "title": "Schedule & timetable | BaseCamp CamSur",
+      "h1": "Preview the planned week.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/schedule",
+      "ok": true,
+      "title": "Schedule at timetable | BaseCamp CamSur",
+      "h1": "Silipin ang nakaplanong linggo.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/schedule/timetable",
+      "ok": true,
+      "title": "Sample weekly timetable | BaseCamp CamSur",
+      "h1": "Preview a sample week.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false,
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\schedule--timetable.png"
+    },
+    {
+      "route": "/fil/schedule/timetable",
+      "ok": true,
+      "title": "Sample weekly timetable | BaseCamp CamSur",
+      "h1": "Silipin ang sample week.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/schedule/events",
+      "ok": true,
+      "title": "Competitions & events | BaseCamp CamSur",
+      "h1": "Race the floor. Events start when we open.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/schedule/events",
+      "ok": true,
+      "title": "Competitions & events | BaseCamp CamSur",
+      "h1": "Makipagkarera sa floor. Magsisimula ang mga event pagbukas namin.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/schedule/book",
+      "ok": true,
+      "title": "Book a session | BaseCamp CamSur",
+      "h1": "Tell us what you'd like to book",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false,
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\schedule--book.png"
+    },
+    {
+      "route": "/fil/schedule/book",
+      "ok": true,
+      "title": "Mag-book ng session | BaseCamp CamSur",
+      "h1": "Sabihin sa amin kung ano ang gusto mong i-book",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit",
+      "ok": true,
+      "title": "Visit | BaseCamp CamSur",
+      "h1": "Come train with us.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit",
+      "ok": true,
+      "title": "Bumisita | BaseCamp CamSur",
+      "h1": "Tara, mag-train tayo.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/camps",
+      "ok": true,
+      "title": "Camps & Trips | BaseCamp CamSur",
+      "h1": "Train hard. Stay longer.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/camps",
+      "ok": true,
+      "title": "Camps at Trips | BaseCamp CamSur",
+      "h1": "Mag-train nang todo. Magtagal pa.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/getting-here",
+      "ok": true,
+      "title": "Getting here | BaseCamp CamSur",
+      "h1": "Getting to Pili.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/getting-here",
+      "ok": true,
+      "title": "Paano pumunta | BaseCamp CamSur",
+      "h1": "Papuntang Pili.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/first-visit",
+      "ok": true,
+      "title": "Your first visit | BaseCamp CamSur",
+      "h1": "Your first visit.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/first-visit",
+      "ok": true,
+      "title": "Ang unang bisita mo | BaseCamp CamSur",
+      "h1": "Ang unang bisita mo.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/guides",
+      "ok": true,
+      "title": "Hybrid-race travel guides | BaseCamp CamSur",
+      "h1": "Prepare for the race. Verify the details.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/guides",
+      "ok": true,
+      "title": "Mga hybrid-race travel guide | BaseCamp CamSur",
+      "h1": "Maghanda para sa race. Kumpirmahin ang detalye.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/guides/manila",
+      "ok": true,
+      "title": "Manila hybrid-race preparation guide | BaseCamp CamSur",
+      "h1": "Race ready for Manila.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false,
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\visit--guides--manila.png"
+    },
+    {
+      "route": "/fil/visit/guides/manila",
+      "ok": true,
+      "title": "Manila hybrid-race preparation guide | BaseCamp CamSur",
+      "h1": "Race ready para sa Manila.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false,
+      "screenshot": "C:\\code\\project_september_2026_to_present\\basecamp_code\\basecamp_FE\\artifacts\\mobile-route-audit-2026-12-02\\screenshots\\fil--visit--guides--manila.png"
+    },
+    {
+      "route": "/visit/guides/singapore",
+      "ok": true,
+      "title": "Singapore hybrid-race preparation guide | BaseCamp CamSur",
+      "h1": "Race ready for Singapore.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/guides/singapore",
+      "ok": true,
+      "title": "Singapore hybrid-race preparation guide | BaseCamp CamSur",
+      "h1": "Race ready para sa Singapore.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/guides/jakarta",
+      "ok": true,
+      "title": "Jakarta hybrid-race preparation guide | BaseCamp CamSur",
+      "h1": "Race ready for Jakarta.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/guides/jakarta",
+      "ok": true,
+      "title": "Jakarta hybrid-race preparation guide | BaseCamp CamSur",
+      "h1": "Race ready para sa Jakarta.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/groups",
+      "ok": true,
+      "title": "Groups & teams | BaseCamp CamSur",
+      "h1": "Bring your group.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/groups",
+      "ok": true,
+      "title": "Mga grupo at team | BaseCamp CamSur",
+      "h1": "Isama ang grupo mo.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/visit/why-camsur",
+      "ok": true,
+      "title": "Why CamSur | BaseCamp CamSur",
+      "h1": "Train where nature pushes back.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/visit/why-camsur",
+      "ok": true,
+      "title": "Bakit CamSur | BaseCamp CamSur",
+      "h1": "Mag-train kung saan lumalaban ang kalikasan.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/about",
+      "ok": true,
+      "title": "About | BaseCamp CamSur",
+      "h1": "Built for more.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/about",
+      "ok": true,
+      "title": "Tungkol sa Amin | BaseCamp CamSur",
+      "h1": "Ginawa para sa higit pa.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/about/design",
+      "ok": true,
+      "title": "Design & Place | BaseCamp CamSur",
+      "h1": "Built for performance.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/about/design",
+      "ok": true,
+      "title": "Disenyo at Lugar | BaseCamp CamSur",
+      "h1": "Itinayo para sa performance.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/about/the-build",
+      "ok": true,
+      "title": "The Build | BaseCamp CamSur",
+      "h1": "Built from the ground up.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/about/the-build",
+      "ok": true,
+      "title": "Ang Pagpapatayo | BaseCamp CamSur",
+      "h1": "Itinatayo mula sa simula.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/about/faq",
+      "ok": true,
+      "title": "Membership FAQ | BaseCamp CamSur",
+      "h1": "Before you join.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/about/faq",
+      "ok": true,
+      "title": "FAQ sa Membership | BaseCamp CamSur",
+      "h1": "Bago ka sumali.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/contact",
+      "ok": true,
+      "title": "Contact | BaseCamp CamSur",
+      "h1": "Let's connect.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/contact",
+      "ok": true,
+      "title": "Makipag-ugnayan | BaseCamp CamSur",
+      "h1": "Usap tayo.",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/skierg-conditioning",
+      "ok": true,
+      "title": "SkiErg | BaseCamp CamSur",
+      "h1": "SkiErg",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/skierg-conditioning",
+      "ok": true,
+      "title": "SkiErg | BaseCamp CamSur",
+      "h1": "SkiErg",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/sled-push",
+      "ok": true,
+      "title": "Sled Push | BaseCamp CamSur",
+      "h1": "Sled Push",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/sled-push",
+      "ok": true,
+      "title": "Sled Push | BaseCamp CamSur",
+      "h1": "Sled Push",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/sled-pull",
+      "ok": true,
+      "title": "Sled Pull | BaseCamp CamSur",
+      "h1": "Sled Pull",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/sled-pull",
+      "ok": true,
+      "title": "Sled Pull | BaseCamp CamSur",
+      "h1": "Sled Pull",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/burpee-broad-jumps",
+      "ok": true,
+      "title": "Burpee Broad Jumps | BaseCamp CamSur",
+      "h1": "Burpee Broad Jumps",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/burpee-broad-jumps",
+      "ok": true,
+      "title": "Burpee Broad Jumps | BaseCamp CamSur",
+      "h1": "Burpee Broad Jumps",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/rowing",
+      "ok": true,
+      "title": "Rowing | BaseCamp CamSur",
+      "h1": "Rowing",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/rowing",
+      "ok": true,
+      "title": "Rowing | BaseCamp CamSur",
+      "h1": "Rowing",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/farmers-carry",
+      "ok": true,
+      "title": "Farmer’s Carry | BaseCamp CamSur",
+      "h1": "Farmer’s Carry",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/farmers-carry",
+      "ok": true,
+      "title": "Farmer’s Carry | BaseCamp CamSur",
+      "h1": "Farmer’s Carry",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/sandbag-lunges",
+      "ok": true,
+      "title": "Sandbag Lunges | BaseCamp CamSur",
+      "h1": "Sandbag Lunges",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/sandbag-lunges",
+      "ok": true,
+      "title": "Sandbag Lunges | BaseCamp CamSur",
+      "h1": "Sandbag Lunges",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/classes/styles/wall-balls",
+      "ok": true,
+      "title": "Wall Balls | BaseCamp CamSur",
+      "h1": "Wall Balls",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/fil/classes/styles/wall-balls",
+      "ok": true,
+      "title": "Wall Balls | BaseCamp CamSur",
+      "h1": "Wall Balls",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 401
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Sumali",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 83
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/privacy",
+      "ok": true,
+      "title": "Privacy Policy | BaseCamp CamSur",
+      "h1": "Privacy Policy",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    },
+    {
+      "route": "/terms",
+      "ok": true,
+      "title": "Terms of Use | BaseCamp CamSur",
+      "h1": "Terms of Use",
+      "readyState": "complete",
+      "status": 200,
+      "scrollY": 0,
+      "viewportWidth": 390,
+      "scrollWidth": 390,
+      "overflowPx": 0,
+      "overflow": [
+        {
+          "tag": "details",
+          "id": "",
+          "className": "nv-mobile-row",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "summary",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": 356,
+          "right": 421
+        },
+        {
+          "tag": "ul",
+          "id": "",
+          "className": "nv-mobile-links",
+          "left": 356,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "li",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "left": 370,
+          "right": 488
+        }
+      ],
+      "headerJoin": {
+        "text": "Join",
+        "color": "rgb(21, 23, 19)",
+        "opacity": "1",
+        "left": 14,
+        "width": 64
+      },
+      "applicationError": false
+    }
+  ]
+}

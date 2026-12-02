@@ -4,6 +4,8 @@ import type { Payment } from "./types";
 
 /** Share of the cap from which the counter adds "Only N left". */
 export const FOUNDING_LOW_SHARE = 0.8;
+/** A newly opened real-money checkout temporarily reserves a capped founding place. */
+export const FOUNDING_PENDING_RESERVATION_MS = 24 * 60 * 60_000;
 
 /**
  * "unstarted": nothing taken yet ("Be one of the first 100"); "open": spots taken, plenty left; "low": 80%+ taken
@@ -18,6 +20,17 @@ export type FoundingAvailability = { cap: number; taken: number; left: number; s
  */
 export function countFoundingMembers(payments: readonly Payment[]): number {
   return new Set(payments.filter((p) => p.offer === "founding" && p.status === "paid" && !p.test).map((p) => p.memberId)).size;
+}
+
+/** Paid founders plus recent pending real-money checkouts, for the checkout capacity check only. */
+export function countFoundingReservations(payments: readonly Payment[], now = Date.now()): number {
+  return new Set(payments.filter((p) => {
+    if (p.offer !== "founding" || p.test) return false;
+    if (p.status === "paid") return true;
+    if (p.status !== "pending") return false;
+    const created = Date.parse(p.createdAt);
+    return Number.isFinite(created) && created >= now - FOUNDING_PENDING_RESERVATION_MS;
+  }).map((p) => p.memberId)).size;
 }
 
 /**

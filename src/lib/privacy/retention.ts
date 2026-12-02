@@ -114,7 +114,7 @@ export async function runRetention({ now = new Date(), dryRun = true, leadMonths
     }
   } else {
     leadsAnonymised = await rewriteLeads((l) => (leadExpired(l, leadCutoff) ? anonymiseLead(l) : null));
-    // The member id goes too: unpaid records aren't needed to recognise a returning founding member.
+    // The member id goes too: only paid records count toward the six founding-rate months.
     paymentsStripped = await rewritePayments((p) => (unpaidPaymentExpired(p, paymentCutoff) ? stripPaymentContact(p, DELETED) : null));
     const result = await rewriteBookings((b) => decideBooking(b, paid), now.getTime());
     bookingsAnonymised = result.rewritten;

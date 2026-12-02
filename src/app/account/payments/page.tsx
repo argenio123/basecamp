@@ -35,7 +35,7 @@ export default async function MemberPaymentsPage() {
   const payments = await Promise.all(stored.map((p) => (p.status === "pending" ? syncPayment(p) : p)));
   const status = await membershipStatus(member.id);
   const renew = status ? findPayable(content, status.itemId) : null;
-  // A founding member renews at the founding rate (it stays locked in).
+  // A founding member renews at the approved rate only while one of the first six discounted months remains.
   const foundingCheck = renew ? await foundingFor(content, member.id, renew.item.id) : null;
   const foundingRenew = foundingCheck?.ok && foundingCheck.returning ? foundingCheck : null;
 

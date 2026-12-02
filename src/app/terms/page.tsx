@@ -6,7 +6,7 @@ import { PRIVACY_PATH } from "@/data/legal";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "The terms for using the BaseCamp CamSur website: booking requests, online payments, proposed pricing, illustrative images, intellectual property and liability.",
+  description: "The terms for using the BaseCamp CamSur website: bookings, online payments, pricing, cancellations, illustrative images, intellectual property and liability.",
 };
 
 const SECTIONS = [
@@ -77,8 +77,14 @@ export default function TermsPage() {
 
       <LegalSectionBlock {...section("bookings")}>
         <p>
-          <strong>A booking, early-access or enquiry form is a request, not a confirmed reservation.</strong> A booking is
-          confirmed only when our team confirms it to you by email or phone. Joining a waitlist does not guarantee a place.
+          <strong>Instant class bookings are confirmed on screen and in your account.</strong> A booking, early-access or
+          enquiry <em>request</em> for any other service is not a confirmed reservation until our team confirms it by
+          email or phone. Joining a waitlist does not guarantee a place.
+        </p>
+        <p>
+          Eligible classes can be booked up to 14 days ahead. An unpaid checkout holds a place for 15 minutes. You can
+          cancel an eligible class from your account until 12 hours before it starts. See the complete, current
+          {" "}<Link href="/membership/policies">booking rules</Link>.
         </p>
         <p>
           BaseCamp CamSur is still under construction. Opening dates, class schedules, programmes, coaches and facilities
@@ -103,9 +109,9 @@ export default function TermsPage() {
 
       <LegalSectionBlock {...section("pricing")}>
         <p>
-          <strong>Prices on this site marked &quot;proposed&quot; or &quot;testing&quot; are not final.</strong> They are
-          the rates we plan to charge and may change after market testing. The same applies to proposed discounts, such
-          as founding-member and early-booking offers. The price shown at checkout is the price for that purchase.
+          <strong>The price shown at checkout is the price for that purchase.</strong> A range or &quot;from&quot; price is
+          not a quote for every booking; the team confirms the exact total before any balance is due. A service marked
+          Planned is not yet available to buy even when its approved launch price is shown for planning.
         </p>
         <p>
           If a price is clearly wrong because of an error, we may cancel the purchase and refund what you paid
@@ -114,16 +120,17 @@ export default function TermsPage() {
       </LegalSectionBlock>
 
       <LegalSectionBlock {...section("refunds")}>
-        <div className="lg-placeholder">
-          <p><strong>To be provided by BaseCamp CamSur.</strong></p>
-          <p>
-            <Tbc>Cancellation, refund, membership freeze and no-show policy for memberships, passes, class packs, camps
-            and recovery sessions, including how to ask for a refund and how long it takes</Tbc>
-          </p>
-        </div>
         <p>
-          Until this policy is published, contact us at <Mail /> about any cancellation or refund. Nothing in these
-          terms affects your rights under the Consumer Act of the Philippines (Republic Act No. 7394).
+          An eligible class can be cancelled free from your account until 12 hours before it starts. If that class was
+          paid online, our team handles the refund to the original payment method; the payment provider controls how
+          long it takes to appear. Inside the 12-hour cutoff, a refund or returned credit is not automatic. Contact
+          {" "}<Mail /> if an emergency prevented you from attending.
+        </p>
+        <p>
+          The final no-show, membership-freeze, camp, group-booking and recovery-appointment rules remain clearly marked
+          <Tbc>to be confirmed before launch</Tbc> on our <Link href="/membership/policies">policy page</Link>. Nothing
+          in these terms limits any remedy or right you have under the Consumer Act of the Philippines (Republic Act
+          No. 7394) or other applicable law.
         </p>
       </LegalSectionBlock>
 

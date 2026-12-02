@@ -6,11 +6,11 @@ import PageHero from "@/components/sections/PageHero";
 import { FACILITY_ANCHORS } from "@/content/constants";
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
-import { t } from "@/i18n/server";
+import { getUi, t } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Lounge, café & lockers",
-  description: "Inside BaseCamp CamSur beyond the workout: the lobby, café, work area, locker rooms, and showers.",
+  description: "BaseCamp CamSur lifestyle plan: lobby, lockers and showers at launch; café and work area planned; extended-stay programming in Phase 2.",
   alternates: alternatesFor("/facilities/lifestyle"),
 };
 
@@ -29,9 +29,9 @@ export default function FacilitiesLifestylePage() {
   return (
     <DetailTemplate
       path="/facilities/lifestyle"
-      hero={<PageHero {...LIFESTYLE_HERO} variant="stat" facts={[ROOMS.lobby, ROOMS.cafe, ROOMS.work].map((r) => ({ value: r.title, label: r.body }))} />}
+      hero={<PageHero {...LIFESTYLE_HERO} variant="stat" facts={[ROOMS.lobby, ROOMS.cafe, ROOMS.work].map((r) => ({ value: r.title, label: `${getUi().labels.availability[r.availability]} · ${r.body}` }))} />}
       glance={{
-        summary: t("Lobby. Café. Lockers.\nEverything in one place.\nMade to stay longer."),
+        summary: t("Lobby and lockers at launch.\nCafé and work area planned.\nExtended stays in Phase 2."),
         statement: true,
       }}
       cta={<CtaBand {...FACILITIES_CTA} />}

@@ -31,8 +31,10 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 /** FAQ topics by question id (content ids). Questions added in the admin with other ids land in "More questions". */
 const FAQ_GROUPS = [
-  { title: "Passes and booking", ids: ["validity", "guest-passes", "freeze", "cancel"] },
-  { title: "Prices and offers", ids: ["peak", "founding", "recovery-bundle", "early-booking"] },
+  { title: "Visiting and access", ids: ["online-age", "guest-passes"] },
+  { title: "Booking and changes", ids: ["booking-window", "cancel", "waitlist", "freeze", "validity"] },
+  { title: "Facilities and recovery", ids: ["recovery-access", "recovery-bundle"] },
+  { title: "Prices and offers", ids: ["peak", "founding", "early-booking"] },
 ];
 
 // Detail template: hero → statement → Common questions (numbered accordion rows) → Member platform (Ink board of

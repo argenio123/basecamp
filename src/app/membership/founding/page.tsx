@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const offer = saving?.percent ? t("{percent} off for your first six months", { percent: percentText(saving.percent) }) : t("a founding rate for your first six months");
   return {
     title: t("Founding Members"),
-    description: t("Become a BaseCamp CamSur founding member: {offer} or a locked lifetime alumni rate, priority access to camps and events, and an exclusive launch event.", { offer }),
+    description: t("Become one of BaseCamp CamSur's first 100 founding members: {offer}, priority access to camps and events, and an exclusive launch event.", { offer }),
     alternates: alternatesFor(PATH),
   };
 }
@@ -39,8 +39,8 @@ export default async function FoundingPage() {
   return (
     <DetailTemplate
       path={PATH}
-      hero={<PageHero title={t("Be one of the first.")} intro={t("Join before opening and keep the founding rate, priority access and a place at the launch event.")} image="/images/membership/generated/founding-members-community.webp" imageAlt={t("Founding gym members gathering together after their first workout")} />}
-      glance={{ summary: t("Founding rates.\nPriority access.\nA seat at launch."), statement: true }}
+      hero={<PageHero title={t("Be one of the first.")} intro={t("Join before opening for the six-month founding offer, priority access and a place at the launch event.")} image="/images/membership/generated/founding-members-community.webp" imageAlt={t("Founding gym members gathering together after their first workout")} />}
+      glance={{ summary: t("Six-month founding offer.\nPriority access.\nA seat at launch."), statement: true }}
       related={["/membership#tiers", "/membership/launch-promotions", "/about/faq"]}
       cta={<>
         {full

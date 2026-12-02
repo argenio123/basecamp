@@ -9,14 +9,14 @@ export type DeepPartial<T> = T extends (infer U)[] ? DeepPartial<U>[] : T extend
 
 // ---------- timetable (generated from a seeded pool in defaults.ts, so translated by English title/time) ----------
 const SLOT_TITLE: Record<string, string> = {
-  "Sunrise session: coached group class": "Madaling-araw na session: group class na may coach",
+  "Sunrise session: planned group class": "Madaling-araw na session: nakaplanong group class",
   "Sunrise HYROX-style stations": "HYROX-style stations sa madaling-araw",
   "Sunrise run club: outdoor loop": "Run club sa madaling-araw: outdoor loop",
   "Foundations on-ramp": "Foundations on-ramp para sa baguhan",
   "Open gym: athlete hours": "Open gym: oras ng mga atleta",
   "Stretch & mobility deck": "Stretch at mobility deck",
   "Ice bath + sauna circuit": "Ice bath + sauna circuit",
-  "Evening session: coached group class": "Panggabing session: group class na may coach",
+  "Evening session: planned group class": "Panggabing session: nakaplanong group class",
   "HYROX-style evening stations": "HYROX-style stations sa gabi",
   "Strength & conditioning": "Strength at conditioning",
   "Friday Night Lights (CrossFit-style)": "Friday Night Lights (CrossFit-style)",
@@ -35,7 +35,7 @@ const timetable = DEFAULT_CONTENT.schedule.timetable.map(({ id, title, time }) =
 const dayRhythm = [
   { id: "morning", title: "Mga class sa umaga", body: "Mga session sa madaling-araw, bago uminit." },
   { id: "open-gym", title: "Mga oras ng open gym", body: "Istrukturadong kalayaan para sa mga seryosong atleta." },
-  { id: "private", title: "Mga private session", body: "1:1 coaching at mga recovery appointment." },
+  { id: "private", title: "Nakaplanong appointments", body: "TBC pa ang provider-led services at eksaktong oras." },
   { id: "evening", title: "Panggabing programming", body: "Mga class at night training sa ilalim ng ilaw." },
 ];
 
@@ -50,12 +50,12 @@ const sp = {
 
 // Outcome / assessment-category labels: one wording everywhere so lists stay consistent.
 const O = {
-  strength: "Dagdag na lakas",
-  hyrox: "Mas mabilis na HYROX time",
-  vo2: "Mas mataas na VO2",
-  body: "Body composition",
-  hrv: "Stress + HRV",
-  sleep: "Kalidad ng tulog",
+  strength: "Sukat ng lakas",
+  hyrox: "HYROX-style race time",
+  vo2: "Sukat ng VO2",
+  body: "Sukat ng body composition",
+  hrv: "Stress + HRV check-in",
+  sleep: "Sleep-quality notes",
   baseline: "Mobility + strength baseline",
 };
 
@@ -66,9 +66,9 @@ export const filContent: DeepPartial<SiteContent> = {
     contact: { hours: "Iaanunsyo pa ang oras ng operasyon" },
     founding: {
       title: "Founding members",
-      summary: "Limitado lang para sa mga unang founding member: 30% off sa unang anim na buwan mo, o lifetime alumni rate na naka-lock na habambuhay.",
+      summary: "Limitado sa unang 100 founding member: 30% off sa unang anim na buwan mo.",
       benefits: [
-        "Founding rate: 30% off sa unang anim na buwan mo, o naka-lock na lifetime alumni rate",
+        "Founding rate: 30% off sa unang anim na buwan mo",
         "Priority access sa mga camp, workshop, at special event",
         "Pagkilala bilang bahagi ng founding community",
         "Isang eksklusibong launch event",
@@ -98,7 +98,7 @@ export const filContent: DeepPartial<SiteContent> = {
         { id: "transform", theme: "Recovery", subtitle: "Wellness at Longevity", bullets: ["Contrast therapy protocols", "Masahe at bodywork", "Iba't ibang therapy zone", "Mobility work"], link: { label: "Tingnan ang recovery" } },
         { id: "thrive", theme: "Lifestyle", subtitle: "Komunidad at Pagkakabilang", bullets: ["Social spaces at café", "Mga workshop at event", "Yoga at movement", "Pangmatagalang samahan"], link: { label: "Ang aming kuwento" } },
       ],
-      closing: "Ang training ay lumilikha ng pangangailangan sa recovery. Ang recovery ay nagbibigay-daan sa mas magandang training. Pareho silang nagbubukas ng pagkakataon para sa komunidad. At ang komunidad ang nagtutulak ng commitment at pangmatagalang pakikilahok.",
+      closing: "Magkakaugnay na bahagi ng BaseCamp experience ang nakaplanong training, recovery, at komunidad.",
     },
     stats: {
       title: "Nakabaon sa lupa. Hindi lang sa brand.",
@@ -113,32 +113,32 @@ export const filContent: DeepPartial<SiteContent> = {
     },
     differentiators: {
       eyebrow: "Bakit BaseCamp", title: "Hindi gym. Hindi resort. Bagong kategorya.",
-      intro: "Ang Performance Playground ng Timog-Silangang Asya: nakatuon sa resulta, pero masaya.",
+      intro: "Ang Performance Playground ng Timog-Silangang Asya: nakatuon sa layunin, pero masaya.",
       items: [
-        { id: "prove-results", title: "Patunayan ang resulta", body: "Nakabatay sa resulta, hindi lang sa karanasan: baseline testing pagdating mo at reassessment bago ka umalis.", link: { label: "Alamin pa" } },
-        { id: "recovery-forward", title: "Recovery-forward", body: "Kasinghalaga ng training ang recovery. Sa recovery nangyayari ang adaptation, hindi habang nagte-train.", link: { label: "Alamin pa" } },
+        { id: "prove-results", title: "Subaybayan ang progreso", body: "Nakaplano: baseline testing pagdating at ang parehong measurements bago ka umalis.", link: { label: "Alamin pa" } },
+        { id: "recovery-forward", title: "Recovery-forward", body: "Kasabay na pinaplano ang recovery at training, na may nakalaang oras at espasyo sa pagitan ng mas mabibigat na session.", link: { label: "Alamin pa" } },
         { id: "own-the-night", title: "Angkinin ang gabi", body: "Lingguhang training sa ilalim ng ilaw: Night Games, Friday Night Lights at night runs.", link: { label: "Alamin pa" } },
         { id: "competition", title: "Tuloy-tuloy na kompetisyon", body: "Laging may pinaghahandaan, laging may leaderboard na aakyatin, laging may hamong susubukan.", link: { label: "Alamin pa" } },
         { id: "food", title: "Performance food", body: "Hindi lang masarap ang pagkaing Pinoy: performance fuel din ito.", link: { label: "Alamin pa" } },
-        { id: "multi-sport", title: "Multi-sport village", body: "Isang multi-sport training village: puwede kang manatili nang ilang linggo nang hindi umuulit ng session.", link: { label: "Alamin pa" } },
+        { id: "multi-sport", title: "Multi-sport village", body: "Isang multi-sport training village na may iba't ibang opsyon para sa mas mahabang pananatili.", link: { label: "Alamin pa" } },
       ],
     },
     afterDark: {
       eyebrow: "Pagsapit ng dilim", title: "Angkinin ang gabi.",
-      body: "Ilaw sa tabi ng lawa, musika, at enerhiyang parang concert, habang nagte-train ang mga atleta sa ilalim ng mga bituin. Mag-train nang todo nang walang init ng araw sa hapon.",
+      body: "Ilaw sa tabi ng lawa, musika, at mga atletang nagte-train sa ilalim ng mga bituin, malayo sa init ng hapon.",
       highlights: ["Night Games (HYROX-style) · lingguhan", "Friday Night Lights (CrossFit-style) · lingguhan", "Night runs · lingguhan"],
       cta: { label: "Tingnan ang night programming" },
     },
     recoveryTeaser: {
       eyebrow: "Transform", title: "Ang recovery ay imprastraktura.",
-      body: "Hindi dagdag na amenity lang ang recovery. Nagbibigay ang BaseCamp ng mga pasilidad at espasyo para maka-recover ang mga atleta sa parehong intensity ng pag-train nila: isang biohacking playground para sa mga atleta.",
+      body: "Bahagi ng plano ng pasilidad ang recovery, na may nakalaang espasyo para sa lamig, init, mobility, at pahinga.",
       cta: { label: "Tingnan ang recovery" },
     },
     dayFlow: {
       title: "Isang araw sa BaseCamp.",
       steps: [
         { id: "arrive", title: "Dumating at kumonekta", body: "Dumating nang maaga, kilalanin ang mga kasama mo." },
-        { id: "train", title: "Mag-train nang may layunin", body: "May coach, may programa, may direksyon." },
+        { id: "train", title: "Mag-train nang may layunin", body: "Nakaplanong sessions; TBC pa ang final coaching details." },
         { id: "recover", title: "Mag-recover nang tama", body: "Lamig, init, mobility, pahinga." },
         { id: "refuel", title: "Mag-refuel at makipagkuwentuhan", body: "Performance food at mahahabang kuwentuhan." },
       ],
@@ -146,13 +146,13 @@ export const filContent: DeepPartial<SiteContent> = {
     },
     pricingTeaser: {
       eyebrow: "Membership", title: "Malinaw mula unang araw.",
-      intro: "Walang itinatagong impormasyon. Naka-lock ang launch rates ng mga early member.",
+      intro: "Walang itinatagong impormasyon. Magagamit ng mga early member ang published launch offers.",
       cta: { label: "Tingnan ang buong presyo" },
     },
     personas: {
       eyebrow: "Para kanino", title: "Para sa mga atleta, baguhan, at biyahero.",
       items: [
-        { id: "local", title: "Lokal na fitness community", body: "Mga taga-CamSur na naghahanap ng world-class na training facility at propesyonal na coaching.", link: { label: "Memberships" } },
+        { id: "local", title: "Lokal na fitness community", body: "Mga taga-CamSur na naghahanap ng purpose-built na training spaces at istrukturadong coaching.", link: { label: "Memberships" } },
         { id: "domestic", title: "Mga fitness enthusiast mula sa ibang bahagi ng bansa", body: "Mga Pilipinong atleta mula Manila at iba pang siyudad na naghahanap ng training destination para sa weekend, training camp, at mas mahabang bisita.", link: { label: "Mga camp at weekend" } },
         { id: "international", title: "International camps", body: "Mga fitness community mula sa iba't ibang bansa na nag-oorganisa ng training camp at group trip.", link: { label: "Group camps" } },
         { id: "corporate", title: "Corporate wellness", body: "Mga kumpanyang naghahanap ng kakaibang venue para sa team off-site, leadership development, at wellness programming na talagang nakaka-engage sa mga kalahok.", link: { label: "Corporate off-sites" } },
@@ -181,7 +181,7 @@ export const filContent: DeepPartial<SiteContent> = {
     featured: FEATURED_PROGRAMMES,
     disciplines: [
       { id: "functional", title: "Functional fitness programming", description: "CrossFit-style na training na may palaging nag-iibang functional movements na ginagawa nang high intensity, para palakihin ang work capacity sa iba't ibang haba ng oras at uri ng galaw." },
-      { id: "hyrox", title: "HYROX-inspired na endurance", description: "Hybrid fitness programming na pinagsasama ang functional strength at endurance cardio, para ihanda ang mga atleta sa kompetisyon at bumuo ng matibay na conditioning." },
+      { id: "hyrox", title: "HYROX-style na endurance", description: "Hybrid fitness programming na pinagsasama ang functional strength at endurance cardio para sa paghahanda sa kompetisyon." },
       { id: "zones", title: "Indoor + outdoor na training zones", description: "Mula sa mga climate-controlled na functional training area hanggang sa malalawak na outdoor zone sa ilalim ng tropikal na langit." },
       { id: "coaching", title: "Pinangungunahan ng coach, atleta ang inuuna", description: "Bawat programa ay pinapatakbo ng mga bihasang coach na nakakaintindi ng progressive overload, periodization, at indibidwal na pag-unlad ng atleta." },
       { id: "commercial", title: "Commercial gym area", description: "Nakalaang espasyo para sa aesthetics at physique training, para sa bodybuilding at mga tradisyonal na gym-goer, kasabay ng functional fitness programming." },
@@ -253,9 +253,9 @@ export const filContent: DeepPartial<SiteContent> = {
         spaces: [sp.recovery],
       },
       {
-        slug: "massage-physio", title: "Masahe at physio", level: "Sa appointment", format: "1:1 (sa pamamagitan ng partner)",
-        summary: "Mga lisensyadong physiotherapist at massage therapist, sa pamamagitan muna ng mga partner.",
-        whatToExpect: "60-minutong session na nabu-book sa request.",
+        slug: "massage-physio", title: "Masahe at physio", level: "Sa appointment", format: "1:1 (nakaplanong provider)",
+        summary: "Nakaplanong massage at physiotherapy appointment, kapag nakumpirma na ang mga provider.",
+        whatToExpect: "Kukumpirmahin ang provider bago buksan ang mga request.",
         whoFor: ["Mga atletang nagma-manage ng training load", "Mga kalahok sa camp"],
         outcomes: [],
         spaces: [sp.recovery],
@@ -269,9 +269,9 @@ export const filContent: DeepPartial<SiteContent> = {
         spaces: [sp.recovery],
       },
       {
-        slug: "wellness-consults", title: "Nutrition at mental performance consults", level: "Lahat ng level", format: "1:1 sa request (sa pamamagitan ng partner)",
-        summary: "Mga nutrition consultant at mental performance coach, sa request.",
-        whatToExpect: "Mga appointment sa partner specialists na nabu-book sa request.",
+        slug: "wellness-consults", title: "Nutrition at mental performance consults", level: "Lahat ng level", format: "1:1 sa request (nakaplanong provider)",
+        summary: "Nakaplanong nutrition at mental-performance consultation, kapag nakumpirma na ang mga provider.",
+        whatToExpect: "Kukumpirmahin ang provider bago buksan ang mga request.",
         whoFor: ["Mga atletang naghahanda para sa kompetisyon", "Mga kalahok sa camp"],
         outcomes: [],
         spaces: [sp.social],
@@ -295,7 +295,7 @@ export const filContent: DeepPartial<SiteContent> = {
     ],
     formats: [
       { id: "daily-classes", title: "Daily Classes", description: "CrossFit-style na group session at open gym access para sa lokal na komunidad at mga member" },
-      { id: "competition-prep", title: "Competition Prep", description: "Nakalaang training tracks para sa mga atletang naghahanda para sa CrossFit competitions" },
+      { id: "competition-prep", title: "Competition Prep", description: "Nakalaang training tracks para sa mga atletang naghahanda para sa functional-fitness competitions" },
       { id: "hyrox-programmes", title: "HYROX-style Classes", description: "Istrukturadong preparation cycles para sa hybrid fitness competitions" },
       { id: "training-camps", title: "Training Camps", description: "Immersive na karanasan nang ilang araw, may tutuluyan at kumpletong programming" },
       { id: "corporate-groups", title: "Corporate Groups", description: "Team-building at wellness off-site na may customized na programming" },
@@ -318,7 +318,7 @@ export const filContent: DeepPartial<SiteContent> = {
     fusion: [
       { id: "yoga-weightlifting", description: "Mobility sa umaga bago ang strength sa hapon; Yin yoga sa pagitan ng mga araw ng heavy lifting." },
       { id: "pilates-trail-running", description: "Core stability para sa mga runner, may reformer work para sa balakang at bukung-bukong." },
-      { id: "dance-hyrox", description: "Masayang paraan sa seryosong conditioning. Swak sa mga naiilang sa tradisyonal na CrossFit." },
+      { id: "dance-hyrox", description: "May ritmo ngunit seryosong conditioning para sa mga bago sa CrossFit-style training." },
       { id: "sauna-meditation-journaling", description: "Init, katahimikan at pagninilay sa iisang session." },
       { id: "ice-breathwork-mobility", description: "Breathing practice bago ang cold plunge, tapos mobility: isang episyenteng 45-minutong session." },
       { id: "barefoot-trail-nature", title: "Barefoot Trail Runs + Nature Therapy", description: "Grounding at forest-bathing principles sa natural na terrain." },
@@ -330,13 +330,13 @@ export const filContent: DeepPartial<SiteContent> = {
       { id: "night-games", description: "HYROX-style na kompetisyon sa ilalim ng ilaw, may leaderboards.", when: "Lingguhan, pagsapit ng dilim" },
     ],
     assessment: {
-      promise: "Mga biyaheng nakabatay sa resulta, hindi lang sa karanasan. Ang layunin namin: masusukat na pag-unlad sa fitness at health markers.",
+      promise: "Nakaplano: baseline testing pagdating at ang parehong measurements bago ka umalis.",
       steps: [
         { id: "vo2-lactate", title: "VO2 Max + Lactate Testing", description: "Baseline ng aerobic capacity pagdating mo." },
         { id: "body-composition", title: "Body Composition Analysis", description: "InBody scanning, may lingguhang scan para sa mas mahabang pananatili." },
         { id: "mobility-strength", title: "Mobility + Strength Baseline", description: "Functional movement screening at grip strength." },
         { id: "sleep-diagnostics", title: "Sleep Diagnostics", description: "Alamin kung paano ka nagre-recover." },
-        { id: "checkout", title: "Checkout Reassessment", description: "Lahat ng metrics ay muling susukatin bago ka umalis. Makakatanggap ang mga guest ng kumpletong report ng kanilang mga improvement." },
+        { id: "checkout", title: "Checkout Reassessment", description: "Nakaplano: ulitin ang parehong measurements bago umalis at ibahagi ang mga resulta." },
       ],
       categories: [O.strength, O.hyrox, O.vo2, O.body, O.hrv, O.sleep],
     },
@@ -344,20 +344,20 @@ export const filContent: DeepPartial<SiteContent> = {
 
   // ---------- recovery ----------
   recovery: {
-    intro: "Nag-aalok ang BaseCamp CamSur ng kumpletong hanay ng recovery technologies at modalities, dinisenyo para pabilisin ang physical adaptation, patalasin ang isip, at itaguyod ang holistic na kalusugan.",
+    intro: "Nakaplano ang phased recovery menu ng BaseCamp CamSur para sa init, lamig, compression, mobility at mga advanced therapy na may screening.",
     modalities: [
-      { id: "cold-plunge", title: "Cold Plunge Circuits", description: "Cold immersion sa maraming station para sa recovery pagkatapos mag-train.", detail: "Cold pools na 8–15°C na may ginagabayang breathwork. Sa launch: isang commercial ice bath para sa 4–6 na tao." },
-      { id: "contrast-therapy", title: "Contrast Therapy Lanes", description: "Salitang mainit at malamig na immersion para palakasin ang sirkulasyon.", detail: "Cold plunge → sauna o hot pool → pahinga." },
-      { id: "compression", title: "Compression Boots Lounges", description: "Dynamic air compression para suportahan ang daloy ng dugo at bawasan ang pananakit ng kalamnan.", detail: "Boots at sleeves, 20–30 minutong session." },
-      { id: "infrared", title: "Infrared Zones", description: "Malalim at tumatagos na init para sa relaxation at muscle recovery.", detail: "Outdoor-rated na infrared sauna para sa 6–8 na tao; may planong infrared mats." },
+      { id: "cold-plunge", title: "Cold Plunge Circuits", description: "Timed cold-water immersion na may ginagabayang pahinga.", detail: "May planong commercial ice bath sa launch; kukumpirmahin pa ang temperature at capacity." },
+      { id: "contrast-therapy", title: "Contrast Therapy Lanes", description: "Salitang mainit at malamig na immersion na may takdang pahinga.", detail: "Cold plunge → sauna o hot pool → pahinga." },
+      { id: "compression", title: "Compression Boots Lounges", description: "Timed air-compression session gamit ang boots o sleeves.", detail: "Boots at sleeves, 20–30 minutong session." },
+      { id: "infrared", title: "Infrared Zones", description: "Infrared heat session para sa relaxation.", detail: "Outdoor-rated na infrared sauna para sa 6–8 na tao; may planong infrared mats." },
       { id: "red-light", title: "Red Light Therapy", description: "Mga session sa LED light bed para sa recovery." },
-      { id: "hyperbaric", title: "Hyperbaric Oxygen Chamber", description: "Mas maraming oxygen na naihahatid para suportahan ang recovery.", detail: "Mga session sa HBOT chamber." },
+      { id: "hyperbaric", title: "Hyperbaric Oxygen Chamber", description: "Pressurized oxygen session; kailangan ang health screening.", detail: "Nakaplano ang mga session sa HBOT chamber." },
       { id: "cryotherapy", title: "Cryotherapy Chambers", description: "Whole-body exposure sa sobrang lamig na temperatura.", detail: "2–3 minutong session." },
-      { id: "sauna", title: "Mga Sauna", description: "Tradisyonal na init para sa cardiovascular conditioning at malalim na relaxation.", detail: "Finnish-style na dry sauna at outdoor-rated na infrared sauna; may planong hiwalay na pasilidad para sa lalaki at babae sa wellness level." },
-      { id: "mobility", title: "Mobility Studios", description: "Nakalaang espasyo at ginagabayang session para sa flexibility, range of motion at pag-iwas sa injury.", detail: "Foam roller, massage gun, resistance band." },
-      { id: "breathwork", title: "Breathwork Practices", description: "Istrukturadong paghinga para i-manage ang stress, palakihin ang lung capacity at patalasin ang focus.", detail: "Box breathing, coherence training at ginagabayang protocols." },
-      { id: "sleep-lab", title: "Sleep Labs", description: "Mga optimized na kapaligiran at protocol para sa mas de-kalidad at mas mahabang tulog." },
-      { id: "nad-music", title: "NAD+ Music Therapy", description: "IV NAD+ na sinamahan ng piling soundscapes para sa mental restoration.", detail: "Sound healing at vibroacoustic therapy beds." },
+      { id: "sauna", title: "Mga Sauna", description: "Tradisyonal na heat session para sa relaxation.", detail: "Finnish-style na dry sauna at outdoor-rated na infrared sauna; may planong hiwalay na pasilidad para sa lalaki at babae sa wellness level." },
+      { id: "mobility", title: "Mobility Studios", description: "Nakalaang espasyo para sa ginagabayang mobility session.", detail: "Foam roller, massage gun, resistance band." },
+      { id: "breathwork", title: "Breathwork Practices", description: "Istrukturado at ginagabayang breathing session.", detail: "Box breathing, coherence training at ginagabayang protocols." },
+      { id: "sleep-lab", title: "Sleep Labs", description: "Nakaplanong consultation tungkol sa sleep habits at tracking options." },
+      { id: "nad-music", title: "NAD+ Music Therapy", description: "Nakaplanong IV NAD+ session na may piling soundscapes; kailangan ang health screening.", detail: "Nakaplano ang vibroacoustic therapy beds." },
     ],
     disclaimer: "Ang mga advanced therapy gaya ng hyperbaric oxygen, cryotherapy at NAD+ IV therapy ay nakaplano pa lang, at nangangailangan ng health screening. Kumonsulta sa iyong doktor bago gumamit. Walang anuman sa site na ito ang medical advice.",
   },
@@ -368,15 +368,15 @@ export const filContent: DeepPartial<SiteContent> = {
     notes: [
       "Lahat ng presyo ay nasa Philippine Peso (PHP), may tinatayang halaga sa USD sa palitang Php 58 = US$1.",
       "Puwedeng mas mataas ang drop-in at day-pass rates tuwing weekend, long weekend at peak travel season.",
-      "Proposed rates: puwedeng magbago ang lahat ng presyo pagkatapos ng market testing at susuriin muli pagkalipas ng unang 90 araw.",
+      "Susuriin muli ang mga nakalistang rate pagkalipas ng unang 90 araw.",
     ],
     groups: [
       {
-        id: "memberships", title: "Monthly memberships", intro: "Proposed rates; kukumpirmahin ang final na presyo pagkatapos ng market testing.",
+        id: "memberships", title: "Monthly memberships", intro: "Nakalista sa Philippine pesos ang mga rate; nasa bawat plan ang inclusions at access hours.",
         items: [
-          { id: "local-basic", unit: "/buwan", badge: "Entry level", description: "Sariling training sa open gym sa mga oras na may staff, para sa mga member na nagtitipid.", features: ["Unlimited open-gym access sa mga oras na may staff", "Sariling training", "Entry-level na opsyon para sa mga member na nagtitipid", "Hindi kasama ang mga coached class"] },
-          { id: "athlete", unit: "/buwan", badge: "Core tier · Inirerekomenda", description: "Ang pangunahing membership namin para sa mga seryosong lokal na atleta.", features: ["Lahat ng coached group class", "Unlimited open-gym access", "Programming para sa mga seryosong lokal na atleta", "Training program na nakatuon sa komunidad"] },
-          { id: "premium", unit: "/buwan", badge: "All access", description: "Bawat class, open gym at buwanang recovery credits.", features: ["Lahat ng class", "Unlimited open-gym access", "4 na buwanang recovery credit: sauna, ice bath, therapy zones", "2 guest pass kada buwan", "Priority booking", "Mga eksklusibong event"] },
+          { id: "local-basic", unit: "/buwan", badge: "Entry level", description: "Sariling training sa open gym sa mga oras na may staff, para sa mga member na nagtitipid.", features: ["Unlimited open-gym access sa mga oras na may staff", "Sariling training", "Entry-level na opsyon para sa mga member na nagtitipid", "Hindi kasama ang scheduled group classes"] },
+          { id: "athlete", unit: "/buwan", badge: "Core tier · Inirerekomenda", description: "Ang pangunahing membership namin para sa mga seryosong lokal na atleta.", features: ["Lahat ng scheduled group classes", "Unlimited open-gym access", "Programming para sa mga seryosong lokal na atleta", "Training program na nakatuon sa komunidad"] },
+          { id: "premium", unit: "/buwan", badge: "All access", description: "Bawat scheduled class, open gym at buwanang recovery credits.", features: ["Lahat ng scheduled classes", "Unlimited open-gym access", "4 na buwanang recovery credit para sa sauna o ice-bath sessions sa launch; planned therapies kapag nakumpirma na", "2 guest pass kada buwan", "Priority booking", "Mga eksklusibong event"] },
         ],
       },
       {
@@ -390,8 +390,8 @@ export const filContent: DeepPartial<SiteContent> = {
         id: "day-passes", title: "Drop-in at day pass",
         items: [
           { id: "drop-in-standard", name: "Standard Drop-In", unit: "bawat session", description: "Isang training session. Puwedeng mas mataas ang presyo tuwing weekend at peak tourist season." },
-          { id: "day-pass-standard", name: "Standard Day Pass", unit: "bawat araw", description: "Gym access at isang coached class. Para sa mga hotel guest at day traveler.", badge: "Swak sa day travelers" },
-          { id: "day-pass-weekend", name: "Weekend Premium Pass", unit: "bawat araw", description: "Gym access at isang coached class tuwing Sabado, Linggo, at long weekend." },
+          { id: "day-pass-standard", name: "Standard Day Pass", unit: "bawat araw", description: "Gym access at isang scheduled class kapag available. Para sa mga hotel guest at day traveler.", badge: "Swak sa day travelers" },
+          { id: "day-pass-weekend", name: "Weekend Premium Pass", unit: "bawat araw", description: "Gym access at isang scheduled class kapag available tuwing Sabado, Linggo, at long weekend." },
         ],
       },
       {
@@ -415,38 +415,38 @@ export const filContent: DeepPartial<SiteContent> = {
         id: "recovery", title: "Recovery services",
         items: [
           { id: "sauna-ice", name: "Sauna o Ice Bath", unit: "bawat session", description: "Isang beses na access sa recovery facility, para sa recovery pagkatapos mag-train." },
-          { id: "massage-physio", name: "Sports Massage o Physiotherapy", unit: "bawat 60-minutong treatment", description: "Depende ang presyo sa seniority at specialization ng practitioner." },
+          { id: "massage-physio", name: "Sports Massage o Physiotherapy", unit: "bawat 60-minutong session", description: "Nakaplanong provider service; kukumpirmahin pa ang provider." },
           { id: "recovery-bundle", name: "Sauna / Ice-Bath Bundle", unit: "para sa 5 session", perUnit: "Php 400 bawat session", badge: "Tipid na Php 250 · 11%", description: "Limang session na naghihikayat ng regular na recovery: Php 250 na mas mura kaysa limang single session (Php 2,250)." },
         ],
       },
       {
         id: "advanced-recovery", title: "Advanced recovery",
         items: [
-          { id: "cold-plunge", name: "Cold-Plunge Circuit", unit: "bawat session", description: "Ginagabayang cold-plunge rotation para sa mas mabilis na recovery." },
-          { id: "contrast", name: "Contrast-Therapy Lanes", unit: "bawat session", description: "Salitang mainit at malamig na immersion para sa sirkulasyon at recovery." },
-          { id: "compression", name: "Compression Boots", unit: "bawat 30 minuto", description: "Sumusuporta sa lymphatic drainage at muscle recovery." },
-          { id: "infrared", name: "Infrared Zones", unit: "bawat session", description: "Malalim na init para sa relaxation, ginhawa sa sakit at detoxification." },
-          { id: "red-light", name: "Red-Light Therapy Bed", unit: "bawat session", description: "Full-body LED therapy para sa cellular regeneration at pamamaga." },
-          { id: "hyperbaric", name: "Hyperbaric Oxygen", unit: "bawat session", description: "Pressurized oxygen therapy para sa paggaling at cellular recovery." },
-          { id: "cryo", name: "Cryotherapy Chamber", unit: "bawat session", description: "Exposure sa sobrang lamig para sa systemic recovery at sigla." },
+          { id: "cold-plunge", name: "Cold-Plunge Circuit", unit: "bawat session", description: "Ginagabayang cold-plunge rotation na may takdang immersion at pahinga." },
+          { id: "contrast", name: "Contrast-Therapy Lanes", unit: "bawat session", description: "Salitang mainit at malamig na immersion na may takdang pahinga." },
+          { id: "compression", name: "Compression Boots", unit: "bawat 30 minuto", description: "30-minutong air-compression boot session." },
+          { id: "infrared", name: "Infrared Zones", unit: "bawat session", description: "Malalim na init para sa relaxation." },
+          { id: "red-light", name: "Red-Light Therapy Bed", unit: "bawat session", description: "Full-body LED light session." },
+          { id: "hyperbaric", name: "Hyperbaric Oxygen", unit: "bawat session", description: "Pressurized oxygen session; kailangan ang health screening." },
+          { id: "cryo", name: "Cryotherapy Chamber", unit: "bawat session", description: "Whole-body exposure sa sobrang lamig; kailangan ang health screening." },
         ],
       },
       {
         id: "optimisation", title: "Mind-body at performance",
         items: [
           { id: "mobility", name: "Mobility Studio", unit: "bawat session", description: "Mobility work na may gabay o sariling diskarte, gamit ang specialist equipment." },
-          { id: "breathwork", name: "Breathwork Workshop", unit: "bawat workshop", description: "Respiratory training at mental-clarity work." },
-          { id: "sleep", name: "Sleep-Lab Consultation", unit: "bawat konsultasyon", description: "Personalized na sleep diagnostics at optimization plan." },
-          { id: "nad", name: "NAD+ Music Therapy", unit: "bawat experience", description: "Proposed na NAD+ infusion na sinamahan ng therapeutic music." },
+          { id: "breathwork", name: "Breathwork Workshop", unit: "bawat workshop", description: "Ginagabayang breathing workshop." },
+          { id: "sleep", name: "Sleep-Lab Consultation", unit: "bawat konsultasyon", description: "Consultation tungkol sa sleep habits at tracking options." },
+          { id: "nad", name: "NAD+ Music Therapy", unit: "bawat experience", description: "Nakaplanong IV NAD+ session na may piling soundscapes; kailangan ang health screening." },
         ],
       },
       {
-        id: "camps", title: "Training camps at premium experiences", intro: "Mag-book nang 60+ araw bago ang camp para sa proposed na 20% early-booking discount. Inquiry lang.",
+        id: "camps", title: "Training camps at premium experiences", intro: "Mag-book nang 60+ araw bago ang camp para sa 20% early-booking discount. Inquiry lang.",
         items: [
-          { id: "camp-day-workshop", name: "Day Workshop o Clinic", unit: "bawat tao", badge: "Isang araw", description: "Isang araw na HYROX-style clinic, technique workshop, o testing day.", features: ["Istrukturadong coaching", "Naka-programang training", "Performance assessment"] },
-          { id: "camp-weekend-training", name: "Weekend Camp · Training Lang", unit: "bawat tao", badge: "2 araw · 1 gabi", description: "Elite coaching at istrukturadong programming.", features: ["Elite coaching", "Istrukturadong programming", "Hindi kasama ang tutuluyan"] },
-          { id: "camp-weekend-all-inclusive", name: "Weekend Camp · All-Inclusive", unit: "bawat tao", badge: "2 araw · 1 gabi", description: "Training, tutuluyan, at pagkain sa iisang package.", features: ["Training at programming", "Tutuluyan sa Villa Del Rey", "Kasama ang pagkain"] },
-          { id: "camp-week-immersive", name: "Limang Araw na Immersive", unit: "bawat tao", badge: "5 araw", description: "Nag-iiba ang presyo depende sa tutuluyan at sa lineup ng mga coach.", features: ["Training", "Recovery", "Performance testing", "Gabay sa nutrisyon"] },
+          { id: "camp-day-workshop", name: "Day Workshop o Clinic", unit: "bawat tao", badge: "Isang araw", description: "Phase 2 HYROX-style clinic o technique-workshop concept; inquiry lang.", features: ["Kukumpirmahin ang session plan bago mag-book", "Kukumpirmahin pa ang facilitator", "Isasama lang ang assessment kung nakumpirma"] },
+          { id: "camp-weekend-training", name: "Weekend Camp · Training Lang", unit: "bawat tao", badge: "2 araw · 1 gabi", description: "Phase 2 training-only camp concept; inquiry lang.", features: ["Kukumpirmahin pa ang training format", "Kukumpirmahin pa ang facilitator", "Hindi kasama ang tutuluyan"] },
+          { id: "camp-weekend-all-inclusive", name: "Weekend Camp · All-Inclusive", unit: "bawat tao", badge: "2 araw · 1 gabi", description: "Phase 2 training, stay at meal concept; inquiry lang.", features: ["Kukumpirmahin pa ang training format", "Kukumpirmahin pa ang accommodation property", "Kukumpirmahin pa ang meal provider at inclusions"] },
+          { id: "camp-week-immersive", name: "Limang Araw na Immersive", unit: "bawat tao", badge: "5 araw", description: "Phase 2 five-day concept; nag-iiba ang presyo ayon sa nakumpirmang accommodation at inclusions.", features: ["Kukumpirmahin pa ang training format", "Kukumpirmahin pa ang recovery access", "Kukumpirmahin pa ang facilitator at final inclusions"] },
         ],
       },
       {
@@ -457,14 +457,18 @@ export const filContent: DeepPartial<SiteContent> = {
       },
     ],
     faq: [
+      { id: "online-age", question: "Ilang taon dapat para mag-book online?", answer: "Kailangan ay 18 pataas para magpadala ng booking request, gumawa ng account o magbayad online. Kukumpirmahin pa ang participation rules para sa wala pang 18." },
       { id: "validity", question: "Gaano katagal valid ang class packs?", answer: "5-Class Intro Pack: 60 araw. 10-Class Pack: 90 araw. 5-Class Yoga Pack: 90 araw. 10-Class Yoga Pack: 120 araw." },
       { id: "guest-passes", question: "Paano gumagana ang guest passes?", answer: "Ang mga Premium member ay may 2 guest pass kada buwan." },
       { id: "freeze", question: "Puwede ko bang i-freeze ang membership ko?", answer: "Ilalabas ang freeze policy bago ang pagbubukas." },
-      { id: "cancel", question: "Paano ang pag-cancel?", answer: "Ilalabas ang proseso ng cancellation bago ang pagbubukas." },
+      { id: "booking-window", question: "Gaano kaaga puwedeng mag-book ng class?", answer: "Nagbubukas ang eligible classes 14 na araw bago nito, kasama ang araw na ito. Hahawakan ng checkout ang hindi pa bayad na puwesto nang 15 minuto." },
+      { id: "cancel", question: "Paano ang pagkansela ng class?", answer: "Magkansela ng eligible class mula sa account mo hanggang 12 oras bago magsimula. Sa loob ng cutoff na iyon, hindi awtomatiko ang refund o pagbabalik ng credit." },
+      { id: "waitlist", question: "Ano ang mangyayari kapag puno ang class?", answer: "Magpadala ng waitlist request. Kokontakin ka ng team kapag may puwesto; hindi ka pa booked hanggang makumpirma nila ito." },
       { id: "peak", question: "Bakit nag-iiba ang ilang rate para sa bisita?", answer: "Puwedeng mas mataas ang drop-in at day-pass rates tuwing weekend, long weekend at peak travel season." },
-      { id: "founding", question: "Ano ang founding-member offer?", answer: "Isang founding rate na 30% off para sa unang anim na buwan mo (halimbawa, Athlete sa Php 3,150 kada buwan imbes na Php 4,500) o naka-lock na lifetime alumni rate, kasama ang priority access at isang eksklusibong launch event. Limitado lang ito sa unang {foundingCap} na founding member." },
+      { id: "founding", question: "Ano ang founding-member offer?", answer: "Isang founding rate na 30% off para sa unang anim na buwan mo (halimbawa, Athlete sa Php 3,150 kada buwan imbes na Php 4,500), kasama ang priority access at isang eksklusibong launch event. Limitado lang ito sa unang {foundingCap} na founding member." },
+      { id: "recovery-access", question: "Paano ko magagamit ang sauna at ice bath?", answer: "Php 450 ang isang session, Php 2,000 ang bundle na limang session, at may 4 recovery credit bawat buwan ang Premium membership. Mag-request ng recovery appointment hanggang magbukas ang live slots." },
       { id: "recovery-bundle", question: "Magkano ang matitipid sa recovery bundle?", answer: "Ang limang sauna o ice-bath session ay Php 2,000, kumpara sa Php 2,250 sa single-session rate: tipid na Php 250, humigit-kumulang 11%." },
-      { id: "early-booking", question: "May early-booking discount ba para sa mga camp?", answer: "May proposed na 20% early-booking discount para sa mga camp na na-book nang hindi bababa sa 60 araw bago ito." },
+      { id: "early-booking", question: "May early-booking discount ba para sa mga camp?", answer: "May 20% early-booking discount para sa mga camp na na-book nang hindi bababa sa 60 araw bago ito." },
     ],
   },
 
@@ -493,7 +497,7 @@ export const filContent: DeepPartial<SiteContent> = {
       { id: "lake-endurance", dateLabel: "Iaanunsyo pa ang petsa", description: "Endurance racing paikot sa lawa." },
       { id: "mtb-classic", dateLabel: "Iaanunsyo pa ang petsa", description: "Mountain bike racing sa mga trail na ginawa para rito." },
     ],
-    leaderboardCategories: ["Overall", "Ayon sa edad", "Ayon sa timbang", "Bilis ng pag-improve"],
+    leaderboardCategories: ["Overall", "Ayon sa edad", "Ayon sa timbang", "Pagbabago sa paglipas ng panahon"],
   },
 
   // ---------- story ----------
@@ -501,12 +505,12 @@ export const filContent: DeepPartial<SiteContent> = {
     positioning: {
       notLine: "Hindi gym. Hindi spa. Hindi camp. Hindi resort.",
       headline: "BaseCamp CamSur = Ang Performance Playground ng Timog-Silangang Asya.",
-      sub: "Kung saan pumupunta ang mga atleta, baguhan, at biyahero para mag-train, mag-transform, at umunlad: pinapagana ng kalikasan, agham, at komunidad.",
+      sub: "Kung saan pumupunta ang mga atleta, baguhan, at biyahero para mag-train, mag-recover, at kumonekta: hinubog ng kalikasan, istrukturadong training, at komunidad.",
       breakdown: [
-        { id: "playground", title: "Performance Playground", body: "Ang \"playground\" ay nagpapahiwatig ng saya, paggalugad at posibilidad; ang \"performance\" ay nangangahulugang seryosong resulta at kredibilidad. Nakatuon sa resulta, pero masaya." },
+        { id: "playground", title: "Performance Playground", body: "Ang \"playground\" ay nagpapahiwatig ng saya, paggalugad at posibilidad; ang \"performance\" ay nangangahulugang nakatuon na training at malinaw na layunin." },
         { id: "everyone", title: "Mga atleta, baguhan at biyahero", body: "Magkatabing nagte-train ang mga elite athlete at ang mga bago sa fitness. Welcome ang lahat." },
-        { id: "pillars", title: "Train. Transform. Thrive.", body: "Transformation ang pinakamalaking pangako. Pantay ang halaga ng training at recovery, at bahagi ng sulit ang koneksyon sa kapwa." },
-        { id: "sources", title: "Kalikasan, agham at komunidad", body: "Ang kalikasan ang nagbibigay ng setting at ng ilang training tools. Tinitiyak ng agham na epektibo ito. Ang komunidad ang lumilikha ng pagkakabilang at motibasyon." },
+        { id: "pillars", title: "Train. Transform. Thrive.", body: "Pantay ang halaga ng training at recovery, at bahagi ng karanasan ang koneksyon sa kapwa." },
+        { id: "sources", title: "Kalikasan, istruktura at komunidad", body: "Ang kalikasan ang nagbibigay ng setting at ilang training tools. Nagbibigay ng panimulang sukat ang mga nakaplanong measurement. Ang komunidad ang lumilikha ng pagkakabilang at motibasyon." },
       ],
     },
     brandPillars: [
@@ -514,15 +518,15 @@ export const filContent: DeepPartial<SiteContent> = {
       { id: "recovery", title: "Recovery", body: "Nagbubunga lang ang matinding training kapag nag-recover ka nang tama." },
       { id: "community", title: "Komunidad", body: "Ang sama-samang pagsisikap ay bumubuo ng samahang tumatagal." },
       { id: "nature", title: "Kalikasan", body: "Hinuhubog ng tanawin ang bawat workout." },
-      { id: "performance", title: "Performance", body: "Mahalaga ang resulta. Sinusukat ang progreso, hindi hinuhulaan." },
+      { id: "performance", title: "Performance", body: "Mahalaga ang malinaw na layunin at tuloy-tuloy na training." },
     ],
     founders: {
       eyebrow: "Bisyon ng mga founder", title: "Bakit dito. Bakit ganito.",
       paragraphs: [
         "Ang BaseCamp CamSur ang kinabukasan ng pinagsamang fitness at wellness sa CamSur. Pinagsasama ang CrossFit-style training, HYROX-style na paghahanda, outdoor training, commercial gym, at kumpletong recovery services, bumubuo kami ng destinasyon para sa mga atleta at wellness enthusiast mula sa buong mundo.",
         "Bakit dito? Habang beach ang alok ng iba, freshwater at kagubatan ang alternatibo ng CamSur. Mas presko ang temperatura, mas kalmado ang tubig, may mga bundok sa likuran: ibang klase ng paraiso.",
-        "Bakit ganito? Pantay ang halaga ng training at recovery. Sa recovery nangyayari ang adaptation, hindi habang nagte-train, kaya bawat espasyo, bawat programa at bawat desisyon sa disenyo ay para sa buong paglalakbay ng atleta.",
-        "Ang BaseCamp ay para sa mga atletang naghahanap ng performance na suportado ng agham, para sa mga biyaherong naghahanap ng adventure, at para sa komunidad na naghahanap ng koneksyon sa sama-samang hamon sa gitna ng kalikasan.",
+        "Bakit ganito? Kasabay na pinaplano ang training at recovery, kaya bawat espasyo, bawat programa at bawat desisyon sa disenyo ay para sa buong paglalakbay ng atleta.",
+        "Ang BaseCamp ay para sa mga atletang naghahanap ng istrukturadong training, para sa mga biyaherong naghahanap ng adventure, at para sa komunidad na naghahanap ng koneksyon sa sama-samang hamon sa gitna ng kalikasan.",
       ],
       signature: "Ang founding team ng BaseCamp CamSur",
     },
@@ -544,13 +548,13 @@ export const filContent: DeepPartial<SiteContent> = {
       },
       {
         id: "training-purpose", type: "Strength", badge: "Training intensity",
-        title: "Binuo nang may layunin", caption: "Lakas na dala mo sa training, sport, at araw-araw na buhay.",
-        detail: "Ang mga session na may layunin ay bumubuo ng matibay na lakas, kumpiyansa, at kapasidad na patuloy na umusad—isang pinag-isipang repetition sa bawat pagkakataon.",
+        title: "Binuo nang may layunin", caption: "Foundational strength work para sa training, sport, at araw-araw na galaw.",
+        detail: "Gumagamit ang mga session ng foundational movements, malinaw na coaching cues, at pinag-isipang repetitions.",
       },
       {
         id: "recovery-reset", type: "Recovery", badge: "Recovery rituals",
         title: "Mag-reset at mag-restore", caption: "Maglaan ng espasyo para sa susunod na laban.",
-        detail: "Bahagi ng training rhythm ang recovery. Sundan ang mga practice, espasyo, at ginagabayang session na binuo para matulungan ang Basecamp community na bumalik nang handa.",
+        detail: "Bahagi ng training rhythm ang recovery. Sundan ang mga nakaplanong practice, espasyo, at guided session sa pagitan ng mas mabibigat na araw.",
       },
       {
         id: "coach-progress", type: "Coaching", badge: "Coach spotlight",
@@ -570,10 +574,10 @@ export const filContent: DeepPartial<SiteContent> = {
     title: "Bakit CamSur.",
     intro: "Lakas ng CamSur ang lokasyon nito, hindi kompromiso: likas na ganda, madaling puntahan, at lokal na kultura.",
     reasons: [
-      { id: "adventure", title: "Subok nang adventure destination", body: "Kilala na ang CamSur bilang pangunahing adventure tourism hub ng Pilipinas, sa wakeboarding, water sports, at outdoor activities na dinarayo buong taon." },
-      { id: "climate", title: "Tropikal na klima buong taon", body: "Dahil sa tuloy-tuloy na panahon, puwedeng mag-outdoor training 365 araw sa isang taon: walang seasonal closure at walang limitasyon sa programming dahil sa panahon (maliban sa bagyo)." },
+      { id: "adventure", title: "Kilala sa adventure", body: "Kilala ang CamSur sa wakeboarding, water sports, at outdoor activities." },
+      { id: "climate", title: "Tropikal na klima", body: "Sinusuportahan ng klima ang outdoor training sa malaking bahagi ng taon, depende sa lagay ng panahon at kaligtasan." },
       { id: "alternative", title: "Alternatibong hindi pa natutuklasan", body: "Bagong alternatibo sa Bali at Phuket: freshwater at kagubatan imbes na beach, may mas preskong temperatura, mas kalmadong tubig at mga bundok sa likuran." },
-      { id: "access", title: "Imprastraktura sa turismo", body: "Malakas ang hatak sa lokal at international na turismo, madaling puntahan mula Manila, at may matatag nang hospitality ecosystem." },
+      { id: "access", title: "Imprastraktura sa turismo", body: "May mga domestic travel route na nag-uugnay sa CamSur at Manila, kasama ang kasalukuyang hospitality ecosystem." },
     ],
     story: "Pinagbubuklod ng BaseCamp ang rehiyon bilang performance lifestyle hub, dala ang init ng pagtanggap at pagiging bukas ng mga Pilipino.",
   },

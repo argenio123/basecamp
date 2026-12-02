@@ -17,7 +17,7 @@ export default function StationGuide({ stations }: { stations: readonly WorkoutT
       <div className="shell">
         <div className="sd-tt-head sd-tt-head-light" data-reveal>
           <div><p className="sd-tt-eyebrow">{t("Station classes at a glance")}</p><h2 id="station-guide-title">{t("Pick your station.")}</h2></div>
-          <p>{t("Every station class is coach-led and scaled to you. Each class is rated Moderate → High or High.")}</p>
+          <p>{t("Station classes are planned; final formats, coaches, loads and times are TBC. Listed intensity is Moderate → High or High.")}</p>
         </div>
         <div className="pr-guide-table-wrap" data-reveal>
           <table className="pr-guide-table">

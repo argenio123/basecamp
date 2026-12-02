@@ -29,7 +29,7 @@ const FACILITY_PREVIEWS: Record<string, { description: string; image: string; im
     imageAlt: "Rendered interior of the BaseCamp gym with cardio and strength equipment",
   },
   "/facilities/recovery": {
-    description: "Plunge pools, hyperbaric and therapy rooms.",
+    description: "Sauna and ice bath at launch; planned recovery rooms and therapy spaces.",
     image: "/images/facilities/2F Plunge.webp",
     imageAlt: "Rendered BaseCamp recovery level with hot and cold plunge pools",
   },

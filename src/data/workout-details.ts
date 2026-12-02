@@ -1,5 +1,5 @@
 // Long-form copy and per-step photos for the class pages (/classes/styles/[slug]), laid out like a development
-// page: "What it is" lead + fact card, then "How a session runs" (sticky photo + step list). Step photos live in
+// page: "What it is" lead + session-focus card, then "How a session runs" (sticky photo + step list). Step photos live in
 // /public/images/programs/steps/<slug>-<n>.jpg (n = 1–4, generated to the brand book photography brief).
 
 export type WorkoutDetail = {
@@ -7,7 +7,7 @@ export type WorkoutDetail = {
   statement: readonly [string, string, string];
   /** "What it is" lead paragraph. */
   lead: string;
-  /** One short detail per outcome (same order as WorkoutType.outcomes), shown when its row is opened. */
+  /** One short detail per session focus (same order as WorkoutType.outcomes), shown when its row is opened. */
   gains: readonly [string, string, string];
   /** One sentence per session step, in the same order as WorkoutType.session. */
   steps: readonly string[];
@@ -20,69 +20,69 @@ const OUTDOOR_ZONE = { title: "Outdoor training facility", href: "/facilities/tr
 
 export const WORKOUT_DETAILS: Record<string, WorkoutDetail> = {
   "skierg-conditioning": {
-    statement: ["Pull from the hips.", "Breathe through the burn.", "Build an engine."],
-    lead: "Station 01 of the HYROX-style format: a 1,000 m SkiErg effort that builds full-body cardio through powerful, repeatable pulls. Coaches teach the hinge-and-pull pattern first, then build the engine to hold it under fatigue.",
-    gains: ["More power from every stroke: hips and lats drive the pull, so the arms do less, and the pace holds longer.", "Learn a stroke rate you can sustain, so 1,000 m feels controlled from the first pull to the last.", "Legs, core, back, and lungs work together, building the engine every other station relies on."],
+    statement: ["Hinge. Pull. Reset.", "Practise the cadence.", "Work through intervals."],
+    lead: "A planned HYROX-style station concept built around SkiErg setup, cadence practice and 1,000 m efforts. Final class format, facilitator and tracking details are TBC.",
+    gains: ["Hinge-and-pull setup, with attention to the order of each part of the stroke.", "Cadence practice using a chosen stroke rate and the machine display.", "Full-body intervals with work and reset periods set by the final class plan."],
     steps: [
-      "Learn the hinge, the pull, and the reset with a coach beside the machine, at an easy pace.",
+      "Practise the hinge, pull, and reset beside the machine at an easy pace.",
       "Find a stroke rate you can hold: steady pulls, smooth breathing, one number on the monitor.",
-      "Short, hard efforts, and 1,000 m pieces that build the engine for race day.",
-      "Stretch the lats and shoulders, bring the heart rate down, and log the session.",
+      "Complete short efforts and 1,000 m pieces according to the confirmed session plan.",
+      "Finish with an easy reset and record the session if tracking is included.",
     ],
     zone: TRAINING_ZONE,
   },
   "sled-push": {
-    statement: ["Drop low. Drive hard.", "Own every step.", "Move the immovable."],
-    lead: "Station 02: a 50 m sled push that develops explosive leg drive. Every session starts with body angle, because a low, braced position moves more weight with less effort.",
-    gains: ["Quads, glutes, and calves get stronger under heavy, short efforts that carry over to running and squats.", "A low, straight-line position moves more weight with less effort and keeps the lower back safe.", "Explosive starts and steady 50 m pushes at race weight, so the sled never stalls on race day."],
+    statement: ["Set the angle.", "Practise each step.", "Work through 50 m."],
+    lead: "A planned HYROX-style station concept built around sled setup, body-angle practice and 50 m push intervals. Final loads, facilitator and class format are TBC.",
+    gains: ["Body-angle setup before the sled begins moving.", "Loaded step practice using a load selected for the confirmed session.", "50 m intervals with work and reset periods set by the final class plan."],
     steps: [
       "Set the body angle: hands on the poles, hips low, a straight line from head to heel.",
-      "Short, punchy pushes that teach the legs to drive the floor away with every step.",
-      "Loaded 50 m pushes at race weight, scaled to your level by the coach.",
+      "Practise short pushes while keeping the selected body position.",
+      "Complete loaded 50 m pushes at the load confirmed for the session.",
       "Walk it off, breathe, and reset before the next set or the next station.",
     ],
     zone: OUTDOOR_ZONE,
   },
   "sled-pull": {
-    statement: ["Grip it. Rip it.", "Hand over hand.", "Never let it stall."],
-    lead: "Station 03: a 50 m sled pull that trains grip, back and posterior chain under load. You learn to brace, find a hand rhythm, and keep the rope moving without losing position.",
-    gains: ["Hand-over-hand rope work builds a grip that lasts through the carries and pulls later in a race.", "Pull with the whole back and hips, not just the arms, for faster lengths with less fatigue.", "A braced, still trunk keeps the sled moving in a straight line and protects the spine under load."],
+    statement: ["Set the stance.", "Hand over hand.", "Move through 50 m."],
+    lead: "A planned HYROX-style station concept built around sled-pull setup, hand-over-hand rhythm and 50 m intervals. Final loads, facilitator and class format are TBC.",
+    gains: ["Brace-position practice before each pull begins.", "Hand-over-hand rhythm using the rope and selected sled load.", "Loaded pulls with attention to stance and the sled's path."],
     steps: [
       "Brace in a low athletic stance: core tight, feet planted, rope in hand.",
-      "Find a smooth hand-over-hand rhythm so the sled never stops moving.",
-      "Heavy pulls over the full distance, keeping the trunk still, and the hips low.",
-      "Shake out the grip, rehydrate, and recover before the next round.",
+      "Practise a repeatable hand-over-hand rhythm with the rope.",
+      "Complete loaded pulls over the distance set in the confirmed session plan.",
+      "Pause, reset the equipment, and prepare for the next round.",
     ],
     zone: OUTDOOR_ZONE,
   },
   "burpee-broad-jumps": {
-    statement: ["Hit the floor.", "Fly forward.", "Never stop moving."],
-    lead: "Station 04: 80 m of burpee broad jumps, combining floor strength, and forward power. Coaches build a soft landing and a steady rhythm first, so the distance comes without the burnout.",
-    gains: ["Stronger hips and legs for longer, more controlled forward jumps over the full 80 m.", "Burpee, jump, repeat: a breathing pattern that keeps you moving without stopping to recover.", "Repeated full-body efforts raise the work you can do before your heart rate and legs give out."],
+    statement: ["Set the landing.", "Repeat the sequence.", "Work through 80 m."],
+    lead: "A planned HYROX-style station concept built around landing setup, burpee-jump rhythm and 80 m intervals. Final facilitator and class format are TBC.",
+    gains: ["Landing setup before linking the movements together.", "Burpee-jump rhythm practised as a repeatable sequence.", "Distance intervals using the lane length confirmed for the session."],
     steps: [
       "Practice a soft, controlled landing, and a chest-to-floor burpee at your own pace.",
       "Link burpees into a rhythm you can repeat, breath by breath.",
       "Distance sets: burpee, jump forward, repeat, until the lane is done.",
-      "Lie down, slow the breathing, and let the legs recover.",
+      "Pause at the end of the lane and reset before the next round.",
     ],
     zone: TRAINING_ZONE,
   },
   rowing: {
     statement: ["Legs. Body. Arms.", "Find your rhythm.", "Make every stroke count."],
-    lead: "Station 05: a 1,000 m row that builds aerobic power with efficient strokes. The focus is a clean setup and a controlled stroke rate, so power comes from the legs, not the arms.",
-    gains: ["Legs, body, then arms: a clean sequence that turns each stroke into distance, not wasted effort.", "Hold a target split across 1,000 m instead of starting fast and fading in the second half.", "A bigger aerobic base that helps you recover between stations and finish strong."],
+    lead: "A planned HYROX-style station concept built around rowing setup, stroke-sequence practice and 1,000 m efforts. Final facilitator and tracking details are TBC.",
+    gains: ["Stroke-sequence practice: legs, body, then arms.", "Split and stroke-rate practice using the rower display.", "1,000 m intervals with work and reset periods set by the final class plan."],
     steps: [
-      "Set the foot straps and learn the catch, drive and recovery with a coach.",
+      "Set the foot straps and practise the catch, drive and return sequence.",
       "Hold a steady stroke rate: legs first, then body, then arms.",
-      "Working rows and 1,000 m pieces at race effort, side by side with the group.",
-      "An easy, relaxed finish to flush the legs, and cool down.",
+      "Complete working rows and 1,000 m pieces according to the confirmed session plan.",
+      "Finish with an easy row and reset the machine.",
     ],
     zone: TRAINING_ZONE,
   },
   "farmers-carry": {
-    statement: ["Grip like iron.", "Stand tall.", "Walk the weight."],
-    lead: "Station 06: a 200 m farmers carry that builds grip, core and posture under heavy load. You learn to brace, lift safely, and walk tall the whole distance.",
-    gains: ["Forearms and hands that hold heavy weights over 200 m without stopping to shake out.", "Tall, braced posture under load that protects the back and carries into daily lifting.", "Keep walking steadily while heavy weights pull on the shoulders, core and legs."],
+    statement: ["Set the pick-up.", "Walk with the load.", "Work through 200 m."],
+    lead: "A planned HYROX-style station concept built around pick-up setup, posture practice and 200 m loaded carries. Final loads, facilitator and class format are TBC.",
+    gains: ["Pick-up and set-down setup before each carry.", "Posture practice while walking with the selected load.", "200 m carry intervals using the lane plan confirmed for the session."],
     steps: [
       "Brace the core and set the shoulders before every lift.",
       "Pick up the weights with a flat back, driving through the legs.",
@@ -92,26 +92,26 @@ export const WORKOUT_DETAILS: Record<string, WorkoutDetail> = {
     zone: OUTDOOR_ZONE,
   },
   "sandbag-lunges": {
-    statement: ["One leg at a time.", "Steady under load.", "Stronger every step."],
-    lead: "Station 07: 100 m of sandbag lunges for single-leg strength and control under a shifting load. Coaches set the bag and the posture first, then build the distance.",
-    gains: ["Each leg works on its own, fixing imbalances, and building stronger knees and hips.", "Control a shifting sandbag through every step, training the small stabilising muscles.", "Hold good lunge form over 100 m while the bag tries to pull you out of position."],
+    statement: ["Set the bag.", "Practise each step.", "Work through 100 m."],
+    lead: "A planned HYROX-style station concept built around sandbag position, step practice and 100 m loaded-lunge intervals. Final loads, facilitator and class format are TBC.",
+    gains: ["Sandbag-position setup before the first lunge.", "Step-control practice while carrying the selected load.", "100 m intervals using the lane plan confirmed for the session."],
     steps: [
       "Position the sandbag across the shoulders and set an upright posture.",
-      "Controlled steps: knee just above the floor, drive back up through the front foot.",
+      "Practise controlled steps using the movement standard confirmed for the session.",
       "Distance sets down the lane, keeping the bag steady, and the torso tall.",
       "Drop the bag and stretch the hips, quads, and glutes.",
     ],
     zone: TRAINING_ZONE,
   },
   "wall-balls": {
-    statement: ["Squat deep.", "Throw high.", "Finish strong."],
-    lead: "Station 08, the finisher: wall balls that link a deep squat and an accurate throw into one sustained effort. Coaches set the target, build the squat, and teach a rhythm that lasts.",
-    gains: ["Hit the target rep after rep, so no throws are wasted when your legs are tired.", "Squat to full depth again and again without losing pace, building leg and lung endurance.", "A strong final station: the reps that decide your race time when everything else is done."],
+    statement: ["Set the target.", "Repeat the sequence.", "Work through rep sets."],
+    lead: "A planned HYROX-style station concept built around target setup, squat-throw rhythm and wall-ball rep sets. Final load, rep standard, facilitator and class format are TBC.",
+    gains: ["Target and stance setup before the first rep.", "Squat-throw rhythm practised as a repeatable sequence.", "Rep sets using the load and target confirmed for the session."],
     steps: [
-      "Set the target height and your stance with a coach before the first rep.",
+      "Set the target height and stance before the first rep.",
       "Find a squat rhythm: down to depth, drive up, catch, and go again.",
-      "Rep sets to the target, building toward the race-standard 100 reps.",
-      "Recover against the wall, slow the breathing, and celebrate the finish.",
+      "Complete rep sets using the standard confirmed for the session.",
+      "Pause, reset the equipment, and finish the session.",
     ],
     zone: TRAINING_ZONE,
   },

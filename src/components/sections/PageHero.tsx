@@ -58,10 +58,10 @@ const SIZES: Record<PageHeroVariant, string> = {
 };
 
 export default function PageHero({ eyebrow, title, intro, image, imageAlt, imagePosition, align = "bottom", video, fullHeight = false, fitVideo = false, animate = true, aiGenerated, variant = "full", facts = [], frame = "inset", caption }: PageHeroProps) {
-  // AI photos of people must not pass as real members or staff, nor renders as the finished building: label the
-  // photo and say so in its alt text.
+  // AI photos of people must not pass as real members or staff, nor rendered video/posters as the finished building:
+  // label the media and say so in still-image alt text.
   const hasVideo = !!video && (variant === "full" || variant === "stat");
-  const kind: ImageKind | null = hasVideo || aiGenerated === false ? null : aiGenerated ? "ai" : imageKind(image);
+  const kind: ImageKind | null = aiGenerated === false ? null : aiGenerated ? "ai" : imageKind(hasVideo ? video?.poster ?? image : image);
   const locale = getLocale();
   const copy = (
     <div className="shell page-hero-content">

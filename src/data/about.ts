@@ -16,7 +16,7 @@ export const ABOUT_HERO = {
 export const ABOUT_GLANCE = {
   overview: "BaseCamp CamSur is a purpose-built destination in Camarines Sur where performance training, recovery, and lifestyle come together in one place.",
   design: "Built into the landscape.\nLakes and jungle outside.\nNature as a training partner.",
-  build: "Ground broken.\nWalls going up.\nDoors opening soon.",
+  build: "Build in progress.\nUpdates to follow.\nOpening date TBC.",
   contact: "Join the early access list, send an inquiry about camps, corporate, or partnerships, or find directions to BaseCamp CamSur.",
 };
 
@@ -31,30 +31,30 @@ export const DESIGN_HERO = {
 export const BUILD_HERO = {
   eyebrow: "",
   title: "Built from the ground up.",
-  intro: "Built from the ground up in Camarines Sur. Follow the construction, the countdown to opening, and the vision ahead.",
+  intro: "Built from the ground up in Camarines Sur. Follow the construction and the plans ahead.",
   image: "/images/programs/stations/sled-push-man.jpg",
   imageAlt: "Athlete driving a loaded sled across the gym floor",
 };
 
 export const VISION = {
   eyebrow: "The vision",
-  title: "A new category.",
+  title: "One connected destination.",
   columns: [
     { label: "Not a gym", body: "Beyond repetitive indoor workouts and crowded urban facilities", highlight: false },
     { label: "Not a resort", body: "More than passive relaxation and standard hospitality", highlight: false },
-    { label: "A new category", body: "Active Wellness + Sports Tourism", highlight: true },
+    { label: "A connected model", body: "Active Wellness + Sports Tourism", highlight: true },
   ],
-  lead: "BaseCamp CamSur pioneers an entirely new category where performance training, recovery science, and lifestyle programming converge.",
-  body: "This isn't about adding wellness amenities to a gym or fitness classes to a resort: it's a purpose-built environment where every element serves the athlete's complete journey from effort to adaptation to thriving.",
+  lead: "BaseCamp CamSur brings structured training, planned recovery spaces, and lifestyle programming into one destination.",
+  body: "The plan goes beyond adding amenities to a gym or classes to a resort: each space is designed around training, time between sessions, and community.",
 };
 
 export const PROBLEM = {
   eyebrow: "Why BaseCamp",
   title: "The problem we're solving.",
-  lead: "Today's athletes want more than workouts; they want transformation, community, and an environment purpose-built for their complete journey.",
-  body: "The modern athlete trains across multiple disciplines, values recovery as much as performance, and seeks authentic community. Yet no destination in Southeast Asia delivers all three elements in an integrated, professionally operated environment.",
+  lead: "Today's athletes often look for more than workouts: structured training, community, and an environment designed for longer stays.",
+  body: "Many athletes train across disciplines, plan recovery alongside performance, and value community. BaseCamp CamSur is designed to bring those elements together in one place.",
   /** Overview summary of `body` (stage-3 §1: [problem] + [edge] merged as short copy; intros ≤2 sentences). */
-  short: "Athletes train across disciplines, value recovery as much as performance, and seek real community. No destination in Southeast Asia yet delivers all three in one place.",
+  short: "Athletes train across disciplines, plan recovery alongside performance, and seek real community. BaseCamp CamSur is designed to bring those elements together.",
   gaps: [
     { title: "Urban gyms fall short", body: "Crowded, indoor environments offering repetitive programming without the space, natural elements, or infrastructure serious athletes need." },
     { title: "Wellness resorts miss the mark", body: "Passive experiences focused on relaxation rather than performance, lacking the training intensity and programming hybrid athletes demand." },
@@ -66,10 +66,10 @@ export const PILLARS = {
   eyebrow: "Brand promise",
   phases: [
     { label: "Train", phase: "Effort", body: "The effort phase: structured performance work that challenges and builds" },
-    { label: "Transform", phase: "Adaptation", body: "The adaptation phase: recovery and restoration where growth actually happens" },
+    { label: "Transform", phase: "Recovery", body: "The recovery phase: planned rest, mobility, and time between harder sessions" },
     { label: "Thrive", phase: "Lifestyle", body: "The lifestyle phase: sustainable practices, authentic community, and lasting change" },
   ],
-  promise: "Our brand promise isn't marketing language: it's architectural and operational reality. Every space, every program, every design choice serves this complete journey.",
+  promise: "This brand promise guides the architecture, programmes, and operating plan. Each design choice supports the complete guest journey.",
   pillarsTitle: "Five pillars guide every decision.",
 };
 
@@ -85,16 +85,16 @@ export const IDENTITY = {
 
 export const EDGE = {
   eyebrow: "Our edge",
-  title: "Our edge: performance science meets natural beauty.",
+  title: "Our edge: structured training meets natural beauty.",
   contrastLabel: "Three destinations, three promises",
-  intro: "BaseCamp CamSur brings together what no one else in Southeast Asia offers in one place: performance, technology, outdoor athleticism, and recovery.",
-  chips: ["Functional fitness", "HYROX-style preparation", "Outdoor performance conditioning", "Advanced recovery technology", "Lake-based multi-sport training", "Data-driven transformation"],
+  intro: "BaseCamp CamSur is designed to bring performance training, outdoor activity and recovery together in one place.",
+  chips: ["Functional fitness", "HYROX-style preparation", "Outdoor performance conditioning", "Planned recovery spaces", "Lake-based multi-sport training", "Planned progress tracking"],
   contrast: [
     { place: "Bali", promise: "Feel good", body: "Leave feeling relaxed, spiritually connected and emotionally refreshed.", highlight: false },
     { place: "Phuket", promise: "Train hard", body: "Leave exhausted from intensive training.", highlight: false },
-    { place: "CamSur", promise: "Prove results", body: "Leave with data showing you're fitter, stronger, and healthier.", highlight: true },
+    { place: "CamSur", promise: "Track progress", body: "Planned: take baseline measurements and repeat the same measures before departure.", highlight: true },
   ],
-  closing: "This is wellness 2.0, where feeling good is backed by objective data and genuine performance improvement.",
+  closing: "The plan is simple: train, recover and track the same measures over time.",
 };
 
 /** /about/design floor plan: the ground-floor top view with numbered zones (pin x / y in % of the image). */
@@ -128,8 +128,8 @@ export const DIFFERENT = {
   eyebrow: "Why we're different",
   title: "What makes us different.",
   items: [
-    { title: "First-mover", body: "The Philippines' first integrated performance and wellness destination" },
-    { title: "Recovery infrastructure at scale", body: "Proper facilities built for volume, not retrofitted amenities. The second floor's dedicated wellness spaces and multiple recovery modalities." },
+    { title: "Integrated destination", body: "Performance training and recovery in one CamSur destination" },
+    { title: "Planned recovery infrastructure", body: "The plan includes dedicated second-floor wellness spaces and multiple recovery modalities, phased over time." },
     { title: "Purpose-built, not adapted", body: "Every space designed specifically for its function, not a converted warehouse or repurposed building." },
   ] satisfies Item[],
 };
@@ -142,7 +142,7 @@ export const VISION_AHEAD = {
     { title: "A wellness authority", body: "Trusted voice in performance, recovery, and athletic longevity" },
     { title: "A sports tourism icon", body: "The definitive model for integrated performance destinations in Asia" },
   ] satisfies Item[],
-  movement: "BaseCamp CamSur becomes more than a facility: it becomes a movement. Athletes plan their year around training camps here. Coaches bring their communities for immersive experiences. Corporate groups choose it for transformative off-sites. Digital nomads base themselves here for months at a time.",
+  movement: "The ambition is for BaseCamp CamSur to become more than a facility. The plan includes Phase 2 camp inquiries, group visits with facilitator details TBC, team off-sites, and Phase 2 longer stays.",
   closing: "The vision isn't about building a gym. It's about creating the destination where Southeast Asia's fitness community gathers, trains, and grows together.",
   beyondTitle: "Beyond the flagship",
   beyond: [
@@ -152,8 +152,8 @@ export const VISION_AHEAD = {
 };
 
 export const PARTNERS = {
-  eyebrow: "Partners",
-  title: "Built with partners.",
+  eyebrow: "Planned partnerships",
+  title: "Partnerships to be confirmed.",
   typeLabel: { accommodation: "Accommodation", transport: "Transport", wellness: "Wellness", ambassador: "Ambassadors" },
   typeOrder: ["accommodation", "transport", "wellness", "ambassador"],
 } as const;

@@ -4,15 +4,15 @@
 export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   // ---------- /classes (src/app/programs/page.tsx) ----------
   "Classes": "Klase",
-  "Eight coach-led HYROX-style station classes at BaseCamp CamSur: SkiErg, sled push, sled pull, burpee broad jumps, row, farmers carry, sandbag lunges, and wall balls.":
-    "Walong HYROX-style na station class na pinangungunahan ng coach sa BaseCamp CamSur: SkiErg, sled push, sled pull, burpee broad jumps, row, farmers carry, sandbag lunges, at wall balls.",
+  "Eight planned HYROX-style station-class concepts at BaseCamp CamSur. Final class formats, coaches, tracking details and times are TBC.":
+    "Walong nakaplanong HYROX-style station-class concept sa BaseCamp CamSur. TBC pa ang final class format, coach, tracking details at oras.",
   "Built to perform.": "Ginawa para mag-perform.",
-  "Eight stations. Every session coach-led. Every result tracked.":
-    "Walong station. Bawat session may coach. Bawat resulta naka-track.",
+  "Eight planned stations. Final class formats, coaches and tracking details are TBC.":
+    "Walong nakaplanong station. TBC pa ang final class format, coach at tracking details.",
   "Athlete doing dumbbell lunges while a coach sets up a barbell in a brick-and-concrete gym":
     "Atletang nagda-dumbbell lunges habang inaayos ng coach ang barbell sa gym na brick at konkreto",
-  "Eight HYROX-style stations.\nCoached classes from opening,\nscaled to your level.":
-    "Walong HYROX-style na station.\nMay coached class simula sa pagbubukas,\nini-scale sa level mo.",
+  "Eight HYROX-style concepts.\nClass formats and coaches TBC.\nTimes TBC.":
+    "Walong HYROX-style concept.\nTBC ang class format at coach.\nTBC ang oras.",
 
   // ---------- /classes/styles/[slug] ----------
   "Training style not found": "Hindi nahanap ang training style",
@@ -21,10 +21,11 @@ export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   "The session · 4 blocks": "Ang session · 4 na bahagi",
   "How a session runs": "Paano tumatakbo ang session",
   "Illustrative session view · {name}": "Halimbawang kuha ng session · {name}",
+  "Session focus": "Pokus ng session",
   "Ready for station {station}?": "Handa ka na sa station {station}?",
   "Ask about {title}": "Magtanong tungkol sa {title}",
-  "Tell us your level and when you want to train. The coaching team confirms times and places before opening, and early members get first access to every station class.":
-    "Sabihin sa amin ang level mo at kung kailan mo gustong mag-train. Kokumpirmahin ng coaching team ang oras at slot bago magbukas, at unang makaka-access ang mga early member sa bawat station class.",
+  "Tell us your level and when you want to train. The team will confirm the class format, facilitator, time and place before booking opens.":
+    "Sabihin sa amin ang level mo at kung kailan mo gustong mag-train. Kukumpirmahin ng team ang class format, facilitator, oras at lugar bago magbukas ang booking.",
   "Request this class": "I-request ang class na ito",
   "Email or WhatsApp us": "Mag-email o mag-WhatsApp sa amin",
   "Training styles": "Mga training style",
@@ -42,14 +43,14 @@ export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   // ---------- /classes ("Start here") ----------
   "Start here": "Magsimula dito",
   "New to this? Start with Foundations.": "Bago ka rito? Magsimula sa Foundations.",
-  "Three ways in: a beginner on-ramp, the coached group class, and open gym once you train on your own.":
-    "Tatlong paraan para magsimula: beginner on-ramp, ang coached group class, at open gym kapag kaya mo nang mag-train nang mag-isa.",
+  "Three planned ways in: a beginner on-ramp, group sessions, and open gym. Final formats, coaches and times are TBC.":
+    "Tatlong nakaplanong paraan: beginner on-ramp, group sessions at open gym. TBC pa ang final format, coach at oras.",
   "Request a first session": "Mag-request ng unang session",
   // ---------- /classes "Station classes at a glance" (StationGuide.tsx) + class-page specs line ----------
   "Station classes at a glance": "Mga station class sa isang tingin",
   "Pick your station.": "Piliin ang station mo.",
-  "Every station class is coach-led and scaled to you. Each class is rated Moderate → High or High.":
-    "May coach ang bawat station class at ini-scale ito sa iyo. Ang rating ng bawat class ay Katamtaman → Mataas o Mataas.",
+  "Station classes are planned; final formats, coaches, loads and times are TBC. Listed intensity is Moderate → High or High.":
+    "Nakaplano ang station classes; TBC pa ang final format, coach, load at oras. Ang nakalistang intensity ay Katamtaman → Mataas o Mataas.",
   "Lengths are planned; the final length of each class is shown before booking opens.":
     "Nakaplano pa lang ang haba; ipapakita ang huling haba ng bawat class bago magbukas ang booking.",
   "Station": "Station",

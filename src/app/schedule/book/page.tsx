@@ -17,13 +17,13 @@ import { paymentsLive } from "@/lib/payments/status";
 
 export const metadata: Metadata = {
   title: "Book a session",
-  description: "Request a class, recovery, or 1:1 appointment, camp place, or corporate group session at BaseCamp CamSur. Our team confirms every request by email or phone.",
+  description: "Request a planned class, launch sauna or ice-bath access, a Phase 2 camp, or a group session at BaseCamp CamSur. Dates, times, providers and availability are confirmed in the reply.",
   alternates: alternatesFor("/schedule/book"),
 };
 
-const priceOptions = (groups: PriceGroup[], ids: string[]) => groups
+const priceOptions = (groups: PriceGroup[], ids: string[], launchOnly = false) => groups
   .filter((g) => ids.includes(g.id))
-  .flatMap((g) => g.items.filter((i) => i.visible))
+  .flatMap((g) => g.items.filter((i) => i.visible && (!launchOnly || i.availability === "at-launch" || i.availability === "available")))
   .map((i) => ({ value: i.id, label: i.price ? `${i.name} · ${formatPhp(i.price)}` : i.name }));
 
 // Booking request: one question per screen, one-question-per-screen (cover → service → program/session →
@@ -49,7 +49,7 @@ export default async function ScheduleBookPage() {
   const booking: BookingFormContent = {
     slots: c.schedule.timetable,
     programmes: [...stations, ...others],
-    appointments: priceOptions(c.pricing.groups, ["recovery", "advanced-recovery", "optimisation"]),
+    appointments: priceOptions(c.pricing.groups, ["recovery"], true),
     camps: priceOptions(c.pricing.groups, ["camps"]),
     submitLabel: getUi().labels.phase[c.settings.launchPhase].bookingSubmit,
     contact: { phoneDisplay: contact.phoneDisplay, phoneHref: `tel:${contact.phoneE164 || contact.phoneDisplay}`, email: contact.email },

@@ -4,8 +4,21 @@ import { fmt, UI } from "@/i18n/ui";
 
 export type ImageKind = "ai" | "render";
 
-const AI_IMAGE_PATTERNS = [/\/generated\//i, /\/images\/programs\/steps\//i];
-const RENDER_PATTERN = /\/images\/facilities\//i;
+// Station imagery arrived with the generated programme set and has no verified photographer/provenance record.
+// Treat it as AI illustration until an owner supplies that record; an honest label is safer than implying members,
+// coaches or events pictured before BaseCamp opens are real.
+const AI_IMAGE_PATTERNS = [
+  /\/generated\//i,
+  /\/images\/programs\/(?:steps|stations)\//i,
+  // No verified photographer or source record accompanies this editorial hero. Treat it as an illustration until
+  // the owner supplies provenance, so the same honest label appears in heroes and the mega menu.
+  /\/images\/programs\/classes-hero\.(?:jpe?g|png|webp)$/i,
+];
+const RENDER_PATTERNS = [
+  /\/images\/facilities\//i,
+  // Cloudinary copies of the approved facility walkthrough/render and its poster frame.
+  /\/Sequence_75_1\.(?:mp4|jpe?g|png|webp)(?:$|\?)/i,
+];
 const REAL_PHOTO_PATTERN = /\/images\/facilities\/photos\//i;
 
 export function isAiGeneratedImage(src: string | null | undefined): boolean {
@@ -13,7 +26,7 @@ export function isAiGeneratedImage(src: string | null | undefined): boolean {
 }
 
 export function isConceptRender(src: string | null | undefined): boolean {
-  return !!src && RENDER_PATTERN.test(src) && !REAL_PHOTO_PATTERN.test(src);
+  return !!src && RENDER_PATTERNS.some((pattern) => pattern.test(src)) && !REAL_PHOTO_PATTERN.test(src);
 }
 
 /** What the picture is, or null for a real photo (no label). */

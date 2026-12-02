@@ -22,6 +22,8 @@ export type CheckoutResult = { status: "idle" | "error"; message: string };
 
 // Shared across instances via Redis (per-instance when Redis is absent or down).
 const limiter = createSharedLimiter({ name: "checkout", windowMs: 10 * 60_000, perKey: 10, global: 300 });
+/** Serialises founding starts long enough to store the pending payment that reserves a capped place/month. */
+const foundingCheckoutLimiter = createSharedLimiter({ name: "founding-checkout", windowMs: 10_000, perKey: 1, global: 1 });
 /** Promo checks, limited so codes can't be guessed by trying many. */
 const promoLimiter = createSharedLimiter({ name: "promo", windowMs: 10 * 60_000, perKey: 15, global: 600 });
 
@@ -63,6 +65,7 @@ export async function startCheckout(_prev: CheckoutResult, form: FormData): Prom
   // promo codes; the two don't stack.
   let founding: { amount: number } | null = null;
   if (form.get("offer") === "founding") {
+    if (await foundingCheckoutLimiter.take(member.id)) return { status: "error", message: "Another founding-rate checkout is already starting. Please wait a few seconds and try again." };
     const check = await foundingFor(content, member.id, payable.item.id);
     if (!check.ok) return { status: "error", message: check.message };
     founding = { amount: check.rate.amount };

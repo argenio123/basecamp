@@ -10,6 +10,7 @@ import * as enFacilities from "@/data/facilities";
 import * as enFeaturedProgrammes from "@/data/featured-programmes";
 import * as enFeatures from "@/data/features";
 import * as enLegal from "@/data/legal";
+import * as enGuides from "@/data/guides";
 import * as enMembershipGains from "@/data/membership-gains";
 import * as enProgramsStatic from "@/data/programs-static";
 import * as enVisit from "@/data/visit";
@@ -21,6 +22,7 @@ import * as filFacilities from "./fil/data/facilities";
 import * as filFeaturedProgrammes from "./fil/data/featured-programmes";
 import * as filFeatures from "./fil/data/features";
 import * as filLegal from "./fil/data/legal";
+import * as filGuides from "./fil/data/guides";
 import * as filMembershipGains from "./fil/data/membership-gains";
 import * as filProgramsStatic from "./fil/data/programs-static";
 import * as filVisit from "./fil/data/visit";
@@ -40,6 +42,7 @@ const DATA = {
   facilities: pair(enFacilities, filFacilities),
   "featured-programmes": pair(enFeaturedProgrammes, filFeaturedProgrammes),
   features: pair(enFeatures, filFeatures),
+  guides: pair(enGuides, filGuides),
   legal: pair(enLegal, filLegal),
   "membership-gains": pair(enMembershipGains, filMembershipGains),
   "programs-static": pair(enProgramsStatic, filProgramsStatic),

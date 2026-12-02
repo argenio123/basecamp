@@ -8,7 +8,7 @@ import Money from "./Money";
 import { percentText } from "./localize";
 import { foundingSaving, itemPrice } from "./pricing";
 
-/** Proposed early-booking camp discount (matches the camps group intro and FAQ in the pricing content). */
+/** Published early-booking camp discount (matches the camps group intro and FAQ in the pricing content). */
 export const CAMP_EARLY_DISCOUNT = "20%";
 
 const php = (n: number) => formatPhp({ min: n, max: null });
@@ -71,8 +71,8 @@ export default async function LaunchPromos() {
   });
   promos.push({
     tag: t("Camps"), title: t("Early booking"), a: [t("Book ahead"), t("60+ days")], b: [t("Discount"), CAMP_EARLY_DISCOUNT],
-    note: t("Proposed for camps booked at least 60 days in advance."),
-    perks: [t("{discount} off camp packages", { discount: CAMP_EARLY_DISCOUNT }), t("Day clinics, weekend camps, and five-day immersives"), t("Lock in your dates early"), t("Inquiry first: the team confirms dates and pricing")],
+    note: t("For camps booked at least 60 days in advance."),
+    perks: [t("{discount} off camp packages", { discount: CAMP_EARLY_DISCOUNT }), t("Day clinics, weekend camps, and five-day immersives"), t("Lock in your dates early"), t("Inquiry first: the team confirms dates and package availability")],
     buy: [{ label: t("Book a camp"), href: localHref("/schedule/book?service=camp") }],
   });
 

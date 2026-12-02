@@ -48,27 +48,30 @@ function afterLoadAndIdle(callback: () => void) {
  * attached: after load + idle, and never with prefers-reduced-motion, Save-Data or a 2G/3G connection (poster stays).
  * Once attached, the video plays muted and pauses again if reduced motion is switched on.
  */
-export function useDeferredHeroVideo(ref: RefObject<HTMLVideoElement | null>) {
+export function useDeferredHeroVideo(ref: RefObject<HTMLVideoElement | null>, loadWhen?: string) {
   const [attached, setAttached] = useState(false);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const viewport = loadWhen ? window.matchMedia(loadWhen) : null;
     let cancel: (() => void) | undefined;
     const maybeAttach = () => {
-      if (reducedMotion.matches || prefersLightMedia()) return;
+      if (reducedMotion.matches || prefersLightMedia() || (viewport && !viewport.matches)) return;
       cancel ??= afterLoadAndIdle(() => {
-        if (!reducedMotion.matches) setAttached(true);
+        if (!reducedMotion.matches && (!viewport || viewport.matches)) setAttached(true);
       });
     };
 
     maybeAttach();
     // Turning reduced motion off later still starts the video; turning it on pauses it (effect below).
     reducedMotion.addEventListener("change", maybeAttach);
+    viewport?.addEventListener("change", maybeAttach);
     return () => {
       reducedMotion.removeEventListener("change", maybeAttach);
+      viewport?.removeEventListener("change", maybeAttach);
       cancel?.();
     };
-  }, []);
+  }, [loadWhen]);
 
   useEffect(() => {
     const video = ref.current;

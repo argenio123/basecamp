@@ -14,7 +14,7 @@ export const PHRASES_FACILITIES: Readonly<Record<string, string>> = {
   "Train. Recover. Stay.": "Mag-train. Mag-recover. Magtagal.",
   "Two floors. One connected space.": "Dalawang palapag. Iisang konektadong espasyo.",
   "CrossFit-style area, gym and yoga studio.": "CrossFit-style na area, gym at yoga studio.",
-  "Plunge pools, hyperbaric and therapy rooms.": "Plunge pools, hyperbaric at mga therapy room.",
+  "Sauna and ice bath at launch; planned recovery rooms and therapy spaces.": "Sauna at ice bath sa pagbubukas; planado ang mga recovery room at therapy space.",
   "Lobby, café, work area and lockers.": "Lobby, café, work area at lockers.",
   "Rendered interior of the BaseCamp gym with cardio and strength equipment": "Render ng loob ng BaseCamp gym na may cardio at strength equipment",
   "Rendered BaseCamp recovery level with hot and cold plunge pools": "Render ng recovery level ng BaseCamp na may mainit at malamig na plunge pools",
@@ -24,23 +24,42 @@ export const PHRASES_FACILITIES: Readonly<Record<string, string>> = {
   "Training zones": "Mga training zone",
   "Inside the BaseCamp CamSur training floor: a CrossFit-style area, a complete fitness gym, a yoga studio, and the planned equipment.":
     "Silipin ang training floor ng BaseCamp CamSur: CrossFit-style na area, kumpletong fitness gym, yoga studio, at ang mga nakaplanong equipment.",
-  "Lift. Move. Sweat.\nTwo rooms at launch.\nAll under one roof.": "Buhat. Galaw. Pawis.\nDalawang kuwarto sa pagbubukas.\nLahat sa iisang bubong.",
+  "Two indoor rooms.\nA 673 m² outdoor zone.\nOne connected training floor.": "Dalawang indoor room.\n673 m² na outdoor zone.\nIsang konektadong training floor.",
   "Zones": "Mga zone",
   "Strength & cardio": "Strength at cardio",
   "Racks, barbells, bikes and rowers. Open access.": "Racks, barbells, bikes at rowers. Open access.",
-  "Functional & HYROX": "Functional at HYROX",
+  "Functional & HYROX-style": "Functional at HYROX-style",
   "Sleds, ropes, wall balls and sandbags.": "Sleds, ropes, wall balls at sandbags.",
+  "Approved design target": "Aprubadong design target",
+  "The planned equipment fit-out.": "Ang planong equipment fit-out.",
+  "These are approved fit-out quantities, not a claim that equipment is already installed. Counts are verified again before opening.":
+    "Aprubadong dami para sa fit-out ang mga ito, hindi pahayag na naka-install na ang equipment. Ive-verify ulit ang bilang bago magbukas.",
 
   // ---------- /facilities/recovery ----------
-  "The BaseCamp CamSur recovery level as designed: sauna and ice bath at launch, with plunge pools, a hyperbaric chamber and therapy rooms planned, plus a recovery lounge, showers and a starter contrast circuit.":
-    "Ang recovery level ng BaseCamp CamSur ayon sa disenyo: sauna at ice bath sa pagbubukas, at nakaplano ang plunge pools, hyperbaric chamber at mga therapy room, kasama ang recovery lounge, mga shower at panimulang contrast circuit.",
+  "BaseCamp CamSur recovery: sauna and ice bath at launch, screened advanced therapies planned, clear access prices, safety guidance and a starter contrast circuit.":
+    "Recovery sa BaseCamp CamSur: sauna at ice bath sa pagbubukas, planadong advanced therapies na may screening, malinaw na presyo ng access, safety guidance at panimulang contrast circuit.",
   "Cold. Heat. Contrast.\nA full recovery level.\nBuilt for camp volume.": "Lamig. Init. Contrast.\nIsang buong recovery level.\nKayang-kaya ang dami ng camp.",
+  "Medical disclaimer": "Medical disclaimer",
+  "Access & pricing": "Access at presyo",
+  "Use recovery your way.": "Piliin ang paraan ng recovery mo.",
+  "Sauna and ice bath open with the launch offer. Advanced modalities stay marked Planned until the equipment, provider and screening process are ready.":
+    "Kasama sa launch offer ang sauna at ice bath. Mananatiling may label na Planned ang advanced modalities hanggang handa ang equipment, provider at screening process.",
+  "See the full price guide": "Tingnan ang buong price guide",
+  "Single session": "Isang session",
+  "Five-session bundle": "Bundle na limang session",
+  "Premium membership": "Premium membership",
+  "{price} per month, including four monthly credits for launch sauna or ice-bath sessions. Planned therapies are included only after confirmation.":
+    "{price} bawat buwan, kasama ang apat na buwanang credit para sa launch sauna o ice-bath sessions. Isasama lang ang planned therapies kapag nakumpirma na.",
+  "Includes four monthly launch sauna or ice-bath credits; planned therapies remain TBC.": "May apat na buwanang launch sauna o ice-bath credits; TBC pa ang planned therapies.",
+  "How to book": "Paano mag-book",
+  "Choose Appointment on the booking form and request a recovery slot. Live slot booking opens when operating hours are confirmed.":
+    "Piliin ang Appointment sa booking form at humiling ng recovery slot. Magbubukas ang live slot booking kapag kumpirmado na ang operating hours.",
 
   // ---------- /facilities/lifestyle ----------
   "Lounge, café & lockers": "Lounge, café at lockers",
-  "Inside BaseCamp CamSur beyond the workout: the lobby, café, work area, locker rooms, and showers.":
-    "Ang BaseCamp CamSur lampas sa workout: ang lobby, café, work area, mga locker room, at mga shower.",
-  "Lobby. Café. Lockers.\nEverything in one place.\nMade to stay longer.": "Lobby. Café. Lockers.\nLahat nasa iisang lugar.\nGinawa para magtagal ka.",
+  "BaseCamp CamSur lifestyle plan: lobby, lockers and showers at launch; café and work area planned; extended-stay programming in Phase 2.":
+    "Plano ng lifestyle spaces sa BaseCamp CamSur: lobby, lockers at showers sa launch; planned ang café at work area; Phase 2 ang extended-stay programming.",
+  "Lobby and lockers at launch.\nCafé and work area planned.\nExtended stays in Phase 2.": "Lobby at lockers sa launch.\nPlanned ang café at work area.\nPhase 2 ang extended stays.",
   "Changing": "Bihisan",
   "Shared spaces": "Mga shared space",
 
@@ -64,8 +83,12 @@ export const PHRASES_FACILITIES: Readonly<Record<string, string>> = {
   "Drink water before and after, and get out straight away if you feel dizzy, faint or numb.":
     "Uminom ng tubig bago at pagkatapos, at umahon agad kapag nahihilo ka, parang hihimatayin, o namamanhid.",
   "Tell a team member at once if you or anyone near you feels unwell.": "Sabihan agad ang team member kung masama ang pakiramdam mo o ng sinumang malapit sa iyo.",
+  "Stop the session, alert a team member and call emergency services when symptoms are severe or do not settle.":
+    "Itigil ang session, sabihan ang team member at tumawag sa emergency services kapag malubha o hindi humuhupa ang sintomas.",
   "Recovery rules": "Mga patakaran sa recovery",
-  "The youngest age allowed in the sauna and ice bath.": "Ang pinakabatang edad na puwede sa sauna at ice bath.",
+  "Online booking age": "Edad para sa online booking",
+  "You must be 18 or older to request and pay online. Participation rules for under-18s are still to be confirmed.":
+    "Kailangan ay 18 pataas para mag-request at magbayad online. Kukumpirmahin pa ang participation rules para sa wala pang 18.",
   "Session limits": "Limitasyon bawat session",
   "Time limits and water and air temperatures for each session.": "Limitasyon sa oras, at temperatura ng tubig at hangin para sa bawat session.",
 };

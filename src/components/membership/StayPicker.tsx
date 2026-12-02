@@ -39,7 +39,7 @@ export default function StayPicker({ groups, id }: { groups: readonly PriceGroup
         </div>
         <StayTabs stays={stays} labels={{ tabs: t("Length of stay"), buy: t("Purchase") }} />
         <p className="mb-stay-note" data-reveal>
-          {t("Per-day figures divide the listed price by the days it covers (a month counts as 30 days), rounded to the nearest peso. All rates are proposed and may change after market testing.")}
+          {t("Per-day figures divide the listed price by the days it covers (a month counts as 30 days), rounded to the nearest peso. Published rates are shown in PHP and will be reviewed after the first 90 days.")}
         </p>
       </div>
     </section>

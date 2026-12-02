@@ -19,8 +19,8 @@ export type FacilityHero = { eyebrow: string; title: string; intro: string; imag
 
 export const FACILITIES_HERO: FacilityHero = {
   eyebrow: "",
-  title: "Every promise is infrastructure.",
-  intro: "Every brand claim is architectural reality. Train. Transform. Thrive. isn't marketing language: it's the physical environment we're building.",
+  title: "The plan, made visible.",
+  intro: "See the approved design direction for BaseCamp CamSur, with every render and planned space labelled for what it is today.",
   image: "/images/facilities/facility-aerial.jpg",
   imageAlt: "Aerial architectural rendering of BaseCamp CamSur",
 };
@@ -67,9 +67,9 @@ export const TRAINING = {
   zones: [
     {
       title: "Dedicated CrossFit-style area",
-      body: "Build strength, skill and conditioning in a coach-led performance environment.",
+      body: "Planned strength, skill and conditioning spaces; final class formats and coaches are TBC.",
       availability: "at-launch",
-      details: { audience: "Group-training athletes and camps", access: "Eligible class or gym membership", booking: "Book coached sessions", programs: ["Functional Training", "Strength & Conditioning"], technical: "Full-spec rigs, platforms and competition-grade equipment for high-intensity programming." },
+      details: { audience: "Group-training athletes and camps", access: "Eligible class or gym membership", booking: "Book coached sessions", programs: ["Functional Training", "Strength & Conditioning"], technical: "Approved planned fit-out: rigs, platforms and functional-training equipment." },
       image: "/images/facilities/1st floor- crossfit area-v2.webp",
       imageAlt: "Architectural render of the dedicated CrossFit-style training area",
     },
@@ -132,10 +132,10 @@ export const RECOVERY = {
   core: {
     title: "Core infrastructure",
     items: [
-      { title: "Cold plunge pools", body: "Use cold immersion to reset between sessions and support post-training recovery.", availability: "planned", details: { audience: "Athletes and camp groups", access: "Recovery pass or eligible plan", booking: "Reserve a recovery slot", programs: ["Recovery & Mobility"], technical: "Dedicated cold-immersion infrastructure for structured recovery protocols." } },
-      { title: "Hot plunge pools", body: "Use heat for relaxation, circulation, and contrast-therapy routines.", availability: "planned", details: { audience: "Recovery guests and training camps", access: "Recovery pass or eligible plan", booking: "Reserve a recovery slot", programs: ["Recovery & Mobility"], technical: "Hot-water infrastructure designed to pair with cold immersion." } },
+      { title: "Cold plunge pools", body: "Timed cold-water immersion with guided rest between rounds.", availability: "planned", details: { audience: "Athletes and camp groups", access: "Recovery pass or eligible plan", booking: "Reserve a recovery slot", programs: ["Recovery & Mobility"], technical: "Dedicated cold-immersion infrastructure for structured sessions." } },
+      { title: "Hot plunge pools", body: "Timed warm-water immersion for a planned contrast circuit.", availability: "planned", details: { audience: "Recovery guests and training camps", access: "Recovery pass or eligible plan", booking: "Reserve a recovery slot", programs: ["Recovery & Mobility"], technical: "Hot-water infrastructure designed to pair with cold immersion." } },
       { title: "Dedicated saunas", body: "Add controlled heat exposure to a deliberate recovery routine.", availability: "at-launch", details: { audience: "Members and recovery guests", access: "Recovery pass or eligible plan", booking: "Reserve a recovery slot", programs: ["Recovery & Mobility"], technical: "Dedicated heat facilities, with separate men's and women's areas planned." } },
-      { title: "Mobility & breathwork", body: "Restore range of motion, downshift, and prepare for the next session.", availability: "at-launch", details: { audience: "All levels", access: "Eligible class or recovery access", booking: "Guided sessions require booking", programs: ["Recovery & Mobility"], technical: "Dedicated floor space and equipment for mobility, stretching and breathwork." } },
+      { title: "Mobility & breathwork", body: "Guided mobility, stretching and breathing practice in a quieter space.", availability: "at-launch", details: { audience: "All levels", access: "Eligible class or recovery access", booking: "Guided sessions require booking", programs: ["Recovery & Mobility"], technical: "Dedicated floor space and equipment for mobility, stretching and breathwork." } },
     ] satisfies FacilityItem[],
   },
   volume: {
@@ -147,7 +147,7 @@ export const RECOVERY = {
       { title: "Gradual cooling rooms", body: "Transition safely between heat, cold, and rest during contrast protocols.", availability: "planned", details: { audience: "Contrast-therapy users", access: "Recovery pass or eligible plan", booking: "Reserve a recovery slot", programs: ["Recovery & Mobility"], technical: "Temperature-transition spaces supporting guided contrast routines." } },
     ] satisfies FacilityItem[],
   },
-  quote: "This isn't a hotel spa: it's built for high-volume training camps where dozens of athletes need simultaneous access.",
+  quote: "This is planned as working recovery infrastructure for members, visitors and camp groups, not a decorative spa.",
   gridTitle: "Recovery modalities",
   rituals: { title: "Recovery rituals", body: "Contrast therapy path: cold plunge → hot tub → rest. Guided breathwork sessions and structured recovery protocols. Make recovery systematic, not ad hoc." },
   launchEquipment: {
@@ -179,26 +179,26 @@ export const SOCIAL = {
     { title: "Yoga & movement studio", body: "Practice mobility and mind-body work away from the main training floor.", availability: "phase-2", details: { audience: "All levels", access: "Eligible class or recovery plan", booking: "Classes require booking", programs: ["Recovery & Mobility"], technical: "Dedicated studio space for yoga, mobility and complementary movement." } },
     { title: "Events & workshops", body: "Learn new skills and connect through clinics, seminars, and gatherings.", availability: "planned", details: { audience: "Members, teams and the local community", access: "Varies by event", booking: "Event registration required", programs: ["Events", "Workshops"], technical: "Flexible gathering areas support education and community programming." } },
     { title: "Outdoor integration", body: "Move, rest, and socialise across shaded landscaped areas.", availability: "at-launch", details: { audience: "All visitors", access: "Included with site access", booking: "No booking required", programs: ["All BaseCamp experiences"], technical: "Landscape links indoor, semi-covered and outdoor public spaces." } },
-    { title: "Extended stays", body: "Settle into a complete training day instead of leaving immediately after a session.", availability: "at-launch", details: { audience: "Camp guests and long-stay visitors", access: "Included with eligible visit access", booking: "Camp stays require advance booking", programs: ["Training Camps", "Visitor Experiences"], technical: "Long-dwell spaces support repeat sessions, recovery and community time." } },
+    { title: "Extended stays", body: "Phase 2 concept for camp guests and longer visits; exact access and inclusions remain TBC.", availability: "phase-2", details: { audience: "Camp guests and long-stay visitors", access: "Phase 2 · access to be confirmed", booking: "Inquiry only until dates and stays are confirmed", programs: ["Training Camps", "Visitor Experiences"], technical: "Long-dwell spaces are part of the Phase 2 plan." } },
   ] satisfies FacilityItem[],
 };
 
 export const FUEL = {
   eyebrow: "Fuel",
-  title: "Performance food culture, not detox food culture.",
-  line: "Filipino food isn't just delicious: it's performance fuel.",
+  title: "Filipino food for a full training day.",
+  line: "A planned café menu built around familiar dishes, practical portions and clear ingredients.",
   label: "Planned café menu concepts",
   columns: [
-    { title: "Performance Filipino cuisine", items: ["Adobo with lean protein and anti-inflammatory spices", "Sinigang with nutrient-dense vegetables"] },
-    { title: "Native crops for athletes", items: ["Ube as a pre-workout carb", "Malunggay as a superfood green", "Calamansi as a natural electrolyte"] },
+    { title: "Filipino staples", items: ["Adobo with a choice of protein", "Sinigang with seasonal vegetables"] },
+    { title: "Local ingredients", items: ["Ube-based snacks", "Malunggay greens", "Calamansi drinks"] },
     { title: "Bicolano dishes", items: ["Laing with minimal oil", "Coconut-based dishes", "Chilli peppers"] },
   ],
-  chips: ["Natural electrolytes", "Fermented foods (burong mustasa)", "Protein desserts (ube protein smoothies, halo-halo reimagined)", "Hydration & salt bars"],
+  chips: ["Hydration choices", "Fermented foods (burong mustasa)", "Protein-forward snacks", "Ingredient and allergen information"],
 };
 
 export const SIGNATURE = {
   eyebrow: "Signature spaces",
-  title: "Make it impossible to post a boring photo.",
+  title: "Spaces designed with a point of view.",
   items: [
     { title: "HYROX-style feature walls" },
     { title: "Finish gates", body: "LED time and name displays" },
@@ -211,20 +211,20 @@ export const SIGNATURE = {
   ].map((i) => ({ ...i, availability: "planned" as const })) satisfies FacilityItem[],
   av: {
     title: "Audio-visual",
-    body: "Large-format displays, programmable LEDs, and stadium-quality audio.",
-    quote: "Design the sound, light, and atmosphere to feel like a stadium, not a gym.",
+    body: "Planned large-format displays, programmable LEDs and zoned audio.",
+    quote: "The design target is a clear event atmosphere without overstating what is installed today.",
   },
 };
 
 export const ALL_WEATHER = {
   eyebrow: "All-weather",
-  title: "All-weather by design.",
+  title: "Planned for tropical conditions.",
   items: [
-    { title: "Outdoor and semi-covered zones", body: "For all weather conditions" },
-    { title: "Shade-first design", body: "Deep overhangs and planting" },
-    { title: "Night training capability", body: "Task lighting for training zones and ambient lighting for paths and social areas" },
-    { title: "Drinking stations", body: "Throughout" },
-    { title: "First aid", body: "Multiple first aid stations" },
+    { title: "Outdoor and semi-covered zones", body: "Options for sun and ordinary rain; severe-weather closures still apply" },
+    { title: "Shade-first design", body: "Planned deep overhangs and planting" },
+    { title: "Night training capability", body: "Planned task lighting for training zones and ambient lighting for paths" },
+    { title: "Drinking stations", body: "Locations to be confirmed before opening" },
+    { title: "First aid", body: "Locations and operating plan to be confirmed before opening" },
   ] satisfies FacilityItem[],
 };
 
@@ -269,8 +269,8 @@ export const RECOVERY_HERO: FacilityHero = {
 
 export const LIFESTYLE_HERO: FacilityHero = {
   eyebrow: "",
-  title: "Spaces to stay longer.",
-  intro: "The social lounge, a performance food culture and signature spaces that make it impossible to post a boring photo.",
+  title: "Social spaces, phased in.",
+  intro: "Lobby and changing spaces are planned for launch; the café and work area are planned, and extended-stay programming is Phase 2.",
   image: "/images/facilities/1st floor- cafeteria-v2.webp",
   imageAlt: "Architectural render of the BaseCamp cafeteria and social space",
 };
@@ -282,26 +282,26 @@ export const FACILITIES_CTA = { eyebrow: "Come and see", title: "Experience the 
 
 /* ---------- Interior rooms: the only spaces shown on /facilities (1st floor = the v2 renders, 2nd floor = recovery level) ---------- */
 /** `availability` marks a room that is not part of the launch build (shown as "Planned" / "Phase 2" on its render).
- *  `specs`: optional short measured facts (sizes, counts, temperatures), shown as a spec line on the showcase only when
- *  present. Fill it only with numbers the owner has confirmed; leave it out rather than estimate. */
+ *  `specs`: optional short measured facts or approved design-target counts. Planned numbers must say "Planned" in the
+ *  line; do not present a design target as installed equipment. Leave an unknown number out rather than estimate. */
 export type Room = { title: string; body: string; image: string; imageAlt: string; availability?: Availability; specs?: string[] };
 const f1 = (name: string) => `/images/facilities/1st floor- ${name}-v2.webp`;
 const f2 = (name: string) => `/images/facilities/2F ${name}.webp`;
 
 export const ROOMS = {
-  crossfit: { title: "CrossFit-style area", body: "Rigs, platforms, open floor.", image: f1("crossfit area"), imageAlt: "Render of the BaseCamp CrossFit-style training area" },
-  gym: { title: "Fitness gym", body: "Strength and cardio, open access.", image: f1("gym area"), imageAlt: "Render of the BaseCamp fitness gym" },
+  crossfit: { title: "CrossFit-style area", body: "Rigs, platforms, open floor.", specs: ["Planned: 4 sleds", "25 m sled track", "20 wall balls"], image: f1("crossfit area"), imageAlt: "Render of the BaseCamp CrossFit-style training area" },
+  gym: { title: "Fitness gym", body: "Strength and cardio, open access.", specs: ["Planned: 4 racks", "12 barbells", "22 cardio machines"], image: f1("gym area"), imageAlt: "Render of the BaseCamp fitness gym" },
   yoga: { title: "Yoga studio", body: "Stretch, breathe, reset.", image: f1("yoga"), imageAlt: "Render of the BaseCamp yoga and movement studio", availability: "phase-2" },
-  lobby: { title: "Lobby", body: "Check in and meet up.", image: f1("lobby"), imageAlt: "Render of the BaseCamp lobby and reception" },
-  cafe: { title: "Café", body: "Refuel after training.", image: f1("cafeteria"), imageAlt: "Render of the BaseCamp cafeteria" },
-  work: { title: "Work area", body: "Laptop time between sessions.", image: f1("office area"), imageAlt: "Render of the BaseCamp work area" },
-  lockersW: { title: "Women's lockers", body: "Store, change, go.", image: f1("women's locker room"), imageAlt: "Render of the women's locker room" },
-  lockersM: { title: "Men's lockers", body: "Store, change, go.", image: f1("men's locker room"), imageAlt: "Render of the men's locker room" },
-  showers: { title: "Showers", body: "Rinse off and reset.", image: f1("men's shower room"), imageAlt: "Render of the shower room" },
-  plunge: { title: "Plunge pools", body: "Hot and cold, side by side.", image: f2("Plunge"), imageAlt: "Render of the hot and cold plunge pools", availability: "planned" },
+  lobby: { title: "Lobby", body: "Check in and meet up.", image: f1("lobby"), imageAlt: "Render of the BaseCamp lobby and reception", availability: "at-launch" },
+  cafe: { title: "Café", body: "A planned food-and-drink space; operator and opening date TBC.", image: f1("cafeteria"), imageAlt: "Render of the BaseCamp cafeteria", availability: "planned" },
+  work: { title: "Work area", body: "A planned work area; access details TBC.", image: f1("office area"), imageAlt: "Render of the BaseCamp work area", availability: "planned" },
+  lockersW: { title: "Women's lockers", body: "Store, change, go.", image: f1("women's locker room"), imageAlt: "Render of the women's locker room", availability: "at-launch" },
+  lockersM: { title: "Men's lockers", body: "Store, change, go.", image: f1("men's locker room"), imageAlt: "Render of the men's locker room", availability: "at-launch" },
+  showers: { title: "Showers", body: "Rinse off and reset.", image: f1("men's shower room"), imageAlt: "Render of the shower room", availability: "at-launch" },
+  plunge: { title: "Plunge pools", body: "Hot and cold, side by side.", specs: ["Planned fit-out", "Launch ice bath: 4–6 people"], image: f2("Plunge"), imageAlt: "Render of the hot and cold plunge pools", availability: "planned" },
   hyperbaric: { title: "Hyperbaric chamber", body: "Oxygen therapy, screened first.", image: f2("New Hyperbaric"), imageAlt: "Render of the hyperbaric chamber room", availability: "planned" },
   therapy: { title: "Therapy rooms", body: "Massage and bodywork.", image: f2("Therapy"), imageAlt: "Render of a treatment room", availability: "planned" },
-  recoveryLounge: { title: "Recovery lounge", body: "Rest between sessions.", image: f2("New Lobby"), imageAlt: "Render of the recovery-level lounge" },
+  recoveryLounge: { title: "Recovery lounge", body: "Rest between sessions.", specs: ["Dedicated second-floor level"], image: f2("New Lobby"), imageAlt: "Render of the recovery-level lounge" },
   recoveryShowers: { title: "Recovery showers", body: "Right on the recovery level.", image: f2("Shower"), imageAlt: "Render of the recovery-level showers" },
 } satisfies Record<string, Room>;
 

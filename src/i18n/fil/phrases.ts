@@ -31,14 +31,14 @@ export const FIL_PHRASES: Readonly<Record<string, string>> = {
   "A new integrated": "Isang bagong integrated",
   "sports, fitness": "sports, fitness at wellness",
   "& wellness destination": "destination sa Pilipinas",
-  "Basecamp CamSur represents a bold new category in sports tourism: an integrated destination where elite performance training, evidence-based recovery, and authentic lifestyle converge to create transformative experiences.":
-    "Bagong klase ng sports tourism ang Basecamp CamSur: isang integrated destination kung saan nagsasama ang elite performance training, recovery na batay sa siyensya, at tunay na lifestyle para sa mga karanasang talagang nagpapabago.",
-  "Purpose-built performance training zones combining CrossFit, functional fitness, and endurance programming in a world-class outdoor environment.":
-    "Mga training zone na ginawa para sa performance: CrossFit, functional fitness at endurance programming sa world-class na outdoor na kapaligiran.",
+  "BaseCamp CamSur is a planned sports-tourism destination bringing structured training, planned recovery spaces, outdoor activity, and community together in CamSur.":
+    "Ang BaseCamp CamSur ay isang nakaplanong sports-tourism destination na pinagsasama ang istrukturadong training, nakaplanong recovery spaces, outdoor activity, at komunidad sa CamSur.",
+  "Purpose-built performance zones for CrossFit-style training, functional fitness, and endurance work in an outdoor setting.":
+    "Mga performance zone na sadyang idinisenyo para sa CrossFit-style training, functional fitness, at endurance work sa outdoor na setting.",
   "Recovery that starts with an ice bath and sauna at launch, with contrast therapy, plunge pools and a full wellness level planned.":
     "Recovery na nagsisimula sa ice bath at sauna sa pagbubukas, at nakaplano ang contrast therapy, plunge pools at buong wellness level.",
-  "A thriving community ecosystem where athletes connect, grow, and belong. Designed for long stays and lasting impact.":
-    "Isang masiglang komunidad kung saan nagkakakilala, lumalago at may kinabibilangan ang mga atleta. Ginawa para sa mahabang pananatili at pangmatagalang resulta.",
+  "Community spaces are planned for launch; longer-stay programmes are a Phase 2 concept with details TBC.":
+    "Nakaplano sa launch ang mga community space; Phase 2 concept ang longer-stay programmes at TBC pa ang detalye.",
   "Explore all classes": "Tingnan lahat ng klase",
   // components/home/AudienceMenu ("Start here" is in phrases/classes.ts)
   "Who are you?": "Sino ka?",

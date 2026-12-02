@@ -14,6 +14,8 @@ export type SectionId = "programs" | "facilities" | "membership" | "schedule" | 
 /** One public page. `label` is the page name (breadcrumbs, cards, footer); `tabLabel` overrides it in section tabs. */
 export type SitePage = {
   href: string;
+  /** Optional parent page for deeper breadcrumb trails (for example Visit › Guides › Manila). */
+  parentHref?: string;
   label: string;
   tabLabel?: string;
   /** One line (≤ ~14 words) used on cards, related links and the footer. */
@@ -84,7 +86,7 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
     href: "/classes",
     overview: page({
       href: "/classes", label: "Classes", tabLabel: "Overview",
-      summary: "Coach-led classes for strength, fitness, endurance, and recovery.",
+      summary: "Planned classes for strength, fitness and endurance; final formats, coaches and times are TBC.",
       image: "/images/programs/program-functional.webp", imageAlt: "Athlete training inside a modern functional fitness space", adminTab: "programmes",
     }),
     // Class sub-pages are the station classes (/classes/styles/*); Coaching, Corporate and the programme detail pages were removed.
@@ -109,7 +111,7 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
       }),
       page({
         href: "/facilities/recovery", label: "Recovery",
-        summary: "Sauna and ice bath at launch; plunge pools, hyperbaric and therapy rooms planned.",
+        summary: "Sauna and ice bath at launch; other recovery rooms and therapy spaces planned.",
         image: "/images/facilities/2F Plunge.webp", imageAlt: "Render of the BaseCamp plunge pools", adminTab: "recovery",
       }),
       page({
@@ -141,7 +143,7 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
     pages: [
       page({
         href: "/membership/founding", label: "Founding members", tabLabel: "Founding",
-        summary: "30% off for your first six months or a locked lifetime rate, plus founding perks.",
+        summary: "30% off the Athlete rate for your first six paid months, plus founding perks.",
         image: "/images/membership/generated/founding-members-community.webp", imageAlt: "Founding gym members gathering together after their first workout", adminTab: "pricing",
       }),
       page({
@@ -235,6 +237,26 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
         image: "/images/schedule/generated/timetable-class-briefing.webp", imageAlt: "Coach briefing gym members beside a weekly session board", adminTab: "settings",
       }),
       page({
+        href: "/visit/guides", label: "Hybrid-race guides", tabLabel: "Guides",
+        summary: "Independent preparation and travel checklists for Manila, Singapore, and Jakarta.",
+        image: "/images/programs/generated/endurance.webp", imageAlt: "Athlete running during a hybrid training session", adminTab: "programmes",
+      }),
+      page({
+        href: "/visit/guides/manila", parentHref: "/visit/guides", label: "Manila hybrid-race guide", tabLabel: "Manila guide",
+        summary: "Training, race-week packing, and city-travel checks for a Manila race.",
+        image: "/images/programs/generated/functional-training.webp", imageAlt: "Athlete driving a weighted sled during hybrid training", adminTab: "programmes",
+      }),
+      page({
+        href: "/visit/guides/singapore", parentHref: "/visit/guides", label: "Singapore hybrid-race guide", tabLabel: "Singapore guide",
+        summary: "Heat-aware preparation, documents, and travel checks for a Singapore race.",
+        image: "/images/programs/generated/endurance.webp", imageAlt: "Athlete running during a coached endurance session", adminTab: "programmes",
+      }),
+      page({
+        href: "/visit/guides/jakarta", parentHref: "/visit/guides", label: "Jakarta hybrid-race guide", tabLabel: "Jakarta guide",
+        summary: "Warm-weather preparation and travel checks for a Jakarta race.",
+        image: "/images/programs/generated/strength-conditioning.webp", imageAlt: "Athlete lifting during strength and conditioning", adminTab: "programmes",
+      }),
+      page({
         href: "/visit/groups", label: "Groups & teams", tabLabel: "Groups",
         summary: "School teams, gyms, companies and offices: send one group request.",
         image: "/images/visit/generated/basecamp-camp-group.webp", imageAlt: "BaseCamp camp guests relaxing with their coach between training blocks", adminTab: "pricing",
@@ -252,6 +274,7 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
       highlights: [
         { href: "/visit/camps", label: "Camps & trips" },
         { href: "/visit/first-visit", label: "Your first visit" },
+        { href: "/visit/guides", label: "Hybrid-race guides" },
         { href: "/visit/groups", label: "Groups & teams" },
         { href: "/visit/why-camsur", label: "Why CamSur" },
       ],
@@ -351,7 +374,10 @@ export function getBreadcrumbs(path: string, programmes: readonly ProgrammeRef[]
   const match = findPage(path, programmes);
   if (match) {
     const sectionCrumb = { href: match.section.href, label: match.section.label };
-    return match.isOverview ? [sectionCrumb] : [sectionCrumb, { href: match.page.href, label: match.page.label }];
+    const parent = match.page.parentHref ? match.section.pages.find((page) => page.href === match.page.parentHref) : null;
+    return match.isOverview
+      ? [sectionCrumb]
+      : [sectionCrumb, ...(parent ? [{ href: parent.href, label: parent.label }] : []), { href: match.page.href, label: match.page.label }];
   }
   const p = normalisePath(path);
   return p === CONTACT_PAGE.href ? [{ href: CONTACT_PAGE.href, label: CONTACT_PAGE.label }] : [];

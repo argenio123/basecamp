@@ -35,7 +35,7 @@ export const GETTING_THERE = {
     { title: "Flights to Naga or Legazpi", body: "Airlines fly to both airports." },
     { title: "Car rental", body: "Car rental services.", transfer: true },
     { title: "Van transfers", body: "Van transfer operators.", transfer: true },
-    { title: "Villa Del Rey shuttle", body: "Shuttle coordination: details to be announced.", ownerPending: true, transfer: true },
+    { title: "Partner shuttle", body: "Shuttle provider and booking details to be announced.", ownerPending: true, transfer: true },
   ] satisfies VisitItem[] as VisitItem[],
 };
 
@@ -84,18 +84,18 @@ export const WHY_CONTRAST = {
 // ---------- /visit/camps ----------
 export const CAMPS_META = {
   title: "Camps & Trips",
-  description: "Weekend camps, week-long training trips, and CamSur field trips at BaseCamp CamSur.",
+  description: "Phase 2 camp concepts and group-trip inquiries at BaseCamp CamSur. Dates, facilitators, providers and final inclusions are TBC.",
 };
 
 export const CAMPS_HERO = {
   title: "Train hard. Stay longer.",
-  intro: "Train, recover, and stay together.",
+  intro: "Phase 2 camp concepts for groups. Inquiry only; dates, facilitators, providers and final inclusions are TBC.",
   image: "/images/visit/generated/camps-and-trips-arrival.webp",
   imageAlt: "Training camp guests arriving with travel bags and meeting their coach",
 };
 
 export const CAMPS_GLANCE = {
-  summary: "Weekend camps.\nWeek-long trips.\nCamSur field trips.",
+  summary: "Phase 2 concepts.\nInquiry only.\nDetails TBC.",
 };
 
 /** Why camp at BaseCamp (phase 2, inquiry only): the class-page step layout, one photo per benefit. */
@@ -104,19 +104,19 @@ export const CAMPS = {
   title: "More than a training trip.",
   caption: "BaseCamp camps & trips · Phase 2 inquiry",
   benefits: [
-    { title: "Coached from day one", body: "Every training block is planned and led by a BaseCamp coach.", image: "/images/visit/generated/basecamp-camp-group.webp" },
-    { title: "Recovery on site", body: "Sauna, ice bath, massage, and physio between sessions.", image: "/images/facilities/2F Plunge.webp" },
+    { title: "Programme confirmed first", body: "Training format, facilitator, dates and final inclusions are confirmed before a booking is accepted.", image: "/images/visit/generated/basecamp-camp-group.webp" },
+    { title: "Recovery access by package", body: "Launch sauna or ice-bath access may be included; any other therapies and providers remain TBC.", image: "/images/facilities/2F Plunge.webp" },
     { title: "CamSur on your doorstep", body: "Trails, mountains, and fresh water close to camp.", image: "/images/visit/generated/why-camsur-lake-training.webp" },
     { title: "Train as one crew", body: "Train, eat, and stay together with your group.", image: "/images/membership/generated/founding-members-community.webp" },
   ],
   flowEyebrow: "The camp experience",
   flowTitle: "Train. Explore. Recover.",
-  flowNote: "Every camp follows the same rhythm, from the day you arrive to your last recovery session.",
+  flowNote: "Illustrative Phase 2 flow only. The final itinerary and facilitator are confirmed for each inquiry.",
   flow: [
-    { value: "Arrive", label: "Meet your coach and settle in." },
-    { value: "Train", label: "Coached sessions at BaseCamp." },
+    { value: "Arrive", label: "Meet the confirmed camp contact and settle in." },
+    { value: "Train", label: "Follow the confirmed group session plan." },
     { value: "Explore", label: "Run trails and swim fresh water." },
-    { value: "Recover", label: "Unwind with heat, ice, and therapy." },
+    { value: "Recover", label: "Use the recovery access confirmed in your package." },
   ],
 };
 
@@ -130,8 +130,8 @@ export const CAMPS_WHO = {
   title: "Who camps are for.",
   intro: "For athletes who travel and teams who train together.",
   items: [
-    { title: "Traveling athletes", body: "Fly in, train with a BaseCamp coach, and stay for a weekend or five days." },
-    { title: "Race-focused athletes", body: "HYROX-style clinics, technique workshops, and testing days." },
+    { title: "Traveling athletes", body: "Register interest in a Phase 2 weekend or five-day concept; dates and facilitator are TBC." },
+    { title: "Race-focused athletes", body: "Ask about HYROX-style clinic or technique-workshop concepts; final format is TBC." },
     { title: "Local athletes", body: "Training-only weekend camps for athletes who do not need a room." },
     { title: "Teams and clubs", body: "Train, eat, and stay together with your group." },
   ] satisfies VisitItem[],
@@ -142,7 +142,7 @@ export const CAMPS_WHO = {
 export const CAMPS_COMPARE = {
   eyebrow: "Compare",
   title: "Side by side.",
-  intro: "Every package in one table. Prices are proposed rates until they are confirmed.",
+  intro: "Every approved package price in one table. Dates and availability are confirmed by the team.",
   caption: "Camp packages compared",
   length: "Length",
   price: "Price",
@@ -152,12 +152,11 @@ export const CAMPS_COMPARE = {
   notListed: "Not listed",
 };
 
-/** What every package shares. The list itself is built on the page from CAMPS.benefits[0] (coach-led) only: every
- *  package's features include coaching, while recovery, outings and stays differ by package (owner to confirm). */
+/** Kept for data compatibility; the page labels every package directly as a Phase 2 inquiry. */
 export const CAMPS_INCLUDED = {
   eyebrow: "Every package",
-  title: "Coach-led, whichever you choose.",
-  intro: "What else each package includes is listed in its card and in the table above.",
+  title: "Confirmed before booking.",
+  intro: "Dates, facilitator, providers and final inclusions are supplied in the response to each inquiry.",
 };
 
 // ---------- /visit/getting-here ----------
@@ -206,7 +205,7 @@ export const TRIP_COST = {
   itemLabel: "Cost",
   detailLabel: "What it covers",
   priceLabel: "Price",
-  note: "Training shows the lowest drop-in and day-pass rate; camps show the lowest camp package rate. Both are proposed rates. The other costs are confirmed before opening.",
+  note: "Training shows the lowest published drop-in or day-pass rate; camps show the lowest published camp-package rate. The other travel costs are confirmed before opening.",
   pricesLink: "See drop-in and day-pass prices",
   campsLink: "See camp packages",
   rows: [

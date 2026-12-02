@@ -6,7 +6,7 @@
 import type { Locale } from "../config";
 
 const en = {
-  proposedRate: "Proposed rate",
+  proposedRate: "Published rate",
   join: "Join {name}",
   buyOnline: "Buy online",
   payDeposit: "Pay deposit online",
@@ -20,7 +20,7 @@ const en = {
 export type MembershipUi = typeof en;
 
 const fil: MembershipUi = {
-  proposedRate: "Proposed na rate",
+  proposedRate: "Published na rate",
   join: "Sumali sa {name}",
   buyOnline: "Bilhin online",
   payDeposit: "Magbayad ng deposit online",

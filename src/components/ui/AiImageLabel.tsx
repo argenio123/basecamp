@@ -1,8 +1,8 @@
 /**
  * Honest labelling for pictures that aren't photographs. BaseCamp hasn't opened yet, so:
  * - "ai": AI-generated pictures of people and scenes are illustrations, not real members, staff or events. Anything
- *   under a `/generated/` folder, plus the class-page step photos (`/images/programs/steps/`, generated to the
- *   brand-book photography brief).
+ *   under a `/generated/` folder, plus the class-page step and station sets (`/images/programs/steps/` and
+ *   `/images/programs/stations/`) whose real-photo provenance has not been verified.
  * - "render": every file in `/images/facilities/` is an architectural render of the building under construction
  *   (interiors "1st floor- …" / "2F …", the floor-plan "top view", and the exterior, aerial, front, detail and
  *   landscape views). Real site photos, once there are any, go in `/images/facilities/photos/` and stay unlabelled.

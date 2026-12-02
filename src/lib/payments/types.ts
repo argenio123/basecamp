@@ -21,7 +21,7 @@ export type Payment = {
   /** Promo discount, in centavos, and the code used. */
   discount?: number;
   promoCode?: string;
-  /** "founding" when paid at the founding-member rate (the member keeps that rate on renewals). */
+  /** "founding" when paid at the founding-member rate; at most six paid membership months may carry it. */
   offer?: "founding";
   currency: "PHP";
   /** True when the item has a price range and only its starting price was charged (balance confirmed by staff). */

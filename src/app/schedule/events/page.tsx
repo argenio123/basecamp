@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DetailTemplate } from "@/components/nav/PageTemplates";
-import { RecurringRow } from "@/components/schedule/EventCards";
+import { EventRow, RecurringRow } from "@/components/schedule/EventCards";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
 import { getSiteContent } from "@/content/get";
@@ -42,6 +42,18 @@ export default async function ScheduleEventsPage() {
               <p className="sd-ev-note"><i aria-hidden="true" />{t("Live leaderboards coming soon")}</p>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className="section sd-ev sd-ev-dark" id="events" aria-labelledby="events-title">
+        <div className="shell">
+          <div className="sd-tt-head" data-reveal>
+            <div><p className="sd-tt-eyebrow">{t("Event calendar")}</p><h2 id="events-title">{t("The first programme, published honestly.")}</h2></div>
+            <p>{t("These formats are approved for the launch programme. Every date remains clearly marked to be announced until the opening calendar is signed off.")}</p>
+          </div>
+          <ul className="sd-ev-rows" data-reveal="stagger">
+            {s.events.map((event, index) => <EventRow event={event} index={index} key={event.id} />)}
+          </ul>
         </div>
       </section>
 

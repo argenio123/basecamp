@@ -31,7 +31,7 @@ export const GETTING_THERE: Localized<typeof EN.GETTING_THERE> = {
     { title: "Flights papuntang Naga o Legazpi", body: "May mga airline na lumilipad sa parehong airport." },
     { title: "Car rental", body: "Mga serbisyo ng car rental." },
     { title: "Van transfers", body: "Mga operator ng van transfer." },
-    { title: "Villa Del Rey shuttle", body: "Koordinasyon ng shuttle: iaanunsyo pa ang detalye.", ownerPending: true },
+    { title: "Partner shuttle", body: "Iaanunsyo pa ang provider at detalye ng booking.", ownerPending: true },
   ] satisfies VisitItem[] as VisitItem[],
 };
 
@@ -78,18 +78,18 @@ export const WHY_CONTRAST: Localized<typeof EN.WHY_CONTRAST> = {
 // ---------- /visit/camps ----------
 export const CAMPS_META: Localized<typeof EN.CAMPS_META> = {
   title: "Camps at Trips",
-  description: "Weekend camps, isang linggong training trips, at CamSur field trips sa BaseCamp CamSur.",
+  description: "Mga Phase 2 camp concept at group-trip inquiry sa BaseCamp CamSur. TBC pa ang petsa, facilitator, provider at final inclusions.",
 };
 
 export const CAMPS_HERO: Localized<typeof EN.CAMPS_HERO> = {
   title: "Mag-train nang todo. Magtagal pa.",
-  intro: "Mag-train, mag-recover, at manatili nang magkakasama.",
+  intro: "Mga Phase 2 camp concept para sa grupo. Inquiry lang; TBC pa ang petsa, facilitator, provider at final inclusions.",
   image: "/images/visit/generated/camps-and-trips-arrival.webp",
   imageAlt: "Mga guest ng training camp na dumarating dala ang kanilang travel bags at sinasalubong ang kanilang coach",
 };
 
 export const CAMPS_GLANCE: Localized<typeof EN.CAMPS_GLANCE> = {
-  summary: "Weekend camps.\nIsang linggong trips.\nCamSur field trips.",
+  summary: "Phase 2 concepts.\nInquiry lang.\nTBC pa ang detalye.",
 };
 
 export const CAMPS: Localized<typeof EN.CAMPS> = {
@@ -97,19 +97,19 @@ export const CAMPS: Localized<typeof EN.CAMPS> = {
   title: "Higit pa sa training trip.",
   caption: "BaseCamp camps at trips · Phase 2 inquiry",
   benefits: [
-    { title: "May coach mula unang araw", body: "Bawat training block ay pinaplano at pinangungunahan ng isang BaseCamp coach.", image: "/images/visit/generated/basecamp-camp-group.webp" },
-    { title: "Recovery sa mismong lugar", body: "Sauna, ice bath, masahe, at physio sa pagitan ng mga session.", image: "/images/facilities/2F Plunge.webp" },
+    { title: "Kumpirmado muna ang programme", body: "Kukumpirmahin ang training format, facilitator, petsa at final inclusions bago tanggapin ang booking.", image: "/images/visit/generated/basecamp-camp-group.webp" },
+    { title: "Recovery access ayon sa package", body: "Maaaring isama ang launch sauna o ice-bath access; TBC pa ang iba pang therapy at provider.", image: "/images/facilities/2F Plunge.webp" },
     { title: "CamSur sa harap mo mismo", body: "Mga trail, bundok, at sariwang tubig malapit sa camp.", image: "/images/visit/generated/why-camsur-lake-training.webp" },
     { title: "Mag-train bilang iisang crew", body: "Mag-train, kumain, at manatili kasama ang grupo mo.", image: "/images/membership/generated/founding-members-community.webp" },
   ],
   flowEyebrow: "Ang camp experience",
   flowTitle: "Train. Explore. Recover.",
-  flowNote: "Pareho ang rhythm ng bawat camp, mula sa araw ng pagdating mo hanggang sa huli mong recovery session.",
+  flowNote: "Illustrative Phase 2 flow lang. Kukumpirmahin ang final itinerary at facilitator para sa bawat inquiry.",
   flow: [
-    { value: "Dumating", label: "Kilalanin ang coach mo at mag-settle in." },
-    { value: "Mag-train", label: "Mga coached session sa BaseCamp." },
+    { value: "Dumating", label: "Kilalanin ang kumpirmadong camp contact at mag-settle in." },
+    { value: "Mag-train", label: "Sundin ang kumpirmadong group session plan." },
     { value: "Mag-explore", label: "Tumakbo sa trails at lumangoy sa sariwang tubig." },
-    { value: "Mag-recover", label: "Mag-relax sa init, yelo, at therapy." },
+    { value: "Mag-recover", label: "Gamitin ang recovery access na nakumpirma sa package mo." },
   ],
 };
 
@@ -120,8 +120,8 @@ export const CAMPS_WHO: Localized<typeof EN.CAMPS_WHO> = {
   title: "Para kanino ang camps.",
   intro: "Para sa mga atletang bumibiyahe at mga team na sabay na nagte-train.",
   items: [
-    { title: "Mga bumibiyaheng atleta", body: "Lumipad papunta rito, mag-train kasama ang BaseCamp coach, at manatili nang isang weekend o limang araw." },
-    { title: "Mga atletang nakatutok sa race", body: "HYROX-style clinics, technique workshops, at testing days." },
+    { title: "Mga bumibiyaheng atleta", body: "Mag-register ng interes sa Phase 2 weekend o five-day concept; TBC pa ang petsa at facilitator." },
+    { title: "Mga atletang nakatutok sa race", body: "Magtanong tungkol sa HYROX-style clinic o technique-workshop concept; TBC pa ang final format." },
     { title: "Mga lokal na atleta", body: "Training-only na weekend camp para sa mga atletang hindi na kailangan ng kuwarto." },
     { title: "Mga team at club", body: "Mag-train, kumain, at manatili kasama ang grupo mo." },
   ] satisfies VisitItem[],
@@ -131,7 +131,7 @@ export const CAMPS_WHO: Localized<typeof EN.CAMPS_WHO> = {
 export const CAMPS_COMPARE: Localized<typeof EN.CAMPS_COMPARE> = {
   eyebrow: "Ikumpara",
   title: "Magkakatabi.",
-  intro: "Lahat ng package sa iisang table. Proposed rates ang mga presyo hangga't hindi pa kumpirmado.",
+  intro: "Lahat ng aprubadong presyo ng package sa iisang table. Kukumpirmahin ng team ang mga petsa at availability.",
   caption: "Paghahambing ng mga camp package",
   length: "Haba",
   price: "Presyo",
@@ -143,8 +143,8 @@ export const CAMPS_COMPARE: Localized<typeof EN.CAMPS_COMPARE> = {
 
 export const CAMPS_INCLUDED: Localized<typeof EN.CAMPS_INCLUDED> = {
   eyebrow: "Bawat package",
-  title: "May coach, anuman ang piliin mo.",
-  intro: "Nakalista sa card nito at sa table sa itaas kung ano pa ang kasama sa bawat package.",
+  title: "Kukumpirmahin bago mag-book.",
+  intro: "Ibibigay sa sagot sa bawat inquiry ang petsa, facilitator, provider at final inclusions.",
 };
 
 // ---------- /visit/getting-here ----------
@@ -189,7 +189,7 @@ export const TRIP_COST: Localized<typeof EN.TRIP_COST> = {
   itemLabel: "Gastos",
   detailLabel: "Saklaw nito",
   priceLabel: "Presyo",
-  note: "Sa training, ang pinakamababang rate ng drop-in at day pass ang nakalagay; sa camps, ang pinakamababang rate ng camp package. Parehong proposed rate ang mga ito. Kukumpirmahin bago magbukas ang iba pang gastos.",
+  note: "Sa training, ang pinakamababang published na drop-in o day-pass rate ang nakalagay; sa camps, ang pinakamababang published na camp-package rate. Kukumpirmahin bago magbukas ang iba pang gastos sa biyahe.",
   pricesLink: "Tingnan ang presyo ng drop-in at day pass",
   campsLink: "Tingnan ang mga camp package",
   rows: [

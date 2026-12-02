@@ -83,7 +83,7 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
 
       <section className="section pr-dev-gains" aria-labelledby="pr-dev-gains-title">
         <div className="shell">
-          <p className="pr-dev-label pr-dev-gains-label" id="pr-dev-gains-title" data-reveal>{t("What you gain")}</p>
+          <p className="pr-dev-label pr-dev-gains-label" id="pr-dev-gains-title" data-reveal>{t("Session focus")}</p>
           <GainList gains={style.outcomes.map((title, i) => ({ title, detail: detail?.gains[i] }))} />
         </div>
       </section>
@@ -93,7 +93,7 @@ export default async function WorkoutStylePage({ params }: { params: Promise<Par
           <div className="pr-dev-ask-grid">
             <div data-reveal><p className="pr-dev-label pr-dev-label-light">{t("Ready for station {station}?", { station })}</p><h2 id="pr-dev-ask-title">{t("Ask about {title}", { title: style.title })}</h2></div>
             <div data-reveal data-reveal-delay="short">
-              <p>{t("Tell us your level and when you want to train. The coaching team confirms times and places before opening, and early members get first access to every station class.")}</p>
+              <p>{t("Tell us your level and when you want to train. The team will confirm the class format, facilitator, time and place before booking opens.")}</p>
               <div className="pr-dev-ask-actions">
                 <Link className="button pr-dev-button" href={requestHref}>{t("Request this class")}</Link>
                 <Link className="pr-dev-link pr-dev-link-light" href={localHref(`/contact?program=${style.slug}#inquiry`)}>{t("Send us a message")}</Link>

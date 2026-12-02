@@ -22,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const HIGHLIGHT_DETAILS: Record<string, { summary: string; image: string; imageAlt: string }> = {
   "/visit/camps": { summary: "Training camps, travel packages, and group trips for traveling athletes.", image: "/images/visit/generated/camps-and-trips-arrival.webp", imageAlt: "Training camp guests arriving with travel bags and meeting their coach" },
   "/visit/first-visit": { summary: "What a first visit looks like, from booking to recovery, and what to bring.", image: "/images/schedule/generated/timetable-class-briefing.webp", imageAlt: "Coach briefing gym members beside a weekly session board and wall clock" },
+  "/visit/guides": { summary: "Independent hybrid-race preparation and travel checklists for Manila, Singapore, and Jakarta.", image: "/images/programs/generated/endurance.webp", imageAlt: "Athlete running during a hybrid training session" },
   "/visit/groups": { summary: "School teams, gyms, companies and offices: tell us who is coming in one request.", image: "/images/visit/generated/basecamp-camp-group.webp", imageAlt: "BaseCamp camp guests relaxing with their coach between training blocks" },
   "/visit/why-camsur": { summary: "Why athletes choose Camarines Sur: cooler lakes, forest, and room to train.", image: "/images/visit/generated/why-camsur-basecamp-community.webp", imageAlt: "Athletes and visitors gathering inside the BaseCamp CamSur cafeteria and lounge" },
 };
@@ -49,7 +50,7 @@ export default async function VisitPage() {
         fitImages
         eyebrow={t("Plan your visit")}
         title={t("Train & Travel.")}
-        intro={t("Training camps, your first visit, group trips, and why Camarines Sur is built for training.")}
+        intro={t("Training camps, first-visit help, hybrid-race guides, group trips, and why Camarines Sur is built for training.")}
         items={(findPage("/visit", [])?.section.menu?.highlights ?? []).flatMap((h) => {
           const d = HIGHLIGHT_DETAILS[h.href];
           return d ? [{ ...localizeLink(h, getLocale()), summary: t(d.summary), image: d.image, imageAlt: t(d.imageAlt) }] : [];

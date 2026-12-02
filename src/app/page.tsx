@@ -38,7 +38,7 @@ const gretaros = localFont({
 const destinationPillars = [
   {
     title: "TRAIN",
-    description: "Purpose-built performance training zones combining CrossFit, functional fitness, and endurance programming in a world-class outdoor environment.",
+    description: "Purpose-built performance zones for CrossFit-style training, functional fitness, and endurance work in an outdoor setting.",
     href: "/facilities/training",
     image: "/images/facilities/1st floor- crossfit area-v2.webp",
     imagePosition: "center",
@@ -52,7 +52,7 @@ const destinationPillars = [
   },
   {
     title: "THRIVE",
-    description: "A thriving community ecosystem where athletes connect, grow, and belong. Designed for long stays and lasting impact.",
+    description: "Community spaces are planned for launch; longer-stay programmes are a Phase 2 concept with details TBC.",
     href: "/facilities/lifestyle",
     image: "/images/facilities/1st floor- cafeteria-v2.webp",
     imagePosition: "center",
@@ -113,7 +113,7 @@ export default async function Home() {
               {t("sports, fitness")}<br />
               {t("& wellness destination")}
             </h2>
-            <p className="destination-summary" data-home-reveal data-home-reveal-delay="short">{t("Basecamp CamSur represents a bold new category in sports tourism: an integrated destination where elite performance training, evidence-based recovery, and authentic lifestyle converge to create transformative experiences.")}</p>
+            <p className="destination-summary" data-home-reveal data-home-reveal-delay="short">{t("BaseCamp CamSur is a planned sports-tourism destination bringing structured training, planned recovery spaces, outdoor activity, and community together in CamSur.")}</p>
             <DestinationPillars destinations={destinations} titleClassName={gretaros.className} />
           </div>
         </section>

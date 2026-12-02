@@ -12,8 +12,8 @@ import { getUi, localHref, t } from "@/i18n/server";
 const PATH = "/schedule/timetable";
 
 export const metadata: Metadata = {
-  title: "Weekly timetable",
-  description: "The BaseCamp CamSur weekly timetable: sunrise and evening coached classes and Friday Night Lights. Filter by session and request a place.",
+  title: "Sample weekly timetable",
+  description: "A planned sample week for BaseCamp CamSur, not an operating timetable. Exact times, class formats, coaches, capacities and opening date remain TBC.",
   alternates: alternatesFor(PATH),
 };
 
@@ -36,8 +36,8 @@ export default async function TimetablePage() {
   return (
     <DetailTemplate
       path={PATH}
-      hero={<PageHero variant="compact" title={t("Find your rhythm.")} intro={t("Browse the week, filter your session, and request a place in two taps.")} image="/images/schedule/generated/timetable-class-briefing.webp" imageAlt={t("Coach briefing gym members beside a weekly session board and wall clock")} imagePosition="72% center" />}
-      glance={{ summary: t("Pick your day.\nFilter your session.\nRequest your place."), statement: true }}
+      hero={<PageHero variant="compact" title={phase === "live" ? t("Find your rhythm.") : t("Preview a sample week.")} intro={phase === "live" ? t("Browse the week, filter your session, and request a place.") : t("This is a planned sample, not a confirmed operating timetable. Exact times, coaches and capacities remain TBC.")} image="/images/schedule/generated/timetable-class-briefing.webp" imageAlt={t("Coach briefing gym members beside a weekly session board and wall clock")} imagePosition="72% center" />}
+      glance={{ summary: phase === "live" ? t("Pick your day.\nFilter your session.\nRequest your place.") : t("Sample sessions.\nTimes and coaches TBC.\nOpening date TBC."), statement: true }}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}
     >
       <section className="section sd-band sd-tt" id="timetable">

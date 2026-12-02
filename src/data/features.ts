@@ -16,7 +16,7 @@ export type SectionFeature = {
 export const SECTION_FEATURES: Record<SectionKey, SectionFeature> = {
   home: { marquee: "Find your rhythm", ghost: "BASECAMP", quote: "Training and recovery are equal priorities. Adaptation happens during recovery." },
   programs: { marquee: "Find your class", ghost: "CLASSES", quote: "Not a niche: a new category." },
-  facilities: { marquee: "Built for performance", ghost: "FACILITIES", quote: "Every brand claim is architectural reality." },
+  facilities: { marquee: "Built for performance", ghost: "FACILITIES", quote: "The plan, the status, and the spaces shown honestly." },
   membership: { marquee: "Choose your access", ghost: "MEMBERSHIP", quote: "No hidden information. Early members lock in launch rates." },
   schedule: { marquee: "Plan your week", ghost: "SCHEDULE", quote: "Train. Transform. Thrive." },
   visit: { marquee: "Come to CamSur", ghost: "VISIT", quote: "While others do beaches, CamSur offers the freshwater and forest alternative." },

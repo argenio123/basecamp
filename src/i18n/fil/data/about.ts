@@ -13,7 +13,7 @@ export const ABOUT_HERO: Localized<typeof EN.ABOUT_HERO> = {
 export const ABOUT_GLANCE: Localized<typeof EN.ABOUT_GLANCE> = {
   overview: "Ang BaseCamp CamSur ay isang destinasyong sadyang itinayo sa Camarines Sur kung saan pinagsama sa iisang lugar ang performance training, recovery, at lifestyle.",
   design: "Nakabaon sa tanawin.\nLawa at gubat sa labas.\nKalikasan ang training partner.",
-  build: "Nasimulan na ang paghuhukay.\nTumataas na ang mga pader.\nMagbubukas na ang pinto.",
+  build: "Tuloy ang pagpapatayo.\nMay susunod pang updates.\nTBC ang petsa ng pagbubukas.",
   contact: "Sumali sa early access list, magpadala ng inquiry tungkol sa camps, corporate, o partnership, o alamin kung paano pumunta sa BaseCamp CamSur.",
 };
 
@@ -28,29 +28,29 @@ export const DESIGN_HERO: Localized<typeof EN.DESIGN_HERO> = {
 export const BUILD_HERO: Localized<typeof EN.BUILD_HERO> = {
   eyebrow: "",
   title: "Itinatayo mula sa simula.",
-  intro: "Itinatayo mula sa simula sa Camarines Sur. Subaybayan ang konstruksyon, ang countdown sa pagbubukas, at ang bisyon sa hinaharap.",
+  intro: "Itinatayo mula sa simula sa Camarines Sur. Subaybayan ang konstruksyon at ang mga susunod na plano.",
   image: "/images/programs/stations/sled-push-man.jpg",
   imageAlt: "Atletang nagtutulak ng may kargang sled sa sahig ng gym",
 };
 
 export const VISION: Localized<typeof EN.VISION> = {
   eyebrow: "Ang bisyon",
-  title: "Bagong kategorya.",
+  title: "Isang magkakaugnay na destinasyon.",
   columns: [
     { label: "Hindi gym", body: "Higit pa sa paulit-ulit na indoor workout at siksikang pasilidad sa siyudad", highlight: false },
     { label: "Hindi resort", body: "Higit pa sa basta pagpapahinga at karaniwang hospitality", highlight: false },
-    { label: "Bagong kategorya", body: "Active Wellness + Sports Tourism", highlight: true },
+    { label: "Magkakaugnay na modelo", body: "Active Wellness + Sports Tourism", highlight: true },
   ],
-  lead: "Pinapasimulan ng BaseCamp CamSur ang isang bagong kategorya kung saan nagsasama ang performance training, recovery science, at lifestyle programming.",
-  body: "Hindi ito pagdadagdag ng wellness amenities sa gym o ng fitness class sa resort: isa itong kapaligirang sadyang itinayo kung saan bawat bahagi ay para sa buong paglalakbay ng atleta, mula sa effort, sa adaptation, hanggang sa pag-unlad.",
+  lead: "Pinagsasama ng BaseCamp CamSur ang istrukturadong training, nakaplanong recovery spaces, at lifestyle programming sa iisang destinasyon.",
+  body: "Higit ito sa pagdagdag ng amenities sa gym o classes sa resort: dinisenyo ang bawat espasyo para sa training, oras sa pagitan ng sessions, at komunidad.",
 };
 
 export const PROBLEM: Localized<typeof EN.PROBLEM> = {
   eyebrow: "Bakit BaseCamp",
   title: "Ang problemang nilulutas namin.",
-  lead: "Ang mga atleta ngayon ay naghahanap ng higit pa sa workout; gusto nila ng transformation, komunidad, at kapaligirang sadyang itinayo para sa buong paglalakbay nila.",
-  body: "Ang modernong atleta ay nagte-train sa iba't ibang disiplina, pinahahalagahan ang recovery kasinghalaga ng performance, at naghahanap ng tunay na komunidad. Pero wala pang destinasyon sa Timog-Silangang Asya na nagbibigay ng tatlong ito sa iisang propesyonal na pinapatakbong lugar.",
-  short: "Nagte-train ang mga atleta sa iba't ibang disiplina, pinahahalagahan ang recovery kasinghalaga ng performance, at naghahanap ng totoong komunidad. Wala pang destinasyon sa Timog-Silangang Asya na nagbibigay ng tatlong ito sa iisang lugar.",
+  lead: "Madalas naghahanap ang mga atleta ngayon ng higit pa sa workout: istrukturadong training, komunidad, at kapaligirang dinisenyo para sa mas mahabang stay.",
+  body: "Maraming atleta ang nagte-train sa iba't ibang disiplina, isinasabay ang plano sa recovery at performance, at pinahahalagahan ang komunidad. Dinisenyo ang BaseCamp CamSur para pagsamahin ang mga ito sa iisang lugar.",
+  short: "Nagte-train ang mga atleta sa iba't ibang disiplina, isinasabay ang recovery sa performance, at naghahanap ng tunay na komunidad. Dinisenyo ang BaseCamp CamSur para pagsamahin ang mga ito.",
   gaps: [
     { title: "Kulang ang mga gym sa siyudad", body: "Siksikan at indoor, paulit-ulit ang programming, at walang espasyo, kalikasan, o imprastrakturang kailangan ng mga seryosong atleta." },
     { title: "Sablay ang mga wellness resort", body: "Mga karanasang nakatuon sa pagpapahinga imbes na performance, kulang sa training intensity at programming na hinahanap ng mga hybrid athlete." },
@@ -62,10 +62,10 @@ export const PILLARS: Localized<typeof EN.PILLARS> = {
   eyebrow: "Pangako ng brand",
   phases: [
     { label: "Train", phase: "Effort", body: "Ang yugto ng effort: istrukturadong performance work na humahamon at nagpapalakas" },
-    { label: "Transform", phase: "Adaptation", body: "Ang yugto ng adaptation: recovery at restoration kung saan talagang nangyayari ang pag-unlad" },
+    { label: "Transform", phase: "Recovery", body: "Ang yugto ng recovery: nakaplanong pahinga, mobility, at oras sa pagitan ng mas mabibigat na session" },
     { label: "Thrive", phase: "Lifestyle", body: "Ang yugto ng lifestyle: pangmatagalang gawi, tunay na komunidad, at pagbabagong tumatagal" },
   ],
-  promise: "Hindi marketing language ang pangako ng aming brand: totoo ito sa arkitektura at sa operasyon. Bawat espasyo, bawat programa, bawat desisyon sa disenyo ay para sa buong paglalakbay na ito.",
+  promise: "Ginagabayan ng brand promise na ito ang arkitektura, mga programa, at operating plan. Sinusuportahan ng bawat desisyon sa disenyo ang buong guest journey.",
   pillarsTitle: "Limang haligi ang gumagabay sa bawat desisyon.",
 };
 
@@ -81,16 +81,16 @@ export const IDENTITY: Localized<typeof EN.IDENTITY> = {
 
 export const EDGE: Localized<typeof EN.EDGE> = {
   eyebrow: "Ang aming lamang",
-  title: "Ang aming lamang: performance science at likas na ganda.",
+  title: "Ang aming lamang: istrukturadong training at likas na ganda.",
   contrastLabel: "Tatlong destinasyon, tatlong pangako",
-  intro: "Pinagsasama ng BaseCamp CamSur sa iisang lugar ang hindi pa naiaalok ng iba sa Timog-Silangang Asya: performance, teknolohiya, outdoor athleticism, at recovery.",
-  chips: ["Functional fitness", "HYROX-style na paghahanda", "Outdoor performance conditioning", "Advanced recovery technology", "Multi-sport training sa lawa", "Transformation na batay sa data"],
+  intro: "Dinisenyo ang BaseCamp CamSur para pagsamahin sa iisang lugar ang performance training, outdoor activity at recovery.",
+  chips: ["Functional fitness", "HYROX-style na paghahanda", "Outdoor performance conditioning", "Nakaplanong recovery spaces", "Multi-sport training sa lawa", "Nakaplanong progress tracking"],
   contrast: [
     { place: "Bali", promise: "Gumaan ang pakiramdam", body: "Uuwi kang relaxed, konektado sa espiritu, at presko ang damdamin.", highlight: false },
     { place: "Phuket", promise: "Mag-train nang todo", body: "Uuwi kang pagod na pagod mula sa matinding training.", highlight: false },
-    { place: "CamSur", promise: "Patunayan ang resulta", body: "Uuwi kang may data na nagpapakitang mas fit, mas malakas, at mas malusog ka na.", highlight: true },
+    { place: "CamSur", promise: "Subaybayan ang progreso", body: "Nakaplano: kumuha ng baseline measurements at ulitin ang parehong sukat bago umalis.", highlight: true },
   ],
-  closing: "Ito ang wellness 2.0, kung saan ang pakiramdam na maganda ay suportado ng obhetibong data at tunay na pag-angat ng performance.",
+  closing: "Simple ang plano: mag-train, mag-recover at subaybayan ang parehong measurements sa paglipas ng panahon.",
 };
 
 export const FLOOR_PLAN: Localized<typeof EN.FLOOR_PLAN> = {
@@ -123,8 +123,8 @@ export const DIFFERENT: Localized<typeof EN.DIFFERENT> = {
   eyebrow: "Bakit kami kakaiba",
   title: "Ang nagpapaiba sa amin.",
   items: [
-    { title: "Nauna sa lahat", body: "Ang kauna-unahang integrated performance at wellness destination sa Pilipinas" },
-    { title: "Recovery infrastructure na malakihan", body: "Tamang pasilidad na ginawa para sa maraming tao, hindi amenities na idinagdag lang. Ang mga nakalaang wellness space sa ikalawang palapag at maraming recovery modality." },
+    { title: "Integrated destination", body: "Performance training at recovery sa iisang destinasyon sa CamSur" },
+    { title: "Nakaplanong recovery infrastructure", body: "Kasama sa plano ang mga nakalaang wellness space sa ikalawang palapag at maraming recovery modality na ilalabas nang phased." },
     { title: "Sadyang itinayo, hindi inangkop", body: "Bawat espasyo ay dinisenyo para sa sarili nitong gamit, hindi bodegang ginawang gym o gusaling binago lang ang gamit." },
   ],
 };
@@ -137,7 +137,7 @@ export const VISION_AHEAD: Localized<typeof EN.VISION_AHEAD> = {
     { title: "Isang wellness authority", body: "Pinagkakatiwalaang boses sa performance, recovery, at athletic longevity" },
     { title: "Isang sports tourism icon", body: "Ang huwarang modelo ng integrated performance destination sa Asya" },
   ],
-  movement: "Magiging higit pa sa pasilidad ang BaseCamp CamSur: magiging kilusan ito. Pinaplano ng mga atleta ang kanilang taon sa paligid ng mga training camp dito. Dinadala ng mga coach ang kanilang komunidad para sa immersive na karanasan. Pinipili ito ng mga corporate group para sa mga off-site na nakapagpapabago. Dito naglalagi nang ilang buwan ang mga digital nomad.",
+  movement: "Ambisyon naming maging higit pa sa pasilidad ang BaseCamp CamSur. Kasama sa plano ang Phase 2 camp inquiries, group visits na TBC pa ang facilitator, team off-sites, at Phase 2 longer stays.",
   closing: "Hindi tungkol sa pagtatayo ng gym ang bisyon. Tungkol ito sa paglikha ng destinasyon kung saan nagtitipon, nagte-train, at sama-samang umuunlad ang fitness community ng Timog-Silangang Asya.",
   beyondTitle: "Higit pa sa flagship",
   beyond: [
@@ -147,8 +147,8 @@ export const VISION_AHEAD: Localized<typeof EN.VISION_AHEAD> = {
 };
 
 export const PARTNERS: Localized<typeof EN.PARTNERS> = {
-  eyebrow: "Mga partner",
-  title: "Itinayo kasama ang mga partner.",
+  eyebrow: "Nakaplanong partnerships",
+  title: "Kukumpirmahin pa ang mga partnership.",
   typeLabel: { accommodation: "Tutuluyan", transport: "Transportasyon", wellness: "Wellness", ambassador: "Mga ambassador" },
   typeOrder: ["accommodation", "transport", "wellness", "ambassador"],
 };

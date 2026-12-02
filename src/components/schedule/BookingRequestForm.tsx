@@ -62,7 +62,7 @@ function optionGroups(service: Service, content: BookingFormContent, ui: Ui = EN
       { label: ui.groupClasses, options: content.programmes.map((p) => ({ value: p.slug, label: p.title })) },
       { label: ui.groupSessions, sessions: true, options: content.slots.map((s) => ({ value: s.id, label: sessionLabel(s, content) })) },
     ].filter((g) => g.options.length > 0);
-    case "appointment": return [{ label: ui.groupAppointments, options: [...content.appointments, { value: "performance-testing", label: ui.performanceTesting }] }];
+    case "appointment": return [{ label: ui.groupAppointments, options: content.appointments }].filter((g) => g.options.length > 0);
     case "camp": return content.camps.length ? [{ label: ui.groupCamps, options: content.camps }] : [];
     default: return [];
   }

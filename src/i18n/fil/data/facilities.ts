@@ -9,8 +9,8 @@ import type { Localized } from "../localized";
 
 export const FACILITIES_HERO: FacilityHero = {
   eyebrow: "",
-  title: "Bawat pangako ay imprastraktura.",
-  intro: "Bawat pangako ng brand ay totoong arkitektura. Ang Train. Transform. Thrive. ay hindi marketing language: ito ang pisikal na kapaligirang itinatayo namin.",
+  title: "Nakikitang plano.",
+  intro: "Tingnan ang aprubadong direksiyon ng disenyo ng BaseCamp CamSur, na malinaw na nilalagyan ng label ang bawat render at planong espasyo ayon sa kasalukuyang status nito.",
   image: "/images/facilities/facility-aerial.jpg",
   imageAlt: "Aerial na architectural rendering ng BaseCamp CamSur",
 };
@@ -61,9 +61,9 @@ export const TRAINING: Localized<typeof EN.TRAINING> = {
   zones: [
     {
       title: "Nakalaang CrossFit-style area",
-      body: "Bumuo ng lakas, skill at conditioning sa isang performance environment na pinangungunahan ng coach.",
+      body: "Mga nakaplanong strength, skill at conditioning space; TBC pa ang final class format at coach.",
       availability: "at-launch",
-      details: { audience: "Mga group-training athlete at camp", access: "Kwalipikadong class o gym membership", booking: "Mag-book ng coached session", programs: ["Functional Training", "Strength & Conditioning"], technical: "Full-spec na rigs, platforms at competition-grade na equipment para sa high-intensity programming." },
+      details: { audience: "Mga group-training athlete at camp", access: "Kwalipikadong class o gym membership", booking: "Mag-book ng coached session", programs: ["Functional Training", "Strength & Conditioning"], technical: "Aprubadong planong fit-out: rigs, platforms at functional-training equipment." },
       image: "/images/facilities/1st floor- crossfit area-v2.webp",
       imageAlt: "Architectural render ng nakalaang CrossFit-style training area",
     },
@@ -129,10 +129,10 @@ export const RECOVERY: Localized<typeof EN.RECOVERY> = {
   core: {
     title: "Core infrastructure",
     items: [
-      { title: "Cold plunge pools", body: "Gamitin ang cold immersion para mag-reset sa pagitan ng mga session at suportahan ang recovery pagkatapos mag-train.", availability: "planned", details: { audience: "Mga atleta at camp group", access: "Recovery pass o kwalipikadong plan", booking: "Mag-reserve ng recovery slot", programs: ["Recovery & Mobility"], technical: "Nakalaang cold-immersion infrastructure para sa istrukturadong recovery protocols." } },
-      { title: "Hot plunge pools", body: "Gamitin ang init para sa relaxation, sirkulasyon, at contrast-therapy routines.", availability: "planned", details: { audience: "Mga recovery guest at training camp", access: "Recovery pass o kwalipikadong plan", booking: "Mag-reserve ng recovery slot", programs: ["Recovery & Mobility"], technical: "Hot-water infrastructure na dinisenyong kapares ng cold immersion." } },
+      { title: "Cold plunge pools", body: "May oras na cold-water immersion at guided rest sa pagitan ng rounds.", availability: "planned", details: { audience: "Mga atleta at camp group", access: "Recovery pass o kwalipikadong plan", booking: "Mag-reserve ng recovery slot", programs: ["Recovery & Mobility"], technical: "Nakalaang cold-immersion infrastructure para sa istrukturadong session." } },
+      { title: "Hot plunge pools", body: "May oras na warm-water immersion para sa planong contrast circuit.", availability: "planned", details: { audience: "Mga recovery guest at training camp", access: "Recovery pass o kwalipikadong plan", booking: "Mag-reserve ng recovery slot", programs: ["Recovery & Mobility"], technical: "Hot-water infrastructure na dinisenyong kapares ng cold immersion." } },
       { title: "Nakalaang sauna", body: "Magdagdag ng kontroladong heat exposure sa sinadyang recovery routine.", availability: "at-launch", details: { audience: "Mga member at recovery guest", access: "Recovery pass o kwalipikadong plan", booking: "Mag-reserve ng recovery slot", programs: ["Recovery & Mobility"], technical: "Nakalaang heat facilities, may planong hiwalay na area para sa lalaki at babae." } },
-      { title: "Mobility at breathwork", body: "Ibalik ang range of motion, magpakalma, at maghanda para sa susunod na session.", availability: "at-launch", details: { audience: "Lahat ng level", access: "Kwalipikadong class o recovery access", booking: "Kailangang mag-book para sa guided sessions", programs: ["Recovery & Mobility"], technical: "Nakalaang espasyo at equipment para sa mobility, stretching at breathwork." } },
+      { title: "Mobility at breathwork", body: "Guided mobility, stretching at breathing practice sa mas tahimik na espasyo.", availability: "at-launch", details: { audience: "Lahat ng level", access: "Kwalipikadong class o recovery access", booking: "Kailangang mag-book para sa guided sessions", programs: ["Recovery & Mobility"], technical: "Nakalaang espasyo at equipment para sa mobility, stretching at breathwork." } },
     ] satisfies FacilityItem[],
   },
   volume: {
@@ -144,7 +144,7 @@ export const RECOVERY: Localized<typeof EN.RECOVERY> = {
       { title: "Gradual cooling rooms", body: "Lumipat nang ligtas sa pagitan ng init, lamig, at pahinga sa contrast protocols.", availability: "planned", details: { audience: "Mga gumagamit ng contrast therapy", access: "Recovery pass o kwalipikadong plan", booking: "Mag-reserve ng recovery slot", programs: ["Recovery & Mobility"], technical: "Mga espasyong pang-transition ng temperatura para sa ginagabayang contrast routines." } },
     ] satisfies FacilityItem[],
   },
-  quote: "Hindi ito hotel spa: ginawa ito para sa malalaking training camp kung saan dose-dosenang atleta ang sabay-sabay na gagamit.",
+  quote: "Planado ito bilang gumaganang recovery infrastructure para sa mga member, bisita at camp group, hindi dekorasyong spa.",
   gridTitle: "Recovery modalities",
   rituals: { title: "Recovery rituals", body: "Contrast therapy path: cold plunge → hot tub → pahinga. Ginagabayang breathwork sessions at istrukturadong recovery protocols. Gawing sistematiko ang recovery, hindi basta-basta." },
   launchEquipment: {
@@ -174,26 +174,26 @@ export const SOCIAL: Localized<typeof EN.SOCIAL> = {
     { title: "Yoga at movement studio", body: "Mag-practice ng mobility at mind-body work malayo sa main training floor.", availability: "phase-2", details: { audience: "Lahat ng level", access: "Kwalipikadong class o recovery plan", booking: "Kailangang mag-book para sa mga class", programs: ["Recovery & Mobility"], technical: "Nakalaang studio space para sa yoga, mobility at complementary movement." } },
     { title: "Mga event at workshop", body: "Matuto ng bagong skills at makipag-ugnayan sa mga clinic, seminar, at pagtitipon.", availability: "planned", details: { audience: "Mga member, team at ang lokal na komunidad", access: "Depende sa event", booking: "Kailangang mag-register sa event", programs: ["Events", "Workshops"], technical: "Flexible na gathering areas para sa edukasyon at community programming." } },
     { title: "Outdoor integration", body: "Gumalaw, magpahinga, at makihalubilo sa mga malilim na landscaped area.", availability: "at-launch", details: { audience: "Lahat ng bisita", access: "Kasama sa site access", booking: "Hindi kailangang mag-book", programs: ["Lahat ng BaseCamp experience"], technical: "Pinagdudugtong ng tanawin ang indoor, semi-covered at outdoor na public spaces." } },
-    { title: "Mas mahabang pananatili", body: "Sulitin ang buong training day imbes na umalis agad pagkatapos ng session.", availability: "at-launch", details: { audience: "Mga camp guest at long-stay na bisita", access: "Kasama sa kwalipikadong visit access", booking: "Kailangang mag-book nang maaga para sa camp stays", programs: ["Training Camps", "Visitor Experiences"], technical: "Mga espasyong pang-matagalang pananatili para sa paulit-ulit na session, recovery at oras kasama ang komunidad." } },
+    { title: "Mas mahabang pananatili", body: "Phase 2 concept para sa camp guests at mas mahabang stay; TBC pa ang eksaktong access at inclusions.", availability: "phase-2", details: { audience: "Mga camp guest at long-stay na bisita", access: "Phase 2 · kukumpirmahin pa ang access", booking: "Inquiry only hanggang makumpirma ang petsa at stay", programs: ["Training Camps", "Visitor Experiences"], technical: "Bahagi ng Phase 2 plan ang mga long-dwell space." } },
   ] satisfies FacilityItem[],
 };
 
 export const FUEL: Localized<typeof EN.FUEL> = {
   eyebrow: "Fuel",
-  title: "Performance food culture, hindi detox food culture.",
-  line: "Hindi lang masarap ang pagkaing Pinoy: performance fuel din ito.",
+  title: "Pagkaing Pinoy para sa buong training day.",
+  line: "Planong café menu na nakatuon sa pamilyar na putahe, praktikal na serving at malinaw na ingredients.",
   label: "Planong konsepto ng café menu",
   columns: [
-    { title: "Performance na lutong Pinoy", items: ["Adobo na may lean protein at anti-inflammatory na pampalasa", "Sinigang na may masustansyang gulay"] },
-    { title: "Katutubong pananim para sa atleta", items: ["Ube bilang pre-workout carb", "Malunggay bilang superfood green", "Calamansi bilang natural na electrolyte"] },
+    { title: "Mga pagkaing Pinoy", items: ["Adobo na may pagpipiliang protein", "Sinigang na may seasonal na gulay"] },
+    { title: "Lokal na ingredients", items: ["Ube-based na snacks", "Malunggay greens", "Calamansi drinks"] },
     { title: "Mga lutuing Bicolano", items: ["Laing na kaunti ang mantika", "Mga lutong may gata", "Sili"] },
   ],
-  chips: ["Natural na electrolytes", "Fermented na pagkain (burong mustasa)", "Protein desserts (ube protein smoothies, bagong bersyon ng halo-halo)", "Hydration at salt bars"],
+  chips: ["Mga pagpipiliang hydration", "Fermented na pagkain (burong mustasa)", "Protein-forward na snacks", "Impormasyon sa ingredients at allergens"],
 };
 
 export const SIGNATURE: Localized<typeof EN.SIGNATURE> = {
   eyebrow: "Signature spaces",
-  title: "Imposibleng pumangit ang litrato mo.",
+  title: "Mga espasyong may malinaw na karakter.",
   items: [
     { title: "HYROX-style feature walls" },
     { title: "Finish gates", body: "LED display ng oras at pangalan" },
@@ -206,20 +206,20 @@ export const SIGNATURE: Localized<typeof EN.SIGNATURE> = {
   ].map((i) => ({ ...i, availability: "planned" as const })) satisfies FacilityItem[],
   av: {
     title: "Audio-visual",
-    body: "Malalaking display, programmable LEDs, at stadium-quality na audio.",
-    quote: "Idisenyo ang tunog, ilaw, at atmospera na parang stadium, hindi gym.",
+    body: "Planong malalaking display, programmable LEDs at zoned audio.",
+    quote: "Event atmosphere ang design target nang hindi pinalalabas na naka-install na ito ngayon.",
   },
 };
 
 export const ALL_WEATHER: Localized<typeof EN.ALL_WEATHER> = {
   eyebrow: "All-weather",
-  title: "Handa sa kahit anong panahon.",
+  title: "Planado para sa tropikal na kondisyon.",
   items: [
-    { title: "Outdoor at semi-covered na zones", body: "Para sa kahit anong panahon" },
-    { title: "Disenyong inuuna ang lilim", body: "Malalalim na bubong at mga halaman" },
-    { title: "Puwedeng mag-train sa gabi", body: "Task lighting para sa training zones at ambient lighting para sa daanan at social areas" },
-    { title: "Mga inuman ng tubig", body: "Sa buong pasilidad" },
-    { title: "First aid", body: "Maraming first aid station" },
+    { title: "Outdoor at semi-covered na zones", body: "May opsyon para sa araw at ordinaryong ulan; may closure pa rin sa matinding panahon" },
+    { title: "Disenyong inuuna ang lilim", body: "Planong malalalim na bubong at mga halaman" },
+    { title: "Puwedeng mag-train sa gabi", body: "Planong task lighting para sa training zones at ambient lighting para sa mga daanan" },
+    { title: "Mga inuman ng tubig", body: "Kukumpirmahin ang mga lokasyon bago magbukas" },
+    { title: "First aid", body: "Kukumpirmahin ang mga lokasyon at operating plan bago magbukas" },
   ] satisfies FacilityItem[],
 };
 
@@ -264,8 +264,8 @@ export const RECOVERY_HERO: FacilityHero = {
 
 export const LIFESTYLE_HERO: FacilityHero = {
   eyebrow: "",
-  title: "Mga espasyong gugustuhin mong tambayan.",
-  intro: "Ang social lounge, performance food culture at mga signature space na imposibleng pumangit ang litrato mo.",
+  title: "Mga social space na phased ang pagbubukas.",
+  intro: "Nakaplano sa launch ang lobby at changing spaces; planned ang café at work area, at Phase 2 ang extended-stay programming.",
   image: "/images/facilities/1st floor- cafeteria-v2.webp",
   imageAlt: "Architectural render ng cafeteria at social space ng BaseCamp",
 };
@@ -277,19 +277,19 @@ const f1 = (name: string) => `/images/facilities/1st floor- ${name}-v2.webp`;
 const f2 = (name: string) => `/images/facilities/2F ${name}.webp`;
 
 export const ROOMS = {
-  crossfit: { title: "CrossFit-style area", body: "Rigs, platforms, bukas na sahig.", image: f1("crossfit area"), imageAlt: "Render ng CrossFit-style training area ng BaseCamp" },
-  gym: { title: "Fitness gym", body: "Strength at cardio, open access.", image: f1("gym area"), imageAlt: "Render ng fitness gym ng BaseCamp" },
+  crossfit: { title: "CrossFit-style area", body: "Rigs, platforms, bukas na sahig.", specs: ["Plano: 4 na sled", "25 m sled track", "20 wall ball"], image: f1("crossfit area"), imageAlt: "Render ng CrossFit-style training area ng BaseCamp" },
+  gym: { title: "Fitness gym", body: "Strength at cardio, open access.", specs: ["Plano: 4 na rack", "12 barbell", "22 cardio machine"], image: f1("gym area"), imageAlt: "Render ng fitness gym ng BaseCamp" },
   yoga: { title: "Yoga studio", body: "Mag-stretch, huminga, mag-reset.", image: f1("yoga"), imageAlt: "Render ng yoga at movement studio ng BaseCamp" },
-  lobby: { title: "Lobby", body: "Mag-check in at makipagkita.", image: f1("lobby"), imageAlt: "Render ng lobby at reception ng BaseCamp" },
-  cafe: { title: "Café", body: "Mag-refuel pagkatapos mag-train.", image: f1("cafeteria"), imageAlt: "Render ng cafeteria ng BaseCamp" },
-  work: { title: "Work area", body: "Laptop time sa pagitan ng mga session.", image: f1("office area"), imageAlt: "Render ng work area ng BaseCamp" },
-  lockersW: { title: "Lockers ng babae", body: "Mag-iwan ng gamit, magbihis, go.", image: f1("women's locker room"), imageAlt: "Render ng locker room ng mga babae" },
-  lockersM: { title: "Lockers ng lalaki", body: "Mag-iwan ng gamit, magbihis, go.", image: f1("men's locker room"), imageAlt: "Render ng locker room ng mga lalaki" },
-  showers: { title: "Showers", body: "Magbanlaw at mag-reset.", image: f1("men's shower room"), imageAlt: "Render ng shower room" },
-  plunge: { title: "Plunge pools", body: "Mainit at malamig, magkatabi.", image: f2("Plunge"), imageAlt: "Render ng mainit at malamig na plunge pools" },
+  lobby: { title: "Lobby", body: "Mag-check in at makipagkita.", image: f1("lobby"), imageAlt: "Render ng lobby at reception ng BaseCamp", availability: "at-launch" },
+  cafe: { title: "Café", body: "Nakaplanong food-and-drink space; TBC pa ang operator at petsa ng pagbubukas.", image: f1("cafeteria"), imageAlt: "Render ng cafeteria ng BaseCamp", availability: "planned" },
+  work: { title: "Work area", body: "Nakaplanong work area; TBC pa ang access details.", image: f1("office area"), imageAlt: "Render ng work area ng BaseCamp", availability: "planned" },
+  lockersW: { title: "Lockers ng babae", body: "Mag-iwan ng gamit, magbihis, go.", image: f1("women's locker room"), imageAlt: "Render ng locker room ng mga babae", availability: "at-launch" },
+  lockersM: { title: "Lockers ng lalaki", body: "Mag-iwan ng gamit, magbihis, go.", image: f1("men's locker room"), imageAlt: "Render ng locker room ng mga lalaki", availability: "at-launch" },
+  showers: { title: "Showers", body: "Magbanlaw at mag-reset.", image: f1("men's shower room"), imageAlt: "Render ng shower room", availability: "at-launch" },
+  plunge: { title: "Plunge pools", body: "Mainit at malamig, magkatabi.", specs: ["Planong fit-out", "Launch ice bath: 4–6 na tao"], image: f2("Plunge"), imageAlt: "Render ng mainit at malamig na plunge pools" },
   hyperbaric: { title: "Hyperbaric chamber", body: "Oxygen therapy, may screening muna.", image: f2("New Hyperbaric"), imageAlt: "Render ng kuwarto ng hyperbaric chamber" },
   therapy: { title: "Therapy rooms", body: "Masahe at bodywork.", image: f2("Therapy"), imageAlt: "Render ng isang treatment room" },
-  recoveryLounge: { title: "Recovery lounge", body: "Magpahinga sa pagitan ng mga session.", image: f2("New Lobby"), imageAlt: "Render ng lounge sa recovery level" },
+  recoveryLounge: { title: "Recovery lounge", body: "Magpahinga sa pagitan ng mga session.", specs: ["Nakalaang ikalawang palapag"], image: f2("New Lobby"), imageAlt: "Render ng lounge sa recovery level" },
   recoveryShowers: { title: "Recovery showers", body: "Nasa mismong recovery level.", image: f2("Shower"), imageAlt: "Render ng mga shower sa recovery level" },
 } satisfies Record<keyof typeof EN.ROOMS, Room>;
 

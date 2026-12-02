@@ -12,22 +12,22 @@ import { getLocale, getUi, localHref, t } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Schedule & timetable",
-  description: "The weekly rhythm at BaseCamp CamSur: morning classes, open gym, private sessions, and evening programming. Preview the timetable and hours by zone, then see events, or request a session.",
+  description: "Planned BaseCamp CamSur schedule preview. The sample week is not an operating timetable; class formats, coaches, opening hours and exact times remain TBC.",
   alternates: alternatesFor("/schedule"),
 };
 
 /** Timetable and events stay in the image-switching explorer; booking actions have their own section below. */
 const MORE_SCHEDULE = ["/schedule/timetable", "/schedule/events"] as const;
 const MORE_SCHEDULE_CARDS = {
-  "/schedule/timetable": { label: "Weekly timetable", summary: "Pick a day and request a place.", image: "/images/schedule/generated/timetable-class-briefing.webp", imageAlt: "Coach briefing gym members beside a weekly session board and wall clock" },
-  "/schedule/events": { label: "Competitions & events", summary: "Weekly comps and leaderboards.", image: "/images/schedule/generated/gym-competition-night.webp", imageAlt: "Athletes racing weighted sleds during a gym competition" },
+  "/schedule/timetable": { label: "Sample weekly timetable", summary: "Preview planned sessions; exact times and coaches are TBC.", image: "/images/schedule/generated/timetable-class-briefing.webp", imageAlt: "Coach briefing gym members beside a weekly session board and wall clock" },
+  "/schedule/events": { label: "Planned competitions & events", summary: "Concept formats; dates and operators are TBC.", image: "/images/schedule/generated/gym-competition-night.webp", imageAlt: "Athletes racing weighted sleds during a gym competition" },
 };
 
 const BOOKING_COVER = "/images/schedule/generated/booking-cover-1263x1090-v2.webp";
 
 const BOOKING_OPTIONS = [
-  { href: "/schedule/book", eyebrow: "Classes & camps", label: "Book a session", summary: "Request a coached class, camp place, or private session." },
-  { href: "/schedule/book?service=appointment", eyebrow: "Recovery", label: "Recovery appointments", summary: "Request sauna, ice bath, massage, physio, or 1:1 support." },
+  { href: "/schedule/book", eyebrow: "Planned classes & Phase 2 camps", label: "Send a request", summary: "Ask about a planned class, open-gym access, or a Phase 2 camp; details are confirmed in the reply." },
+  { href: "/schedule/book?service=appointment", eyebrow: "Launch recovery", label: "Sauna or ice-bath request", summary: "Request launch sauna or ice-bath access; operating hours and slots are TBC." },
 ] as const;
 
 // Overview: four blocks between hero and footer: At a glance · [hours by zone] · Explore (Timetable, Events, Book) · CTA.
@@ -41,9 +41,9 @@ export default async function SchedulePage() {
 
   // Hours by zone (CorePower / YMCA pattern): one schedule per kind of access, each with where it continues.
   const zones = [
-    { id: "classes", label: t("Coached classes"), title: t("Class timetable"), hours: phase === "live" ? t("See the timetable") : t("Times confirmed before opening"), items: [t("Sunrise and evening classes"), "Friday Night Lights"], link: { href: localHref("/schedule/timetable"), label: t("View the timetable") } },
-    { id: "open-gym", label: t("Open gym"), title: t("Athlete hours"), hours, items: [t("Train solo, staff on hand"), t("In every membership")], link: { href: localHref("/membership/price-guide#open-gym"), label: t("Open-gym passes") } },
-    { id: "recovery", label: t("Recovery & appointments"), title: t("By appointment"), hours, items: [t("Sauna, ice bath, massage"), t("1:1 coaching")], link: { href: localHref("/schedule/book?service=appointment"), label: t("Request an appointment") } },
+    { id: "classes", label: t("Planned group classes"), title: t("Sample class timetable"), hours: phase === "live" ? t("See the timetable") : t("Times and coaches TBC"), items: [t("Planned morning and evening sessions"), t("Friday Night Lights concept")], link: { href: localHref("/schedule/timetable"), label: t("View the sample timetable") } },
+    { id: "open-gym", label: t("Open gym"), title: t("Planned athlete hours"), hours: phase === "live" ? hours : t("Hours to be confirmed"), items: [t("Self-directed training"), t("Access windows TBC")], link: { href: localHref("/membership/price-guide#open-gym"), label: t("Open-gym passes") } },
+    { id: "recovery", label: t("Launch recovery"), title: t("Sauna & ice bath"), hours: phase === "live" ? hours : t("Hours to be confirmed"), items: [t("Sauna and ice bath planned for launch"), t("Access and booking times TBC")], link: { href: localHref("/schedule/book?service=appointment"), label: t("Send a recovery request") } },
   ];
 
   return (
@@ -51,9 +51,9 @@ export default async function SchedulePage() {
       path="/schedule"
       quote={false}
       cards={false}
-      hero={<PageHero variant="compact" title={t("Train from sunrise to night.")} intro={t("Classes, open gym, and recovery from sunrise to night.")} image="/images/programs/generated/personal-coaching.webp" imageAlt={t("Coach supporting an athlete during a training session")} imagePosition="35% 30%" />}
+      hero={<PageHero variant="compact" title={t("Preview the planned week.")} intro={t("Sample sessions only. Exact class formats, coaches, hours and times remain TBC before opening.")} image="/images/programs/generated/personal-coaching.webp" imageAlt={t("Coach supporting an athlete during a training session")} imagePosition="35% 30%" />}
       glance={{
-        summary: t("Sunrise classes.\nOpen gym hours.\nTraining under lights."),
+        summary: t("Sample week.\nPlanned access windows.\nExact details TBC."),
         statement: true,
       }}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[phase].ctaLabel} />}

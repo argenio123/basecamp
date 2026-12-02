@@ -15,6 +15,9 @@ const NO_MARQUEE = new Set(["membership", "schedule", "visit", "about", "facilit
 const showsMarquee = (path: string) => !NO_MARQUEE.has(sectionKeyFor(path));
 /** Sections whose sub-pages show no breadcrumb bar under the hero. */
 const NO_BREADCRUMBS = new Set(["membership", "visit", "about", "schedule", "facilities"]);
+/** Guides are nested content, so keep their visible Visit › Guides › City trail even though other Visit pages hide it. */
+const SHOW_BREADCRUMBS = ["/visit/guides"];
+const showsBreadcrumbs = (path: string) => SHOW_BREADCRUMBS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 /** Pages outside those sections that keep the Membership page style (FAQ moved from Membership to About). */
 const MEMBERSHIP_STYLE_PAGES = new Set(["/about/faq"]);
 /** Sections whose sub-pages show no "Related" cards. */
@@ -94,7 +97,7 @@ export function DetailTemplate({ path, hero, glance, crumbLabel, related, relate
     <>
       {hero}
       {/* Sections without the visible trail still get the BreadcrumbList JSON-LD for search results. */}
-      <Breadcrumbs current={path} label={crumbLabel} jsonLdOnly={NO_BREADCRUMBS.has(sectionKeyFor(path)) || MEMBERSHIP_STYLE_PAGES.has(path)} />
+      <Breadcrumbs current={path} label={crumbLabel} jsonLdOnly={(NO_BREADCRUMBS.has(sectionKeyFor(path)) && !showsBreadcrumbs(path)) || MEMBERSHIP_STYLE_PAGES.has(path)} />
       <AtAGlance ghost={SECTION_FEATURES[sectionKeyFor(path)].ghost} {...glance} />
       {children}
       {marquee && showsMarquee(path) && <Marquee text={SECTION_FEATURES[sectionKeyFor(path)].marquee} tone="stone" />}

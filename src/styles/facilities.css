@@ -457,6 +457,11 @@ html main .fc-show-copy h3 { max-width: 14ch; margin: 0; color: var(--white); fo
 html main .fc-show-body { margin: 0; color: rgba(255,255,255,.9); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; }
 /* Optional spec line under the room line (Room.specs, owner-confirmed numbers only). */
 html main .fc-show-specs { margin: 0; color: var(--white); font: 600 clamp(13px, 1vw, 15px)/1.4 var(--font-geist-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Medical copy sits directly after the recovery render carousel so a planned therapy is never shown without the
+   disclaimer. This is intentionally compact; the fuller safety checklist follows in the normal page flow. */
+.fc-recovery-disclaimer { padding: 22px 0; color: var(--white); background: var(--graphite); border-top: 1px solid rgba(255,255,255,.14); }
+.fc-recovery-disclaimer p { max-width: 92ch; margin: 0; font-size: 14px; line-height: 1.65; }
 .fc-show-points { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
 .fc-show-points li { display: inline-flex; align-items: center; gap: 10px; color: var(--white); font-size: clamp(16px, 1.25vw, 19px); }
 .fc-show-points li::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--signal); }

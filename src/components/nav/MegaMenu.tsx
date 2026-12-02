@@ -36,6 +36,7 @@ function PanelMedia({ menu, isOpen, warm }: { menu: SiteSection["menu"]; isOpen:
   const locale = useLocale();
   const ref = useRef<HTMLVideoElement>(null);
   const loadStarted = useRef(false);
+  const videoKind = imageKind(menu.videoPoster ?? menu.video);
 
   useEffect(() => {
     const video = ref.current;
@@ -67,10 +68,11 @@ function PanelMedia({ menu, isOpen, warm }: { menu: SiteSection["menu"]; isOpen:
     );
   }
   return (
-    <div className="nv-panel-image" role="img" aria-label={menu.imageAlt}>
+    <div className="nv-panel-image" role="img" aria-label={labelledImageAlt(menu.imageAlt, videoKind, locale)}>
       <video ref={ref} className="nv-panel-video" poster={menu.videoPoster} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}>
         <source src={menu.video} type="video/mp4" />
       </video>
+      {videoKind && <ImageLabel src={menu.videoPoster ?? menu.video} className="ai-label--corner ai-label--small" hidden={!!menu.imageAlt.trim()} />}
     </div>
   );
 }

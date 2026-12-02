@@ -14,7 +14,7 @@ export type ShowcaseSlide = {
   body?: string;
   /** Short bullet points under the line (e.g. equipment). */
   points?: string[];
-  /** Measured facts for the room (data `Room.specs`, owner-confirmed numbers only), shown as a spec line when present. */
+  /** Measured facts or explicitly labelled design-target counts from `Room.specs`, shown as a spec line when present. */
   specs?: string[];
   image: string;
   imageAlt: string;

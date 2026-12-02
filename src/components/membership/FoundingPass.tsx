@@ -43,7 +43,7 @@ export default async function FoundingPass({ founding, exchangeRate }: { foundin
           <div className="mb-fp-main">
             <div className="mb-fp-tags">
               <span className="mb-label mb-label-signal">{t("Early membership · Limited")}</span>
-              <span className="mb-label mb-label-ghost">{t("Proposed rate")}</span>
+              <span className="mb-label mb-label-ghost">{t("Published rate")}</span>
             </div>
             <h2 id="mb-fp-title" className="mb-fp-name">{founding.title}</h2>
             <p className="mb-fp-price"><strong><Money value={`Php ${peso(rate.founding)}`} /></strong><span>{t("/month")}</span></p>

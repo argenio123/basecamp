@@ -1,13 +1,13 @@
 # BaseCamp CamSur
 
-> A training, recovery and sports-travel venue being built in the Capitol Complex, Pili, Camarines Sur, Philippines. It is not open yet: opening date, opening hours, class times and coaches are still to be announced. Prices on the site are proposed rates in Philippine pesos (PHP). The site is in English, with a Filipino version under /fil.
+> A training, recovery and sports-travel venue being built in the Capitol Complex, Pili, Camarines Sur, Philippines. It is not open yet: opening date, opening hours, class times and coaches are still to be announced. Prices on the site are owner-approved published rates in Philippine pesos (PHP); operational details remain TBC. The site is in English, with a Filipino version under /fil.
 
 Paths below are relative to the site root. Images marked "Concept render" or "AI-generated image" on the site are not photos of the finished building.
 
 ## Membership and prices
 
 - [Membership](/membership): monthly membership tiers (Local Basic, Athlete, Premium) and what each includes
-- [Founding members](/membership/founding): the founding-member offer and how many spots remain
+- [Founding members](/membership/founding): 30% off the published Athlete rate for the first six months, capped at the first 100 founding members; no lifetime rate
 - [Launch promotions](/membership/launch-promotions): launch rates for memberships, day passes and camps
 - [Passes, recovery and more](/membership/price-guide): class packs, day passes, open gym, yoga, recovery, camps and corporate bookings
 - [Booking rules and policies](/membership/policies): what is set and what is still to be confirmed before opening
@@ -18,7 +18,7 @@ Paths below are relative to the site root. Images marked "Concept render" or "AI
 - [Classes](/classes): eight HYROX-style station classes and where beginners start
 - [Weekly timetable](/schedule/timetable): a sample week; times are confirmed before opening
 - [Competitions and events](/schedule/events): planned weekly formats; dates are announced before opening
-- [Book a session](/schedule/book): request a class, recovery appointment, camp place or group session; the team confirms by email or phone
+- [Book a session](/schedule/book): request a planned class, launch sauna or ice-bath session, Phase 2 camp inquiry or group session; the team confirms availability and details
 
 ## Facilities
 
@@ -32,9 +32,18 @@ Paths below are relative to the site root. Images marked "Concept render" or "AI
 - [Visit](/visit): address, map and ways to get to Pili (flights to Naga or Legazpi, car rental, van transfers)
 - [Getting here](/visit/getting-here): airports (Naga, Legazpi), transfer options to Pili, and a trip-cost checklist; drive times and transfer prices to be confirmed
 - [Your first visit](/visit/first-visit): what to expect and what to bring
-- [Camps and trips](/visit/camps): camp packages with proposed price ranges; dates to be announced
+- [Camps and trips](/visit/camps): owner-approved published price ranges for Phase 2 inquiry-only concepts; dates, facilitators, providers and final inclusions are TBC
 - [Groups and teams](/visit/groups): how to request a group or team booking
 - [Why CamSur](/visit/why-camsur)
+
+## Hybrid-race guides
+
+These are independent, evergreen preparation guides. BaseCamp CamSur does not claim to organise, sponsor, sell entry to, or officially represent any event. Event dates, venues, rules, start waves, entry requirements and prices must be checked with the organiser and relevant government sources.
+
+- [Hybrid-race travel guides](/visit/guides): preparation framework and official-detail checklist
+- [Manila hybrid-race guide](/visit/guides/manila): warm-weather preparation, race-week packing and city-travel checks
+- [Singapore hybrid-race guide](/visit/guides/singapore): heat-aware preparation, documents and venue-first travel planning
+- [Jakarta hybrid-race guide](/visit/guides/jakarta): warm-weather preparation, city-travel buffers and entry checks
 
 ## About and contact
 

@@ -10,19 +10,19 @@ export const OUTCOMES_NOTE: Localized<typeof EN.OUTCOMES_NOTE> = "Ito ang mga ma
 export const SCHEDULE_SOON: Localized<typeof EN.SCHEDULE_SOON> = "Ilalabas na ang schedule";
 
 export const FEATURED_PROGRAMME_OUTCOMES: Readonly<Record<string, string>> = {
-  "strength-conditioning": "Bumuo ng matibay na lakas ng buong katawan",
-  "functional-training": "Gumalaw nang mas maayos at bumuo ng all-around fitness",
+  "strength-conditioning": "Mga session para sa lakas ng buong katawan",
+  "functional-training": "Mga scalable na functional-movement session",
   "personal-coaching": "Sundin ang planong hinubog para sa iyo",
-  endurance: "Paunlarin ang pace, tibay, at aerobic capacity",
-  "recovery-mobility": "Ibalik ang range of motion at mag-recover nang maayos",
+  endurance: "Mga session para sa pacing at aerobic work",
+  "recovery-mobility": "Mobility at low-intensity recovery sessions",
 };
 
 export const TRAINING_PATHWAYS: Localized<typeof EN.TRAINING_PATHWAYS> = [
   { id: "start", label: "Simula", text: "Aralin ang mga galaw at bumuo ng training rhythm na kaya mong ulitin.", href: "/classes" },
-  { id: "build", label: "Buo", text: "Paunlarin ang lakas, kalidad ng galaw at work capacity.", href: "/classes" },
+  { id: "build", label: "Buo", text: "Magsanay ng lakas, kalidad ng galaw at work-capacity sessions.", href: "/classes" },
   { id: "perform", label: "Perform", text: "Mag-train nang may layunin para sa isang goal, sport o personal na benchmark.", href: "/classes" },
   { id: "compete", label: "Compete", text: "Maghanda para sa endurance events at fitness racing kahit pagod na.", href: "/classes" },
-  { id: "recover", label: "Recover", text: "Ibalik ang range, i-regulate ang load at dumating nang handa sa susunod na session.", href: "/classes" },
+  { id: "recover", label: "Recover", text: "Gumamit ng mobility at load-management work sa pagitan ng mas mabibigat na session.", href: "/classes" },
 ];
 
 export const FIRST_WEEK: Localized<typeof EN.FIRST_WEEK> = [
@@ -45,7 +45,7 @@ export const HYROX_STATIONS: Localized<typeof EN.HYROX_STATIONS> = [
 ];
 
 export const HYROX_SOURCE_LINKS: Localized<typeof EN.HYROX_SOURCE_LINKS> = [
-  { label: "HYROX station guide ng Red Bull (Ingles)", href: "https://www.redbull.com/int-en/hyrox-exercise-stations-guide" },
+  { label: "Race-station guide ng Red Bull (Ingles)", href: "https://www.redbull.com/int-en/hyrox-exercise-stations-guide" },
 ];
 
 export const CLASS_FILTERS: readonly { value: "all" | ClassFilter; label: string }[] = [
@@ -55,7 +55,7 @@ export const CLASS_FILTERS: readonly { value: "all" | ClassFilter; label: string
   { value: "conditioning", label: "Conditioning" },
   { value: "endurance", label: "Endurance" },
   { value: "recovery", label: "Recovery" },
-  { value: "one-to-one", label: "1:1 coaching" },
+  { value: "one-to-one", label: "Individual session" },
 ];
 
 const COACH_TBA = "Iaanunsyo pa ang lineup ng mga coach";
@@ -67,7 +67,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "Sunrise Strength",
     programmeSlug: "strength-conditioning",
     programme: "Strength & Conditioning",
-    goal: "I-progress ang mga pangunahing lift at bumuo ng lakas na magagamit mo.",
+    goal: "Magsanay ng mga pangunahing lift sa nakaplanong strength session.",
     intensity: "4 / 5",
     level: "Lahat ng level",
     duration: "60 min",
@@ -83,7 +83,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "BaseCamp Conditioning",
     programmeSlug: "functional-training",
     programme: "Functional Training",
-    goal: "Palakihin ang work capacity sa iba-iba at naii-scale na galaw.",
+    goal: "Gumamit ng iba-iba at scalable na galaw sa nakaplanong conditioning session.",
     intensity: "3 / 5",
     level: "Lahat ng level",
     duration: "50 min",
@@ -99,7 +99,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "Engine Room",
     programmeSlug: "endurance",
     programme: "Endurance",
-    goal: "Pagandahin ang pacing at ang aerobic output na kaya mong ulitin.",
+    goal: "Magsanay ng pacing sa nauulit na aerobic intervals.",
     intensity: "4 / 5",
     level: "Intermediate pataas",
     duration: "45 min",
@@ -112,7 +112,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
   },
   {
     id: "hyrox-race-lab",
-    title: "HYROX Race Lab",
+    title: "HYROX-style Race Lab",
     programmeSlug: "endurance",
     programme: "Endurance",
     goal: "I-practice ang running transitions at lahat ng walong race station nang kontrolado ang pacing.",
@@ -131,7 +131,7 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
     title: "Mobility Reset",
     programmeSlug: "recovery-mobility",
     programme: "Recovery & Mobility",
-    goal: "Ibalik ang kalidad ng galaw sa pagitan ng mabibigat na session.",
+    goal: "Gumamit ng mobility work sa pagitan ng mabibigat na session.",
     intensity: "1 / 5",
     level: "Swak sa baguhan",
     duration: "45 min",
@@ -162,9 +162,9 @@ export const CLASS_PREVIEW: readonly ClassPreview[] = [
 
 export const CLASS_RHYTHM_PREVIEW: Localized<typeof EN.CLASS_RHYTHM_PREVIEW> = [
   { id: "sunrise", window: "Madaling-araw", title: "Sunrise strength at conditioning", note: "Bago uminit" },
-  { id: "open", window: "Tanghali", title: "Open gym at 1:1 coaching", note: "Sariling training at private training" },
+  { id: "open", window: "Tanghali", title: "Open gym at planned appointments", note: "Sariling training; TBC pa ang appointment providers" },
   { id: "recovery", window: "Sa appointment", title: "Recovery at mobility", note: "Mag-book ng guided reset" },
-  { id: "evening", window: "Gabi", title: "Team conditioning", note: "Group sessions na pinangungunahan ng coach" },
+  { id: "evening", window: "Gabi", title: "Team conditioning", note: "Nakaplanong group sessions; TBC pa ang coaching line-up" },
   { id: "weekend", window: "Weekend", title: "Endurance sessions", note: "Mas mahabang outdoor work" },
 ];
 
@@ -172,7 +172,7 @@ export const CLASS_FAQ: Localized<typeof EN.CLASS_FAQ> = [
   { question: "Kailangan ko ba ng karanasan?", answer: "Hindi. Malinaw na naka-label ang mga session na swak sa baguhan, at ini-scale ng mga coach ang galaw, load, at pace ayon sa atletang nasa harap nila." },
   { question: "Gaano katagal ang mga class?", answer: "Karamihan ng launch classes ay planong 45 hanggang 60 minuto. Makikita ang final na tagal sa bawat class bago magbukas ang booking." },
   { question: "Ano ang dapat kong dalhin?", answer: "Magsuot ng komportableng training clothes at angkop na sapatos. May ibibigay na equipment para sa bawat class; ikaw ang bahala sa tubig at anumang personal supports." },
-  { question: "Kailangan ko bang mag-book nang maaga?", answer: "Kailangang mag-book nang maaga para sa coached classes, appointments, at recovery sessions. Ang open-gym access ay susunod sa access rules ng membership o pass mo." },
+  { question: "Kailangan ko bang mag-book nang maaga?", answer: "Kailangang mag-book nang maaga para sa planned classes, confirmed appointments, at recovery sessions. Ang open-gym access ay susunod sa access rules ng membership o pass mo." },
   { question: "Aling membership ang may kasamang class?", answer: "Depende sa class. Nakasaad sa bawat listing kung kasama ito sa membership, gumagamit ng class pass, o kailangan ng hiwalay na appointment." },
   { question: "Paano kung puno na ang class?", answer: "Kapag live na ang booking, may waitlist ang mga punong class. Aabisuhan ang mga member kapag may nabakanteng slot." },
 ];
@@ -188,10 +188,10 @@ export const MODALITY_FILTERS: { value: "all" | Modality["category"]; label: str
 ];
 
 export const MODALITY_REASONS: Localized<typeof EN.MODALITY_REASONS> = [
-  { id: "appeal", title: "Mas malawak na appeal", description: "Ang magkasintahan at mga grupong may iba't ibang hilig ay may kanya-kanyang programming na magugustuhan." },
-  { id: "stays", title: "Mas mahabang pananatili", description: "Dahil sa variety, hindi nakakasawa: puwedeng manatili nang ilang linggo nang hindi umuulit." },
-  { id: "cross-training", title: "Benepisyo ng cross-training", description: "Nakikinabang ang mga CrossFitter sa yoga; gumagaling ang mga runner sa strength work." },
-  { id: "positioning", title: "Kakaibang posisyon", description: "Kilala ang Phuket sa fight sports. Ang Bali sa yoga at surf. Ang CamSur ay bumubuo para sa multi-sport athleticism." },
+  { id: "appeal", title: "Mas malawak na programme mix", description: "Makakapili ang magkasintahan at mga grupong may iba't ibang hilig mula sa sari-saring programming." },
+  { id: "stays", title: "Mas mahabang pananatili", description: "Sinusuportahan ng sari-saring programme mix ang multi-day at mas mahabang stay." },
+  { id: "cross-training", title: "Mga opsyon sa cross-training", description: "Puwedeng magdagdag ng yoga ang mga functional-fitness athlete at strength work ang mga runner." },
+  { id: "positioning", title: "Multi-sport positioning", description: "Bumubuo ang CamSur ng programme para sa multi-sport athleticism at sa likas na setting nito." },
 ];
 
 export const FUSION_CHIPS: Localized<typeof EN.FUSION_CHIPS> = ["Hard / soft", "Mainit / malamig", "Mabilis / mabagal", "Sama-sama / solo"];
@@ -199,24 +199,24 @@ export const FUSION_CHIPS: Localized<typeof EN.FUSION_CHIPS> = ["Hard / soft", "
 export const TESTING_LAB: Localized<typeof EN.TESTING_LAB> = {
   title: "Performance Testing Lab",
   availability: "planned" as Availability,
-  description: "VO2 testing, InBody scanning, grip dynamometer, mobility assessment tools at data tracking na lumilikha ng baseline data para sa bawat guest.",
+  description: "Nakaplanong VO2, body-composition, grip at mobility measurements para sa panimulang sukat ng bawat guest.",
   cta: { label: "Mag-register ng interes sa testing", href: "/contact?interest=performance-testing" },
 };
 
 export const PERSONALISATION: Localized<typeof EN.PERSONALISATION> = [
-  { id: "hrv", title: "HRV tracking", description: "Araw-araw na morning readiness: mabibigat na session kapag fresh, recovery kapag ubos." },
-  { id: "sleep", title: "Sleep cycle analysis", description: "Sleep tracking gamit ang wearable, at ina-adjust ang training load kapag kulang sa tulog." },
-  { id: "stress", title: "Stress mapping", description: "Mga check-in na sinamahan ng HRV, resting heart rate at kalidad ng tulog, may breathwork kapag mataas ang stress." },
-  { id: "form", title: "Form analytics cameras", description: "AI movement analysis para makita kapag nasisira ang form dahil sa pagod at para subaybayan ang technique sa bawat session." },
-  { id: "load", title: "Matalinong load progression", description: "Progression ng bigat at volume na ginagabayan ng iyong performance data at kakayahang mag-recover." },
-  { id: "wearables", title: "Wearable integration", description: "Apple Watch, Garmin, Whoop sa iisang dashboard. Sa mga guest ang kanilang data at puwede nila itong i-export." },
+  { id: "hrv", title: "HRV tracking", description: "Nakaplanong araw-araw na readiness check-in gamit ang measurements na ibinibigay ng guest." },
+  { id: "sleep", title: "Sleep cycle analysis", description: "Nakaplanong wearable sleep tracking kasama ng training notes." },
+  { id: "stress", title: "Stress mapping", description: "Nakaplanong check-in gamit ang HRV, resting heart rate at sleep-quality notes." },
+  { id: "form", title: "Form analytics cameras", description: "Nakaplanong movement-analysis tools para sa pag-review ng technique." },
+  { id: "load", title: "Training-load review", description: "Nakaplanong review ng training volume kasama ng performance data na ibinibigay ng guest." },
+  { id: "wearables", title: "Wearable integration", description: "Nakaplanong import mula sa karaniwang wearable, na may data export na kontrolado ng guest." },
 ];
-export const PERSONALISATION_CLOSING: Localized<typeof EN.PERSONALISATION_CLOSING> = "Bawat guest ay umuuwing mas matalino, hindi lang mas masaya.";
+export const PERSONALISATION_CLOSING: Localized<typeof EN.PERSONALISATION_CLOSING> = "Tutulungan ng mga nakaplanong tool ang guest na maunawaan ang sarili nilang training data.";
 
-export const MINDSET_INTRO: Localized<typeof EN.MINDSET_INTRO> = "Kulang ang physical training kung walang mental training.";
+export const MINDSET_INTRO: Localized<typeof EN.MINDSET_INTRO> = "Maaaring isabay ang mindset work sa physical training.";
 export const MINDSET: Localized<typeof EN.MINDSET> = [
-  { id: "focus", title: "Focus training", description: "Istrukturadong attention drills habang nagwo-workout at meditation practice na nagpapatalas ng konsentrasyon kahit maraming distraction." },
-  { id: "decisions", title: "Pagdedesisyon kahit pagod", description: "Cognitive tasks at mabilisang pag-iisip na challenge sa mga rest interval, para sa focus sa mga mahahalagang sandali." },
+  { id: "focus", title: "Focus training", description: "Istrukturadong attention drills habang nagwo-workout at opsyonal na meditation practice." },
+  { id: "decisions", title: "Pagdedesisyon kahit pagod", description: "Cognitive tasks at mabilisang pag-iisip na challenge sa piling rest intervals." },
   { id: "visualisation", title: "Visualization work", description: "Ginagabayang imagery bago ang mabibigat na workout at mental rehearsal ng mga sitwasyon sa kompetisyon." },
   { id: "sessions", title: "Ginagabayang mindset sessions", description: "Group workshops tungkol sa growth mindset, self-talk, stress reframing, goal-setting at kumpiyansa." },
 ];
@@ -227,16 +227,16 @@ export const COACHES_PLACEHOLDER: Localized<typeof EN.COACHES_PLACEHOLDER> = {
 };
 
 export const WELLNESS_PARTNERS: { id: string; title: string }[] = [
-  { id: "physio", title: "Mga lisensyadong physiotherapist" },
-  { id: "massage", title: "Mga massage therapist" },
-  { id: "nutrition", title: "Mga nutrition consultant" },
-  { id: "mental", title: "Mga mental performance coach" },
+  { id: "physio", title: "Nakaplanong physiotherapy providers" },
+  { id: "massage", title: "Nakaplanong massage providers" },
+  { id: "nutrition", title: "Nakaplanong nutrition providers" },
+  { id: "mental", title: "Nakaplanong mental-performance providers" },
 ];
-export const PARTNER_TERMS: Localized<typeof EN.PARTNER_TERMS> = "Sa request · sa pamamagitan ng partner";
+export const PARTNER_TERMS: Localized<typeof EN.PARTNER_TERMS> = "Nakaplano · kukumpirmahin pa ang provider";
 
 export const CORPORATE_BAND: Localized<typeof EN.CORPORATE_BAND> = {
   title: "Corporate groups at off-sites.",
-  body: "Team-building at wellness off-sites na may customized na programming: para sa mga kumpanyang naghahanap ng kakaibang venue para sa team off-site, leadership development, at wellness programming na talagang nakaka-engage sa mga kalahok. Dinisenyo para sa mga grupo ang recovery infrastructure.",
+  body: "Team-building at wellness off-sites na may customized na programming para sa mga kumpanyang nagpaplano ng team sessions, leadership activities, at active breaks. Maaaring isama sa group itinerary ang mga nakaplanong recovery space.",
   cta: { label: "Mag-inquire tungkol sa corporate groups", href: "/contact?enquiry=corporate" },
 };
 
@@ -271,7 +271,7 @@ export const PLATFORM_CARDS: Localized<typeof EN.PLATFORM_CARDS> = [
   { id: "booking", title: "Booking ng class at pasilidad", description: "Reservation para sa daily classes, open gym slots at access sa pasilidad." },
   { id: "membership", title: "Membership management", description: "Subscriptions, bayad at komunikasyon sa member sa iisang lugar." },
   { id: "camps", title: "Camp reservations", description: "Booking para sa multi-day training camps at travel packages." },
-  { id: "tracking", title: "Performance tracking", description: "I-log ang workouts, subaybayan ang progreso at tingnan ang pag-improve mo sa paglipas ng panahon." },
+  { id: "tracking", title: "Performance tracking", description: "I-log ang workouts at ikumpara ang inuulit na measurements sa paglipas ng panahon." },
 ];
 export const PLATFORM_COMING_SOON: Localized<typeof EN.PLATFORM_COMING_SOON> = ["Member app", "Online payments (cards, digital wallets, multi-currency)", "SMS reminders", "Virtual classes", "Daily WOD preview"];
 

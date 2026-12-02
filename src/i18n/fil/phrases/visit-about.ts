@@ -2,6 +2,11 @@
 // Filipino t() phrases for the visit-about pages/components (same rules as ../phrases.ts). One file per section so
 // sections can be localised in parallel without merge conflicts.
 export const PHRASES_VISIT_ABOUT: Readonly<Record<string, string>> = {
+  "Training camps, first-visit help, hybrid-race guides, group trips, and why Camarines Sur is built for training.":
+    "Training camps, tulong sa unang bisita, hybrid-race guides, group trips, at kung bakit swak ang Camarines Sur para sa training.",
+  "Independent hybrid-race preparation and travel checklists for Manila, Singapore, and Jakarta.":
+    "Independent na hybrid-race preparation at travel checklists para sa Manila, Singapore at Jakarta.",
+  "Athlete running during a hybrid training session": "Atletang tumatakbo sa hybrid training session",
   // ---------- /visit/camps ----------
   "Camps & trips": "Camps at trips",
   "Stage {n}": "Yugto {n}",
@@ -119,7 +124,9 @@ export const PHRASES_VISIT_ABOUT: Readonly<Record<string, string>> = {
   "Tap a question to open the answer. Can't find yours?": "I-tap ang tanong para makita ang sagot. Wala rito ang tanong mo?",
   "Terms still being set:": "Mga tuntuning itinatakda pa:",
   "Booking rules": "Booking rules",
-  "Passes and booking": "Passes at booking",
+  "Visiting and access": "Pagbisita at access",
+  "Booking and changes": "Booking at mga pagbabago",
+  "Facilities and recovery": "Facilities at recovery",
   "Prices and offers": "Presyo at mga alok",
   "More questions": "Iba pang tanong",
   "Contact the team": "Kontakin ang team",
@@ -242,9 +249,12 @@ export const PHRASES_VISIT_ABOUT: Readonly<Record<string, string>> = {
   "Published with the booking rules before opening.": "Ilalathala kasama ng booking rules bago magbukas.",
 
   // ---------- /visit/camps (packages) ----------
-  "Camp packages · Proposed rates": "Mga camp package · Proposed rates",
+  "Camp packages · Published rates": "Mga camp package · Published rates",
   "Pick your camp.": "Piliin ang camp mo.",
   "Send a camp request": "Magpadala ng camp request",
+  "Phase 2 · Inquiry only": "Phase 2 · Inquiry lang",
+  "Phase 2 concept; dates, facilitator, providers and final inclusions are confirmed before booking.":
+    "Phase 2 concept; kukumpirmahin ang petsa, facilitator, provider at final inclusions bago mag-book.",
   "Dates and places": "Petsa at puwesto",
   "Confirmed before booking.": "Kinukumpirma bago mag-book.",
   "Camp dates": "Petsa ng camp",
