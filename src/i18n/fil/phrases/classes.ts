@@ -48,8 +48,8 @@ export const PHRASES_CLASSES: Readonly<Record<string, string>> = {
   // ---------- /classes "Station classes at a glance" (StationGuide.tsx) + class-page specs line ----------
   "Station classes at a glance": "Mga station class sa isang tingin",
   "Pick your station.": "Piliin ang station mo.",
-  "Every station class is coach-led and scaled to you. Intensity runs on one scale: Easy, Moderate, High, Max.":
-    "May coach ang bawat station class at ini-scale ito sa iyo. Iisang scale ang intensity: Magaan, Katamtaman, Mataas, Todo.",
+  "Every station class is coach-led and scaled to you. Each class is rated Moderate → High or High.":
+    "May coach ang bawat station class at ini-scale ito sa iyo. Ang rating ng bawat class ay Katamtaman → Mataas o Mataas.",
   "Lengths are planned; the final length of each class is shown before booking opens.":
     "Nakaplano pa lang ang haba; ipapakita ang huling haba ng bawat class bago magbukas ang booking.",
   "Station": "Station",

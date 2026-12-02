@@ -120,7 +120,7 @@ export const filContent: DeepPartial<SiteContent> = {
         { id: "own-the-night", title: "Angkinin ang gabi", body: "Lingguhang training sa ilalim ng ilaw: Night Games, Friday Night Lights at night runs.", link: { label: "Alamin pa" } },
         { id: "competition", title: "Tuloy-tuloy na kompetisyon", body: "Laging may pinaghahandaan, laging may leaderboard na aakyatin, laging may hamong susubukan.", link: { label: "Alamin pa" } },
         { id: "food", title: "Performance food", body: "Hindi lang masarap ang pagkaing Pinoy: performance fuel din ito.", link: { label: "Alamin pa" } },
-        { id: "multi-sport", title: "Multi-sport village", body: "Ang kauna-unahang Multi-Sport Training Village sa Timog-Silangang Asya: puwede kang manatili nang ilang linggo nang hindi umuulit ng session.", link: { label: "Alamin pa" } },
+        { id: "multi-sport", title: "Multi-sport village", body: "Isang multi-sport training village: puwede kang manatili nang ilang linggo nang hindi umuulit ng session.", link: { label: "Alamin pa" } },
       ],
     },
     afterDark: {
