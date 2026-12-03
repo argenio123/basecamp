@@ -3,7 +3,7 @@
 // (src/i18n/locales/_catalog.json, written by scripts/collect-locale-strings.mjs):
 //   - valid JSON objects of English → translation strings;
 //   - every catalog string present and non-empty (missing ones fall back to English, so this is a warning, not an error);
-//   - every {placeholder} kept exactly; every number and ₱/US$ amount kept;
+//   - every {placeholder} kept exactly; every number and ₱/US$ amount kept (extra digits allowed, e.g. CJK month numbers);
 //   - protected names unchanged where the English has them (brand, tagline, places, partner, exercise brands).
 //   node scripts/check-locale-dicts.mjs            all languages
 //   node scripts/check-locale-dicts.mjs ko ja      only these
@@ -36,8 +36,10 @@ for (const l of locales) {
       const tr = dict[en];
       if (typeof tr !== "string" || !tr.trim()) { missing++; continue; }
       if (tokens(en, PLACEHOLDER) !== tokens(tr, PLACEHOLDER)) problems.push(`placeholders differ: ${JSON.stringify(en)} → ${JSON.stringify(tr)}`);
-      const nEn = digits(en.replace(PLACEHOLDER, "")), nTr = digits(tr.replace(PLACEHOLDER, ""));
-      if (nEn !== nTr) problems.push(`numbers differ: ${JSON.stringify(en)} → ${JSON.stringify(tr)}`);
+      // Every English number must survive; extra digits are allowed (month numbers in CJK dates: 2027年3月6日).
+      const trNums = digits(tr.replace(PLACEHOLDER, "")).split("|");
+      const lost = digits(en.replace(PLACEHOLDER, "")).split("|").filter((n) => n && !trNums.includes(n));
+      if (lost.length) problems.push(`number(s) ${lost.join(", ")} missing: ${JSON.stringify(en)} → ${JSON.stringify(tr)}`);
       for (const p of PROTECTED) if (en.includes(p) && !tr.includes(p)) problems.push(`"${p}" must stay as is: ${JSON.stringify(en)} → ${JSON.stringify(tr)}`);
     }
     for (const k of Object.keys(dict)) if (!catalog[kind].includes(k)) problems.push(`${kind}.json has a key not in the catalog: ${JSON.stringify(k).slice(0, 80)}`);

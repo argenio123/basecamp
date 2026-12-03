@@ -3,6 +3,7 @@
 // highlights) and point links at /fil pages where they exist.
 import type { SitePage, SiteSection } from "@/content/sitemap";
 import { DEFAULT_LOCALE, type Locale } from "./config";
+import { isDictLocale, uiText } from "./dicts";
 import { localizedHref } from "./paths";
 import { fmt, UI } from "./ui";
 
@@ -14,6 +15,15 @@ const pathOf = (href: string) => {
 /** A site-map page (or any { href, label, summary } item) with translated text and a localized link. */
 export function localizePage<T extends Pick<SitePage, "href" | "label"> & Partial<Pick<SitePage, "summary" | "tabLabel">>>(page: T, locale: Locale): T {
   if (locale === DEFAULT_LOCALE) return page;
+  if (isDictLocale(locale)) {
+    return {
+      ...page,
+      href: localizedHref(page.href, locale),
+      label: uiText(locale, page.label),
+      ...(page.summary !== undefined ? { summary: uiText(locale, page.summary) } : {}),
+      ...(page.tabLabel !== undefined ? { tabLabel: uiText(locale, page.tabLabel) } : {}),
+    };
+  }
   const s = UI[locale].pages[pathOf(page.href)];
   return {
     ...page,
@@ -27,6 +37,7 @@ export function localizePage<T extends Pick<SitePage, "href" | "label"> & Partia
 /** A menu highlight / link label: highlights[href], else the page label for its path, else English. */
 export function localizeLink(link: { href: string; label: string }, locale: Locale): { href: string; label: string } {
   if (locale === DEFAULT_LOCALE) return link;
+  if (isDictLocale(locale)) return { href: localizedHref(link.href, locale), label: uiText(locale, link.label) };
   const d = UI[locale];
   const page = d.pages[pathOf(link.href)];
   // Only borrow the page label when the English link label is that page's own name (not a custom phrase).
@@ -36,6 +47,16 @@ export function localizeLink(link: { href: string; label: string }, locale: Loca
 /** getSections() output in `locale`: section labels, menu text, highlights, overview and sub-pages. */
 export function localizeSections(sections: readonly SiteSection[], locale: Locale): SiteSection[] {
   if (locale === DEFAULT_LOCALE) return [...sections];
+  if (isDictLocale(locale)) {
+    return sections.map((section) => ({
+      ...section,
+      label: uiText(locale, section.label),
+      href: localizedHref(section.href, locale),
+      overview: localizePage(section.overview, locale),
+      pages: section.pages.map((p) => localizePage(p, locale)),
+      menu: { ...section.menu, text: uiText(locale, section.menu.text), imageAlt: uiText(locale, section.menu.imageAlt), highlights: section.menu.highlights.map((h) => localizeLink(h, locale)) },
+    }));
+  }
   const d = UI[locale];
   return sections.map((section) => {
     const s = d.sections[section.id];

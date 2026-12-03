@@ -36,13 +36,19 @@ export function lookup(dict: Dict, english: string): string | undefined {
 }
 
 /** Optional hook to record every English string looked up (scripts/collect-locale-strings.mjs; never set in production). */
-export type RecordKind = "t" | "tree";
+export type RecordKind = "t" | "tree" | "ui";
 let recorder: ((english: string, kind: RecordKind) => void) | null = null;
 export function setRecorder(fn: ((english: string, kind: RecordKind) => void) | null): void {
   recorder = fn;
 }
 export function record(english: string, kind: RecordKind = "tree"): void {
   if (recorder && english.trim()) recorder(english, kind);
+}
+
+/** One interface string in a dictionary language (site-map labels, menu text): the ui.json entry or the English. */
+export function uiText(locale: DictLocale, english: string): string {
+  record(english, "ui");
+  return lookup(UI_DICTS[locale], english) ?? english;
 }
 
 /** Keys never translated by dictionary: FIXED_KEYS plus enum-like values that code compares or parses (times are
