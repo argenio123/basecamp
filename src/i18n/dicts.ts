@@ -24,7 +24,12 @@ export type DictLocale = Exclude<Locale, "en" | "fil">;
 export const DICT_LOCALES: readonly DictLocale[] = ["bcl", "ceb", "ko", "ja", "zh", "ru", "pt", "es"];
 export const isDictLocale = (l: Locale): l is DictLocale => (DICT_LOCALES as readonly string[]).includes(l);
 
-export const UI_DICTS: Record<DictLocale, Dict> = { bcl: bclUi, ceb: cebUi, ko: koUi, ja: jaUi, zh: zhUi, ru: ruUi, pt: ptUi, es: esUi };
+const LOADED: Record<DictLocale, Dict> = { bcl: bclUi, ceb: cebUi, ko: koUi, ja: jaUi, zh: zhUi, ru: ruUi, pt: ptUi, es: esUi };
+/** Interface dictionaries. Empty in collection mode (scripts/collect-locale-strings.mjs), so every string is recorded in
+ *  English; I18N_COLLECT is never set in production and is undefined in the browser. */
+export const UI_DICTS: Record<DictLocale, Dict> = process.env.I18N_COLLECT
+  ? { bcl: {}, ceb: {}, ko: {}, ja: {}, zh: {}, ru: {}, pt: {}, es: {} }
+  : LOADED;
 
 /** Same whitespace rule as merge.ts: "a  b\n" and "a b" are the same key. */
 export const norm = (s: string) => s.replace(/\s+/g, " ").trim();

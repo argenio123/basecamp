@@ -3,16 +3,21 @@ import { redirect } from "next/navigation";
 import AccountSettingsNav from "@/components/members/AccountSettingsNav";
 import PrivacyControls from "@/components/members/PrivacyControls";
 import SystemSettingsForm from "@/components/members/SystemSettingsForm";
+import { getLocale, localHref } from "@/i18n/server";
+import { ACCOUNT_UI } from "@/i18n/ui-sections/account";
 import { getMemberProfile } from "@/lib/members/profile";
 import { currentMember } from "@/lib/members/session";
 import { loginHref } from "@/lib/members/types";
 
-export const metadata: Metadata = { title: "System settings", description: "Manage BaseCamp CamSur member-system preferences.", robots: { index: false, follow: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...ACCOUNT_UI[getLocale()].meta.settings, robots: { index: false, follow: false } };
+}
 export const instant = false;
 
 export default async function SystemSettingsPage() {
   const member = await currentMember();
-  if (!member) redirect(loginHref("/account/settings"));
+  if (!member) redirect(loginHref(localHref("/account/settings")));
+  const sy = ACCOUNT_UI[getLocale()].system;
   const profile = await getMemberProfile(member);
   const completeFields = [profile.firstName, profile.phone, profile.goal, profile.experience, profile.preferredTime, profile.contactPreference].filter(Boolean).length;
   const completion = Math.round((completeFields / 6) * 100);
@@ -26,8 +31,8 @@ export default async function SystemSettingsPage() {
           <AccountSettingsNav active="system" name={name} email={member.email} initials={initials} completion={completion} />
           <div className="ma-settings-content">
             <header className="ma-settings-page-head">
-              <p>System settings</p>
-              <h1>Preferences.</h1>
+              <p>{sy.eyebrow}</p>
+              <h1>{sy.title}</h1>
             </header>
             <SystemSettingsForm profile={profile} />
             <PrivacyControls email={member.email} />

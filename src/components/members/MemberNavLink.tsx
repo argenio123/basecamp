@@ -6,7 +6,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { logOut } from "@/lib/members/actions";
 import { getMemberMenuSummary } from "@/lib/members/profile-actions";
 import { LOGGED_OUT_KEY, loginHref, MEMBER_LOGIN_PATH, MEMBER_SIGNUP_PATH } from "@/lib/members/types";
-import { useUi } from "@/i18n/client";
+import { useLocale, useUi } from "@/i18n/client";
+import { localizedHref } from "@/i18n/paths";
 import { useMemberHint } from "./useMemberHint";
 
 type MemberNavLinkProps = {
@@ -18,6 +19,7 @@ type MemberNavLinkProps = {
 /** Header / mobile-menu account control: "Login" for visitors, "My account" for signed-in members. */
 export default function MemberNavLink({ className, signedInHref = "/account", signedInLabel: signedInLabelProp }: MemberNavLinkProps) {
   const ui = useUi();
+  const locale = useLocale();
   const signedInLabel = signedInLabelProp ?? ui.account.myAccount;
   const member = useMemberHint();
   const pathname = usePathname() || "/";
@@ -113,8 +115,8 @@ export default function MemberNavLink({ className, signedInHref = "/account", si
             </header>
             <nav aria-label={ui.account.shortcuts}>
               <ul className="mb-account-popover-links">
-                <li><Link className="mb-account-popover-link" href="/account" onClick={() => setAccountOpen(false)}><span>{ui.account.accountSettings}</span></Link></li>
-                <li><Link className="mb-account-popover-link" href="/account/settings" onClick={() => setAccountOpen(false)}><span>{ui.account.systemSettings}</span></Link></li>
+                <li><Link className="mb-account-popover-link" href={localizedHref("/account", locale)} onClick={() => setAccountOpen(false)}><span>{ui.account.accountSettings}</span></Link></li>
+                <li><Link className="mb-account-popover-link" href={localizedHref("/account/settings", locale)} onClick={() => setAccountOpen(false)}><span>{ui.account.systemSettings}</span></Link></li>
               </ul>
             </nav>
             <form action={logOut} onSubmit={handleLogOut}>

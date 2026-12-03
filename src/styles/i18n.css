@@ -66,3 +66,9 @@ a.lang-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px
 @media (prefers-reduced-motion: reduce) {
   .lang-trigger, .lang-caret, .lang-link { transition: none; }
 }
+
+/* ---------- System settings: Language row (SystemSettingsForm) ---------- */
+/* The row already says "Language", so the list's own heading is hidden; the options fill the row. */
+.ma-language .lang-panel-title { display: none; }
+.ma-language .lang-options { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ma-language .lang-link[aria-current] { border-color: currentColor; }

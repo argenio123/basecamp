@@ -193,7 +193,6 @@
  "Drop-ins & day passes": "ドロップイン・デイパス",
  "Drop-ins and day passes.": "ドロップインとデイパス。",
  "Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.": "ゾーンごとに営業時間が異なります。これはオープン日からの予定案で、オーナーの承認待ちです。最終的な営業時間はオープン前に確定します。",
- "Early access": "先行アクセス",
  "Early members": "アーリーメンバー",
  "Eligible classes open 14 days ahead, including today. Checkout holds an unpaid place for 15 minutes.": "対象のクラスは、当日を含む14日前から予約できます。決済画面では、未払いの枠を15分間確保します。",
  "Email": "メール",
@@ -608,7 +607,6 @@
  "What to bring": "持ち物",
  "What we can price today, and what is still to be confirmed.": "現時点で料金を出せるものと、まだ未確定のもの。",
  "What's included": "含まれるもの",
- "WhatsApp": "WhatsApp",
  "When are the first camps?": "最初のキャンプはいつですか？",
  "When does BaseCamp open?": "BaseCampはいつオープンしますか？",
  "When each zone is open.": "各ゾーンの営業時間。",
@@ -661,5 +659,6 @@
  "{n} athletes per camp.": "1キャンプあたりアスリート{n}名。",
  "{taken} of {cap} founding spots taken": "創設メンバー枠{cap}名のうち{taken}名が登録済み",
  "☀ Sunrise": "☀ 早朝",
- "☾ Night": "☾ 夜"
+ "☾ Night": "☾ 夜",
+ "Memberships": "メンバーシップ"
 }

@@ -4,6 +4,8 @@
 // CSRF protection relies on Next's built-in Origin/Host check for Server Actions.
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { isLocale } from "@/i18n/config";
+import { localizedHref } from "@/i18n/paths";
 import { eraseMember } from "@/lib/privacy/erase";
 import { clientIp } from "@/lib/rateLimit";
 import { createSharedLimiter } from "@/lib/sharedLimiter";
@@ -55,5 +57,6 @@ export async function deleteAccount(_prev: DeleteAccountResult, formData: FormDa
   await clearMemberCookies();
   // Redirect from the action itself (outside try/catch): the settings page would otherwise re-render without a
   // session and bounce to the log-in page before the confirmation could show.
-  redirect("/account/deleted");
+  const locale = text(formData, "locale");
+  redirect(localizedHref("/account/deleted", isLocale(locale) ? locale : "en"));
 }

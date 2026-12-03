@@ -1,13 +1,16 @@
 import Link from "next/link";
+import { getLocale, localHref } from "@/i18n/server";
+import { ACCOUNT_UI } from "@/i18n/ui-sections/account";
+import { fmt } from "@/i18n/ui";
 
 type SettingsArea = "profile" | "history" | "payments" | "system";
 type NavIconName = "profile" | "history" | "payments" | "system";
 
-const NAV_ITEMS: Array<{ label: string; href: string; icon: NavIconName; area: SettingsArea }> = [
-  { label: "Account profile", href: "/account", icon: "profile", area: "profile" },
-  { label: "Activity history", href: "/account/history", icon: "history", area: "history" },
-  { label: "Payments", href: "/account/payments", icon: "payments", area: "payments" },
-  { label: "System settings", href: "/account/settings", icon: "system", area: "system" },
+const NAV_ITEMS: Array<{ href: string; icon: NavIconName; area: SettingsArea }> = [
+  { href: "/account", icon: "profile", area: "profile" },
+  { href: "/account/history", icon: "history", area: "history" },
+  { href: "/account/payments", icon: "payments", area: "payments" },
+  { href: "/account/settings", icon: "system", area: "system" },
 ];
 
 function NavIcon({ name }: { name: NavIconName }) {
@@ -18,25 +21,26 @@ function NavIcon({ name }: { name: NavIconName }) {
 }
 
 export default function AccountSettingsNav({ active, name, email, initials, completion }: { active: SettingsArea; name: string; email: string; initials: string; completion: number }) {
+  const ui = ACCOUNT_UI[getLocale()].nav;
   return (
-    <aside className="ma-settings-sidebar" aria-label="Account settings navigation">
-      <header className="ma-sidebar-head"><span>Settings</span><h2>Settings &amp; privacy</h2></header>
+    <aside className="ma-settings-sidebar" aria-label={ui.aria}>
+      <header className="ma-sidebar-head"><span>{ui.eyebrow}</span><h2>{ui.title}</h2></header>
       <div className="ma-sidebar-member">
         <span className="ma-sidebar-avatar" aria-hidden="true">{initials}</span>
-        <div><strong>{name || "BaseCamp member"}</strong><small>{email}</small></div>
+        <div><strong>{name || ui.member}</strong><small>{email}</small></div>
       </div>
-      <div className="ma-sidebar-progress" aria-label={`${completion}% profile complete`}>
-        <span><b>Profile</b><small>{completion}% complete</small></span>
+      <div className="ma-sidebar-progress" aria-label={fmt(ui.progressAria, { n: completion })}>
+        <span><b>{ui.profile}</b><small>{fmt(ui.complete, { n: completion })}</small></span>
         <i aria-hidden="true"><b style={{ width: `${completion}%` }} /></i>
       </div>
       <nav>
-        <p>Manage your account</p>
+        <p>{ui.manage}</p>
         {NAV_ITEMS.map((item) => {
           const selected = item.area === active;
           return (
-            <Link key={item.href} href={item.href} className={selected ? "is-active" : undefined} aria-current={selected ? "page" : undefined}>
+            <Link key={item.href} href={localHref(item.href)} className={selected ? "is-active" : undefined} aria-current={selected ? "page" : undefined}>
               <span><NavIcon name={item.icon} /></span>
-              <span><strong>{item.label}</strong></span>
+              <span><strong>{ui.items[item.area]}</strong></span>
             </Link>
           );
         })}

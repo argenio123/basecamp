@@ -2,29 +2,23 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import AccountSettingsNav from "@/components/members/AccountSettingsNav";
 import AccountForms from "@/components/members/AccountForms";
+import { getLocale, localHref } from "@/i18n/server";
+import { ACCOUNT_UI } from "@/i18n/ui-sections/account";
 import { getMemberProfile } from "@/lib/members/profile";
 import { currentMember } from "@/lib/members/session";
 import { loginHref } from "@/lib/members/types";
 
-export const metadata: Metadata = {
-  title: "My BaseCamp",
-  description: "Manage your BaseCamp CamSur member profile and training preferences.",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...ACCOUNT_UI[getLocale()].meta.profile, robots: { index: false, follow: false } };
+}
 
 export const instant = false;
 
-const GOALS: Record<string, string> = {
-  strength: "Build strength",
-  conditioning: "Improve conditioning",
-  mobility: "Move better",
-  recovery: "Prioritize recovery",
-  competition: "Prepare to compete",
-};
-
 export default async function MemberAccountPage() {
   const member = await currentMember();
-  if (!member) redirect(loginHref("/account"));
+  if (!member) redirect(loginHref(localHref("/account")));
+  const ui = ACCOUNT_UI[getLocale()];
+  const p = ui.profile;
   const profile = await getMemberProfile(member);
   const completeFields = [profile.firstName, profile.phone, profile.goal, profile.experience, profile.preferredTime, profile.contactPreference].filter(Boolean).length;
   const completion = Math.round((completeFields / 6) * 100);
@@ -39,14 +33,14 @@ export default async function MemberAccountPage() {
 
           <div className="ma-settings-content">
             <header className="ma-settings-page-head">
-              <p>Account settings</p>
-              <h1>Your account.</h1>
+              <p>{p.eyebrow}</p>
+              <h1>{p.title}</h1>
             </header>
 
             <div className="ma-summary">
-              <div><span>Your focus</span><strong>{GOALS[profile.goal] ?? "Choose a training goal"}</strong></div>
-              <div><span>Preferred window</span><strong>{profile.preferredTime ? `${profile.preferredTime[0].toUpperCase()}${profile.preferredTime.slice(1)}` : "Set your training time"}</strong></div>
-              <div><span>Profile status</span><strong>{completion === 100 ? "Ready for coaching" : "A few details left"}</strong></div>
+              <div><span>{p.focus}</span><strong>{(ui.options.goal as Record<string, string>)[profile.goal] ?? p.chooseGoal}</strong></div>
+              <div><span>{p.window}</span><strong>{(ui.options.time as Record<string, string>)[profile.preferredTime] ?? p.setTime}</strong></div>
+              <div><span>{p.status}</span><strong>{completion === 100 ? p.ready : p.left}</strong></div>
             </div>
 
             <AccountForms email={member.email} profile={profile} />

@@ -24,10 +24,16 @@ export const LOCALIZED_PATHS: readonly string[] = ["/", "/membership", "/visit",
  */
 export const KEY_PATHS: readonly string[] = ["/", "/membership/price-guide", "/visit", "/visit/camps", "/visit/getting-here", "/visit/first-visit", "/schedule/timetable", "/about/faq", "/contact"];
 
+/**
+ * The member account area ("Settings & privacy"), in every language (3 Dec 2026): a member who chose a language keeps
+ * it in their settings and privacy controls. Route files: scripts/gen-locale-routes.mjs (Filipino included).
+ */
+export const ACCOUNT_PATHS: readonly string[] = ["/account", "/account/history", "/account/payments", "/account/settings", "/account/deleted"];
+
 /** English paths that have a page in `locale`. */
 export function pathsFor(locale: Locale): readonly string[] {
   if (locale === DEFAULT_LOCALE) return [];
-  return locale === "fil" ? LOCALIZED_PATHS : KEY_PATHS;
+  return [...(locale === "fil" ? LOCALIZED_PATHS : KEY_PATHS), ...ACCOUNT_PATHS];
 }
 
 const PREFIXED = LOCALES.filter((l) => LOCALE_PREFIX[l]);

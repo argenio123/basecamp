@@ -193,7 +193,6 @@
  "Drop-ins & day passes": "Drop-in asin day pass",
  "Drop-ins and day passes.": "Drop-in asin day pass.",
  "Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.": "May kanya-kanyang oras an lambang zone. Suhestiyon pa ini poon sa aldaw nin pagbukas, hinahalat an pag-aprobar kan may-ari; kukumpirmahon an final na oras bago magbukas.",
- "Early access": "Early access",
  "Early members": "Early members",
  "Eligible classes open 14 days ahead, including today. Checkout holds an unpaid place for 15 minutes.": "Nabubukas an mga eligible na class 14 aldaw bago, kaiba an ngonyan na aldaw. Ihahalat kan checkout an dai pa nababayadan na slot sa laog nin 15 minuto.",
  "Email": "Email",
@@ -608,7 +607,6 @@
  "What to bring": "Ano an darahon",
  "What we can price today, and what is still to be confirmed.": "An mga may presyo na ngonyan, asin an mga kukumpirmahon pa.",
  "What's included": "Ano an kaiba",
- "WhatsApp": "WhatsApp",
  "When are the first camps?": "Nuarin an enot na mga camp?",
  "When does BaseCamp open?": "Nuarin mabukas an BaseCamp?",
  "When each zone is open.": "Kun nuarin bukas an lambang zone.",
@@ -661,5 +659,6 @@
  "{n} athletes per camp.": "{n} na atleta kada camp.",
  "{taken} of {cap} founding spots taken": "{taken} sa {cap} na founding spots an nakua na",
  "☀ Sunrise": "☀ Pagsirang kan aldaw",
- "☾ Night": "☾ Banggi"
+ "☾ Night": "☾ Banggi",
+ "Memberships": "Mga membership"
 }

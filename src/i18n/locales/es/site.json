@@ -193,7 +193,6 @@
  "Drop-ins & day passes": "Drop-ins y pases de día",
  "Drop-ins and day passes.": "Drop-ins y pases de día.",
  "Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.": "Cada zona tiene su propio horario. Estos horarios son propuestos desde el día de apertura, pendientes de la aprobación del propietario; el horario final se confirma antes de abrir.",
- "Early access": "Acceso anticipado",
  "Early members": "Miembros anticipados",
  "Eligible classes open 14 days ahead, including today. Checkout holds an unpaid place for 15 minutes.": "Las clases elegibles se abren con 14 días de antelación, incluido hoy. Al iniciar el pago, la plaza queda retenida sin pagar durante 15 minutos.",
  "Email": "Correo electrónico",
@@ -608,7 +607,6 @@
  "What to bring": "Qué traer",
  "What we can price today, and what is still to be confirmed.": "Lo que ya tiene precio y lo que aún está por confirmar.",
  "What's included": "Qué incluye",
- "WhatsApp": "WhatsApp",
  "When are the first camps?": "¿Cuándo son los primeros campamentos?",
  "When does BaseCamp open?": "¿Cuándo abre BaseCamp?",
  "When each zone is open.": "Cuándo abre cada zona.",
@@ -661,5 +659,6 @@
  "{n} athletes per camp.": "{n} atletas por campamento.",
  "{taken} of {cap} founding spots taken": "{taken} de {cap} plazas fundadoras ocupadas",
  "☀ Sunrise": "☀ Amanecer",
- "☾ Night": "☾ Noche"
+ "☾ Night": "☾ Noche",
+ "Memberships": "Membresías"
 }

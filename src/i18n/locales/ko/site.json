@@ -193,7 +193,6 @@
  "Drop-ins & day passes": "드롭인 & 1일 이용권",
  "Drop-ins and day passes.": "드롭인과 1일 이용권.",
  "Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.": "구역마다 운영 시간이 다릅니다. 아래 시간은 오픈일 기준으로 오너 승인을 위해 제안된 것이며, 최종 운영 시간은 오픈 전에 확정됩니다.",
- "Early access": "얼리 액세스",
  "Early members": "얼리 멤버",
  "Eligible classes open 14 days ahead, including today. Checkout holds an unpaid place for 15 minutes.": "대상 클래스는 당일을 포함해 14일 전부터 예약할 수 있습니다. 결제 단계에서는 미결제 자리를 15분 동안 확보해 둡니다.",
  "Email": "이메일",
@@ -608,7 +607,6 @@
  "What to bring": "준비물",
  "What we can price today, and what is still to be confirmed.": "현재 가격을 정할 수 있는 항목과 아직 추후 확정인 항목.",
  "What's included": "포함 사항",
- "WhatsApp": "WhatsApp",
  "When are the first camps?": "첫 캠프는 언제인가요?",
  "When does BaseCamp open?": "BaseCamp는 언제 오픈하나요?",
  "When each zone is open.": "구역별 운영 시간.",
@@ -661,5 +659,6 @@
  "{n} athletes per camp.": "캠프당 선수 {n}명.",
  "{taken} of {cap} founding spots taken": "창립 멤버 {cap}자리 중 {taken}자리 마감",
  "☀ Sunrise": "☀ 해 뜰 무렵",
- "☾ Night": "☾ 밤"
+ "☾ Night": "☾ 밤",
+ "Memberships": "멤버십"
 }

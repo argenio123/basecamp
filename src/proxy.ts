@@ -26,4 +26,12 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL("/login", request.url));
 }
 
-export const config = { matcher: ["/admin", "/admin/:path*", "/account", "/account/settings", "/account/history", "/account/payments", "/pay", "/pay/:path*"] };
+// The member pages also exist in every other language (/fil/account, /ko/account/settings…): the same gate applies.
+// Matchers must be static strings (proxy.md), so the locale list is written out here (src/i18n/config.ts LOCALE_PREFIX).
+export const config = {
+  matcher: [
+    "/admin", "/admin/:path*", "/account", "/account/settings", "/account/history", "/account/payments", "/pay", "/pay/:path*",
+    "/:locale(fil|bcl|ceb|ko|ja|zh|ru|pt|es)/account", "/:locale(fil|bcl|ceb|ko|ja|zh|ru|pt|es)/account/settings",
+    "/:locale(fil|bcl|ceb|ko|ja|zh|ru|pt|es)/account/history", "/:locale(fil|bcl|ceb|ko|ja|zh|ru|pt|es)/account/payments",
+  ],
+};

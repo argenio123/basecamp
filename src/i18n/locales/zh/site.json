@@ -193,7 +193,6 @@
  "Drop-ins & day passes": "单次入场与日票",
  "Drop-ins and day passes.": "单次入场与日票。",
  "Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.": "各区域营业时间各自独立。以下为开业首日起的拟定时间，待业主审批；最终时间将在开业前确认。",
- "Early access": "抢先体验",
  "Early members": "早期会员",
  "Eligible classes open 14 days ahead, including today. Checkout holds an unpaid place for 15 minutes.": "符合条件的课程提前 14 天开放预约（含当天）。结账时会为未付款的名额保留 15 分钟。",
  "Email": "电子邮箱",
@@ -608,7 +607,6 @@
  "What to bring": "携带物品",
  "What we can price today, and what is still to be confirmed.": "目前可以定价的项目，以及仍待确认的事项。",
  "What's included": "包含内容",
- "WhatsApp": "WhatsApp",
  "When are the first camps?": "首批训练营什么时候举办？",
  "When does BaseCamp open?": "BaseCamp 什么时候开业？",
  "When each zone is open.": "各区域开放时间。",
@@ -661,5 +659,6 @@
  "{n} athletes per camp.": "每期训练营 {n} 名运动员。",
  "{taken} of {cap} founding spots taken": "已有 {taken}/{cap} 个创始会员名额被认领",
  "☀ Sunrise": "☀ 日出",
- "☾ Night": "☾ 夜间"
+ "☾ Night": "☾ 夜间",
+ "Memberships": "会员"
 }

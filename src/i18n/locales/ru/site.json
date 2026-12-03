@@ -193,7 +193,6 @@
  "Drop-ins & day passes": "Разовые посещения и дневные пропуска",
  "Drop-ins and day passes.": "Разовые посещения и дневные пропуска.",
  "Each zone keeps its own hours. These are proposed from the opening day for the owner's sign-off; final hours are confirmed before opening.": "У каждой зоны свои часы работы. Они предварительные с первого дня работы и ждут утверждения владельцем; окончательные часы подтвердим до открытия.",
- "Early access": "Ранний доступ",
  "Early members": "Первые члены клуба",
  "Eligible classes open 14 days ahead, including today. Checkout holds an unpaid place for 15 minutes.": "Запись на подходящие занятия открывается за 14 дней, включая сегодня. При оформлении неоплаченное место держится 15 минут.",
  "Email": "Эл. почта",
@@ -608,7 +607,6 @@
  "What to bring": "Что взять с собой",
  "What we can price today, and what is still to be confirmed.": "Что мы можем оценить сегодня и что ещё уточняется.",
  "What's included": "Что включено",
- "WhatsApp": "WhatsApp",
  "When are the first camps?": "Когда первые кэмпы?",
  "When does BaseCamp open?": "Когда открывается BaseCamp?",
  "When each zone is open.": "Когда открыта каждая зона.",
@@ -661,5 +659,6 @@
  "{n} athletes per camp.": "{n} спортсменов на кэмп.",
  "{taken} of {cap} founding spots taken": "Занято {taken} из {cap} мест первого набора",
  "☀ Sunrise": "☀ Рассвет",
- "☾ Night": "☾ Ночь"
+ "☾ Night": "☾ Ночь",
+ "Memberships": "Абонементы"
 }
