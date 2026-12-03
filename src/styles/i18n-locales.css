@@ -45,3 +45,36 @@ html:is([lang="bcl"], [lang="ceb"], [lang="es"], [lang="pt"], [lang="ru"]) :is(h
 @media (max-width: 1040px) {
   html:not([lang="en"], [lang="fil"]) .destination-intro .hm-intro-title { white-space: normal; text-wrap: balance; }
 }
+
+/* ===== 3 Dec 2026 fixes from screenshots (Japanese header, Russian hero) ===== */
+
+/* ---------- display headings in scripts Gretaros cannot draw ---------- */
+/* One heavy system face for the whole heading (Latin words included), real line spacing for the taller glyphs, and
+   no negative tracking (it was tuned for Gretaros). */
+html:is([lang="ru"], [lang="ko"], [lang="ja"], [lang="zh-Hans"]) .font-display { font-family: var(--font-display); font-weight: 800; letter-spacing: 0; }
+html[lang="ru"] :is(.font-display, h1, h2) { line-height: 1.08; }
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) :is(.font-display, h1, h2) { line-height: 1.22; }
+html[lang="ru"] .font-display { letter-spacing: -.01em; }
+
+/* ---------- header menu labels: never break inside a word ---------- */
+/* Japanese and Chinese may break between any two characters, so "スケジュール" split as "スケジュー/ル". Labels stay on
+   one line; CJK drops the Latin tracking, and every non-English menu tightens its gaps and size on narrower desktops. */
+html:not([lang="en"]) :is(.site-header .desktop-nav-group > a, .site-header .nv-trigger, .site-header .header-actions .button) { white-space: nowrap; word-break: keep-all; }
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) :is(.site-header .desktop-nav-group > a, .site-header .nv-trigger, .site-header .header-actions .button) { letter-spacing: 0; }
+html:not([lang="en"]) .desktop-nav-group { gap: clamp(14px, 1.5vw, 30px); }
+@media (min-width: 1221px) and (max-width: 1600px) {
+  html:not([lang="en"]) :is(.site-header .desktop-nav-group > a, .site-header .nv-trigger) { font-size: 12.5px; }
+  html:not([lang="en"]) .desktop-nav-group { gap: clamp(12px, 1.2vw, 22px); }
+  html:not([lang="en"]) .lang-trigger { padding-inline: 10px; }
+}
+/* Very long labels (Russian, Portuguese) fall back to the language code in the header button sooner. */
+@media (min-width: 1221px) and (max-width: 1440px) {
+  html:is([lang="ru"], [lang="pt"], [lang="es"], [lang="bcl"], [lang="ceb"]) .lang-trigger-name { display: none; }
+  html:is([lang="ru"], [lang="pt"], [lang="es"], [lang="bcl"], [lang="ceb"]) .lang-trigger-code { display: inline; }
+}
+
+/* ---------- eyebrows, chips and buttons ---------- */
+/* Uppercase Cyrillic is wide: buttons and eyebrows wrap instead of overflowing, and CJK labels never break mid-word. */
+html[lang="ru"] :is(.button, .hm-hero-actions a, [class*="eyebrow"], [class*="-status"]) { overflow-wrap: anywhere; }
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) :is(.button, a[class*="button"], [class*="eyebrow"], [class*="chip"], [class*="pill"], [class*="-tag"], [class*="-label"]) { word-break: keep-all; }
+html:is([lang="pt"], [lang="ru"], [lang="es"]) :is(.button, a[class*="button"]) { text-wrap: balance; }

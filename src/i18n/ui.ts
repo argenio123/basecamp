@@ -53,7 +53,7 @@ const en = {
     /** Added to an option whose language has no version of this page. */
     homeOnly: "Opens the home page in that language",
     groups: { local: "Philippines", international: "International" },
-    note: "Filipino covers the whole site. The other languages cover the main visitor pages; the rest shows in English.",
+    note: "Every page is available in each language, except the privacy and terms pages, which stay in English and Filipino.",
   },
   common: {
     join: "Join",
@@ -398,7 +398,7 @@ const fil: UiDict = {
     current: "Wika: {language}. Palitan ang wika",
     homeOnly: "Bubukas ang home page sa wikang iyon",
     groups: { local: "Pilipinas", international: "Internasyonal" },
-    note: "Nasa Filipino ang buong site. Ang ibang wika ay para sa mga pangunahing pahina para sa bisita; nasa English ang iba.",
+    note: "Available ang bawat pahina sa bawat wika, maliban sa privacy at terms, na nasa English at Filipino lang.",
   },
   common: {
     join: "Sumali",

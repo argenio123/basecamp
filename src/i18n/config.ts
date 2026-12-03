@@ -1,7 +1,7 @@
 // Locales (design: src/i18n/README.md). Client-safe: pure data and pure functions, no server-only imports.
 // English stays at "/…" (unchanged URLs); every other language lives under its own prefix ("/fil", "/ko", …).
-// Filipino covers the whole site. The other languages (added 3 Dec 2026) cover the key visitor pages
-// (KEY_PATHS in ./paths.ts) and fall back to the English page everywhere else.
+// Every language covers the same public pages and the member account area (./paths.ts pathsFor); the privacy and terms
+// pages stay English (and Filipino). Filipino uses structured overlays, the others dictionaries (./dicts.ts).
 
 export const LOCALES = ["en", "fil", "bcl", "ceb", "ko", "ja", "zh", "ru", "pt", "es"] as const;
 export type Locale = (typeof LOCALES)[number];

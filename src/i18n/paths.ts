@@ -17,12 +17,6 @@ import { PATHS_SHARED } from "./localized/shared";
 // Section lists live in src/i18n/localized/* so sections can be localised in parallel without merge conflicts.
 export const LOCALIZED_PATHS: readonly string[] = ["/", "/membership", "/visit", "/contact", ...PATHS_CLASSES, ...PATHS_FACILITIES, ...PATHS_MEMBERSHIP, ...PATHS_SCHEDULE, ...PATHS_VISIT_ABOUT, ...PATHS_SHARED];
 
-/**
- * The key visitor pages every other language covers (3 Dec 2026): home, prices, visit, camps, getting here, first
- * visit, timetable, FAQ and contact. A route file for each exists under src/app/<locale>/ (scripts/gen-locale-routes.mjs);
- * every other page stays English for those languages.
- */
-export const KEY_PATHS: readonly string[] = ["/", "/membership/price-guide", "/visit", "/visit/camps", "/visit/getting-here", "/visit/first-visit", "/schedule/timetable", "/about/faq", "/contact"];
 
 /**
  * The member account area ("Settings & privacy"), in every language (3 Dec 2026): a member who chose a language keeps
@@ -33,7 +27,9 @@ export const ACCOUNT_PATHS: readonly string[] = ["/account", "/account/history",
 /** English paths that have a page in `locale`. */
 export function pathsFor(locale: Locale): readonly string[] {
   if (locale === DEFAULT_LOCALE) return [];
-  return [...(locale === "fil" ? LOCALIZED_PATHS : KEY_PATHS), ...ACCOUNT_PATHS];
+  // Every language covers the same public pages as Filipino (3 Dec 2026: buttons on a translated page must not drop the
+  // visitor back into English). The dictionary languages' route files mirror the Filipino ones (gen-locale-routes.mjs).
+  return [...LOCALIZED_PATHS, ...ACCOUNT_PATHS];
 }
 
 const PREFIXED = LOCALES.filter((l) => LOCALE_PREFIX[l]);
