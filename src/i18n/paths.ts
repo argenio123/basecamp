@@ -24,12 +24,18 @@ export const LOCALIZED_PATHS: readonly string[] = ["/", "/membership", "/visit",
  */
 export const ACCOUNT_PATHS: readonly string[] = ["/account", "/account/history", "/account/payments", "/account/settings", "/account/deleted"];
 
+/**
+ * The member log-in and sign-up pages, in every language (3 Dec 2026). Their route files sit in the (auth) route group
+ * with a localized layout (the shared frame beside the card). Route files: scripts/gen-locale-routes.mjs.
+ */
+export const AUTH_PATHS: readonly string[] = ["/account/login", "/account/signup"];
+
 /** English paths that have a page in `locale`. */
 export function pathsFor(locale: Locale): readonly string[] {
   if (locale === DEFAULT_LOCALE) return [];
   // Every language covers the same public pages as Filipino (3 Dec 2026: buttons on a translated page must not drop the
   // visitor back into English). The dictionary languages' route files mirror the Filipino ones (gen-locale-routes.mjs).
-  return [...LOCALIZED_PATHS, ...ACCOUNT_PATHS];
+  return [...LOCALIZED_PATHS, ...ACCOUNT_PATHS, ...AUTH_PATHS];
 }
 
 const PREFIXED = LOCALES.filter((l) => LOCALE_PREFIX[l]);

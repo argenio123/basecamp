@@ -7,7 +7,7 @@ import { logOut } from "@/lib/members/actions";
 import { getMemberMenuSummary } from "@/lib/members/profile-actions";
 import { LOGGED_OUT_KEY, loginHref, MEMBER_LOGIN_PATH, MEMBER_SIGNUP_PATH } from "@/lib/members/types";
 import { useLocale, useUi } from "@/i18n/client";
-import { localizedHref } from "@/i18n/paths";
+import { basePath, localizedHref } from "@/i18n/paths";
 import { useMemberHint } from "./useMemberHint";
 
 type MemberNavLinkProps = {
@@ -134,7 +134,7 @@ export default function MemberNavLink({ className, signedInHref = "/account", si
     );
   }
   // The log-in and sign-up pages have their own Log in / Sign up tabs on the card, so no header button there.
-  if (pathname === MEMBER_LOGIN_PATH || pathname === MEMBER_SIGNUP_PATH) return null;
+  if (basePath(pathname) === MEMBER_LOGIN_PATH || basePath(pathname) === MEMBER_SIGNUP_PATH) return null;
   return (
     <Link href={loginHref(pathname)} className={className} data-member-state="signed-out" aria-label={ui.account.memberLogin}>
       {ui.common.login}

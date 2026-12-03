@@ -5,6 +5,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { verifySession } from "@/lib/auth/token";
 import { MEMBER_COOKIE, verifyMemberSession } from "@/lib/members/token";
+import { loginHref } from "@/lib/members/types";
 
 // The sign-in page lives at /login (outside the matcher); next.config.ts permanently redirects /admin/login → /login,
 // and config redirects run before Proxy.
@@ -13,9 +14,8 @@ export function proxy(request: NextRequest) {
   // early access and booking requests are public, so visitors only meet the log-in when they pay.
   if (!request.nextUrl.pathname.startsWith("/admin")) {
     if (verifyMemberSession(request.cookies.get(MEMBER_COOKIE)?.value ?? "", Date.now())) return NextResponse.next();
-    const login = new URL("/account/login", request.url);
-    login.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
-    return NextResponse.redirect(login);
+    // The log-in page opens in the page's language (/ko/account → /ko/account/login).
+    return NextResponse.redirect(new URL(loginHref(`${request.nextUrl.pathname}${request.nextUrl.search}`), request.url));
   }
   const ok = verifySession(request.cookies.get("bc_admin_session")?.value ?? "", Date.now());
   if (ok) return NextResponse.next();
