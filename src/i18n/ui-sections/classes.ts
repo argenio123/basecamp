@@ -3,12 +3,13 @@
 // ../ui.ts so sections can be localised in parallel; pick with CLASSES_UI[useLocale()] (@/i18n/client), fill
 // {placeholders} with fmt() from ../ui.
 import type { Locale } from "../config";
+import { withDictLocales } from "../dicts";
 
 type ClassesUi = {
   coverflow: { carousel: string; previous: string; next: string; choose: string; show: string; showing: string };
 };
 
-export const CLASSES_UI: Record<Locale, ClassesUi> = {
+export const CLASSES_UI: Record<Locale, ClassesUi> = withDictLocales({
   en: {
     coverflow: {
       carousel: "Training programs",
@@ -29,4 +30,4 @@ export const CLASSES_UI: Record<Locale, ClassesUi> = {
       showing: "Ipinapakita ang {title}: {description}",
     },
   },
-};
+});

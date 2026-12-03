@@ -63,7 +63,7 @@ export default function MobileNav({ sections }: { sections: SiteSection[] }) {
         <div className="nv-mobile-extras">
           <MemberNavLink className="nv-mobile-login" />
           <Link href={localizedHref(FOUNDING_HREF, locale)}>{ui.header.becomeEarlyMember}</Link>
-          <LanguageSwitcher className="nv-mobile-lang" tone="dark" />
+          <LanguageSwitcher className="nv-mobile-lang" tone="dark" variant="list" />
         </div>
       </div>
     </details>

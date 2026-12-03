@@ -4,7 +4,8 @@
 // Read it with `SCHEDULE_UI[useLocale()]` (src/i18n/client.ts). Data strings from src/data/programs-static.ts
 // (weekday names, session categories, caption) are not here: the server pages pass them in as props via getData().
 // Placeholders such as {price} are filled with fmt() from src/i18n/ui.ts.
-import type { Locale } from "../config";
+import { DATE_LOCALE, type Locale } from "../config";
+import { withDictLocales } from "../dicts";
 
 const en = {
   /** Intl locale for dates shown in the timetable (Manila wall clock). */
@@ -267,4 +268,4 @@ const fil: ScheduleUi = {
   },
 };
 
-export const SCHEDULE_UI: Record<Locale, ScheduleUi> = { en, fil };
+export const SCHEDULE_UI: Record<Locale, ScheduleUi> = withDictLocales({ en, fil }, (ui, l) => ({ ...ui, dateLocale: DATE_LOCALE[l], dayLocale: DATE_LOCALE[l] }));

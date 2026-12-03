@@ -4,6 +4,7 @@
 // cannot call t(). Server callers pass `locale={getLocale()}`; client callers pass useLocale(). `{name}` placeholders
 // are filled by fmt() from ../ui.ts.
 import type { Locale } from "../config";
+import { withDictLocales } from "../dicts";
 
 const en = {
   proposedRate: "Published rate",
@@ -31,4 +32,4 @@ const fil: MembershipUi = {
   title: "May rate para sa bawat rhythm.",
 };
 
-export const MEMBERSHIP_UI: Record<Locale, MembershipUi> = { en, fil };
+export const MEMBERSHIP_UI: Record<Locale, MembershipUi> = withDictLocales({ en, fil });

@@ -12,7 +12,9 @@
 //   renders the locale-specific parts explicitly (Footer locale prop) or on the client (useLocale()).
 import { cache } from "react";
 import { DEFAULT_LOCALE, type Locale } from "./config";
+import { DICT_LOCALES, isDictLocale, record } from "./dicts";
 import { FIL_PHRASES } from "./fil/phrases";
+import { SITE_DICTS } from "./site-dicts";
 import { localizedHref } from "./paths";
 import { fmt, UI, type UiDict } from "./ui";
 
@@ -28,11 +30,15 @@ export function getLocale(): Locale {
   return store().locale;
 }
 
-const PHRASES: Record<Locale, Readonly<Record<string, string>>> = { en: {}, fil: FIL_PHRASES };
+const PHRASES = {
+  en: {}, fil: FIL_PHRASES,
+  ...Object.fromEntries(DICT_LOCALES.map((l) => [l, SITE_DICTS[l]])),
+} as Record<Locale, Readonly<Record<string, string>>>;
 
 /** Translates one English phrase into `locale`, or returns it unchanged (English fallback). */
 export function translate(english: string, locale: Locale, vars?: Record<string, string | number>): string {
-  const phrase = PHRASES[locale][english];
+  if (isDictLocale(locale)) record(english, "t");
+  const phrase = PHRASES[locale][english] ?? (isDictLocale(locale) ? PHRASES[locale][english.replace(/\s+/g, " ").trim()] : undefined);
   return fmt(phrase && phrase.trim() ? phrase : english, vars);
 }
 

@@ -1,30 +1,68 @@
-/* Language switcher (src/components/i18n/LanguageSwitcher.tsx). Prefixed lang-switch so nothing leaks. */
-.lang-switch { display: inline-flex; align-items: center; gap: 0; font-family: var(--font-poppins), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-.lang-switch-item { display: inline-flex; align-items: center; }
-.lang-switch-sep { padding-inline: 2px; opacity: .45; }
-.lang-switch-link { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding-inline: 6px; color: inherit; text-decoration: none; opacity: .72; transition: opacity .2s ease, color .2s ease; }
-.lang-switch-link[aria-current] { font-weight: 800; opacity: 1; }
-a.lang-switch-link:hover, a.lang-switch-link:focus-visible { opacity: 1; color: var(--signal); }
-a.lang-switch-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.lang-switch--dark a.lang-switch-link:hover, .lang-switch--dark a.lang-switch-link:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-/* Header: beside LOGIN on desktop; below 1221px the mobile menu carries it (nav.css hides LOGIN at the same width). */
-.header-actions .header-lang { margin-right: 2px; font-size: 13px; }
-.header-actions .header-lang .lang-switch-link { opacity: .9; }
-@media (max-width: 1220px) { .header-actions .header-lang { display: none; } }
-/* Mobile menu row. */
-.nv-mobile-extras .nv-mobile-lang { justify-content: center; min-height: 48px; }
-.nv-mobile-extras .nv-mobile-lang a.lang-switch-link { min-height: 44px; }
-/* Footer bottom bar. */
-.footer-bottom .footer-lang { font-size: 11px; color: inherit; }
-@media (prefers-reduced-motion: reduce) { .lang-switch-link { transition: none; } }
-/* Filipino nav labels run longer than English: tighter spacing in the desktop bar so they clear LOGIN / JOIN. */
-@media (min-width: 1221px) {
-  html[lang="fil"] .site-header .desktop-nav-group { gap: clamp(14px, 1.5vw, 32px); }
-  /* "body" outranks the copy of the globals.css .5504px nav tracking in i18n-fil-type.css (same specificity otherwise). */
-  html[lang="fil"] body .site-header .nv-trigger, html[lang="fil"] body .site-header .header-actions .button { letter-spacing: .2px; }
+/* Language switcher (src/components/i18n/LanguageSwitcher.tsx), 3 Dec 2026 redesign. Prefixed lang- so nothing leaks.
+   Header "menu": desktop (1221px+) globe + native name; tablet (761-1220px) globe + code; phone (760px and below)
+   globe only, opening a bottom sheet. Phone menu "list" and footer "inline" show every language with a label. */
+
+.lang-globe { flex: 0 0 auto; }
+
+/* ---------- header menu ---------- */
+.lang-menu { position: relative; display: inline-flex; }
+.lang-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 0; color: inherit; background: transparent; font-family: var(--font-poppins), system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .01em; text-transform: none; white-space: nowrap; cursor: pointer; transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+.lang-trigger:hover, .lang-menu.is-open .lang-trigger { border-color: var(--signal); }
+.lang-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lang-trigger-code { display: none; font-weight: 700; letter-spacing: .08em; }
+.lang-caret { font-size: 10px; opacity: .7; transition: transform .2s ease; }
+.lang-menu.is-open .lang-caret { transform: rotate(180deg); }
+
+.lang-panel { position: absolute; z-index: 80; top: calc(100% + 12px); right: 0; display: grid; gap: 14px; width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 560px); padding: 18px; overflow-y: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; color: var(--white); background: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.36); text-align: left; text-transform: none; letter-spacing: normal; }
+.lang-panel[hidden] { display: none; }
+.lang-panel-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 700; }
+.lang-note { margin: 0; font-size: 12px; line-height: 1.5; opacity: .7; }
+
+/* ---------- shared option list ---------- */
+.lang-group { display: grid; gap: 8px; }
+.lang-group-title { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.lang-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lang-link { position: relative; display: grid; align-content: center; gap: 1px; min-height: 48px; padding: 7px 30px 7px 12px; border: 1px solid transparent; border-radius: 10px; color: inherit; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
+.lang-name { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.lang-en { font-size: 11.5px; line-height: 1.3; opacity: .62; }
+.lang-tick { position: absolute; top: 50%; right: 10px; color: var(--signal); font-weight: 800; transform: translateY(-50%); }
+a.lang-link:hover, a.lang-link:focus-visible { border-color: color-mix(in srgb, currentColor 30%, transparent); background: color-mix(in srgb, currentColor 8%, transparent); }
+a.lang-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.lang-link[aria-current] { border-color: var(--signal); background: color-mix(in srgb, var(--signal) 14%, transparent); }
+
+/* ---------- phone menu list and footer row ---------- */
+.lang-block { display: grid; gap: 12px; }
+.lang-block--dark { color: var(--ink); }
+.lang-block--dark .lang-link[aria-current] { background: color-mix(in srgb, var(--signal) 30%, transparent); border-color: var(--ink); }
+.lang-block--dark .lang-tick { color: var(--ink); }
+.nv-mobile-extras .nv-mobile-lang { width: 100%; padding-top: 8px; border-top: 1px solid var(--line); }
+.lang-block--inline { gap: 8px; font-size: 12px; }
+.lang-block--inline .lang-panel-title { font-size: 12px; }
+.lang-block--inline .lang-group { grid-template-columns: auto 1fr; align-items: baseline; gap: 6px 12px; }
+.lang-block--inline .lang-options { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.lang-block--inline .lang-link { min-height: 32px; padding: 4px 8px; border-radius: 6px; }
+.lang-block--inline .lang-name { font-size: 12.5px; font-weight: 500; }
+.lang-block--inline .lang-en, .lang-block--inline .lang-tick { display: none; }
+.footer-bottom .footer-lang { color: inherit; }
+
+/* ---------- tablet: header shows the code ---------- */
+@media (max-width: 1220px) {
+  .lang-trigger { min-height: 44px; padding: 0 10px; gap: 6px; }
+  .lang-trigger-name { display: none; }
+  .lang-trigger-code { display: inline; }
+  .lang-panel { right: auto; left: 0; }
 }
-/* Filipino timetable day strip on phones: "3 SESSION" is one character longer than "3 EVENTS" and wrapped in the 60px day
-   button. Keep the count on one line (the general Filipino letter-spacing lives in i18n-fil-type.css). */
-@media (max-width: 640px) {
-  html[lang="fil"] #timetable .sd-app-days em { font-size: 9px; letter-spacing: .02em; white-space: nowrap; }
+
+/* ---------- phone: globe only; the list opens as a bottom sheet ---------- */
+@media (max-width: 760px) {
+  .lang-trigger { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
+  .lang-trigger-code, .lang-caret { display: none; }
+  .lang-panel { position: fixed; inset: auto 0 0 0; width: 100%; max-height: 82dvh; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 20px 20px 0 0; box-shadow: 0 -18px 60px rgba(0,0,0,.4); }
+  .lang-block--inline .lang-group { grid-template-columns: 1fr; }
+}
+@media (max-width: 340px) {
+  .lang-options { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-trigger, .lang-caret, .lang-link { transition: none; }
 }

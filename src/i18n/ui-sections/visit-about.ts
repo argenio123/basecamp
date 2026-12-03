@@ -3,6 +3,7 @@
 // data, read with UI_VISIT_ABOUT[useLocale()] from "@/i18n/client". Server Components use t() and
 // fil/phrases/visit-about.ts instead. Fill {placeholders} with fmt() from "@/i18n/ui".
 import type { Locale } from "../config";
+import { withDictLocales } from "../dicts";
 
 export type UiVisitAbout = {
   countdown: { tba: string; days: string; hours: string; minutes: string; opening: string };
@@ -22,4 +23,4 @@ const fil: UiVisitAbout = {
   comparison: { compare: "Ikumpara ang {first} at {second}", caption: "I-drag para ikumpara ang dalawang anggulo ng arkitektura mula sa kasalukuyang render study." },
 };
 
-export const UI_VISIT_ABOUT: Record<Locale, UiVisitAbout> = { en, fil };
+export const UI_VISIT_ABOUT: Record<Locale, UiVisitAbout> = withDictLocales({ en, fil });

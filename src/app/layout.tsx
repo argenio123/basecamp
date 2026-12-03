@@ -1,3 +1,4 @@
+import { LOCALES } from "@/i18n/config";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import Footer from "@/components/layout/Footer";
@@ -92,7 +93,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           sections={getSections(c.programmes.featured)}
         />
         <main id="main-content" tabIndex={-1}>{children}</main>
-        <FooterGate fil={<Footer locale="fil" />}><Footer locale="en" /></FooterGate>
+        <FooterGate footers={Object.fromEntries(LOCALES.filter((l) => l !== "en").map((l) => [l, <Footer key={l} locale={l} />]))}><Footer locale="en" /></FooterGate>
         <MobileActionBar />
         <SiteReveal />
         <HeroReplay />

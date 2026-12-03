@@ -18,9 +18,9 @@ html main .mb-stay-name { margin: 0; font-size: 22px; line-height: 1.15; letter-
 .mb-stay-buy { align-self: stretch; margin-top: auto; }
 .mb-stay-note { max-width: 860px; margin: 40px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--olive); font-size: 12px; line-height: 1.6; }
 
-/* Filipino labels run longer: the same 0.6 tracking scale as src/styles/i18n-fil-type.css (this file is not in its
+/* Filipino labels run longer: the same 0.6 tracking scale as src/styles/i18n-locale-type.css (this file is not in its
    generator's SOURCES, so the override sits here). */
-html[lang="fil"] .mb-stay-group { letter-spacing: .084em; }
+html:not([lang="en"]) .mb-stay-group { letter-spacing: .084em; }
 
 @media (max-width: 480px) {
   .mb-stay-tabs { margin-bottom: 28px; }

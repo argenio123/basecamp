@@ -6,7 +6,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { filContent } from "@/i18n/fil/content";
+import { isDictLocale, translateTree } from "@/i18n/dicts";
 import { localizeValue, mapHrefs } from "@/i18n/merge";
+import { SITE_DICTS } from "@/i18n/site-dicts";
 import { localizedHref } from "@/i18n/paths";
 import { getLocale } from "@/i18n/server";
 import { CONTENT_TAG } from "./constants";
@@ -43,6 +45,7 @@ async function getLocalizedContent(locale: Locale): Promise<SiteContent> {
   }
   const content = withCheckedFounding(mergeContent(DEFAULT_CONTENT, stored?.sections ?? {}));
   if (locale === DEFAULT_LOCALE) return content;
+  if (isDictLocale(locale)) return mapHrefs(translateTree(content, SITE_DICTS[locale]), (href) => localizedHref(href, locale));
   // Translations apply only where the English still equals the default they were made from (admin edits win).
   return mapHrefs(localizeValue(content, filContent, { source: DEFAULT_CONTENT }), (href) => localizedHref(href, locale));
 }

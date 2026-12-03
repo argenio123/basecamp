@@ -112,7 +112,7 @@ export default async function Footer({ locale = DEFAULT_LOCALE }: { locale?: Loc
       <div className="footer-bottom shell">
         <span>© <CopyrightYear /> {ui.footer.rights}</span>
         <p className="footer-ai-note">{ui.footer.aiNote}</p>
-        <LanguageSwitcher className="footer-lang" />
+        <LanguageSwitcher className="footer-lang" variant="inline" />
         <nav className="footer-legal" aria-label={ui.footer.legal}>
           <ScrollTopLink href={localizedHref(PRIVACY_PATH, locale)}>{ui.footer.privacy}</ScrollTopLink>
           <ScrollTopLink href={localizedHref(TERMS_PATH, locale)}>{ui.footer.terms}</ScrollTopLink>

@@ -3,6 +3,7 @@
 // call t() (server-only), so they pick a dictionary with useLocale() from @/i18n/client: FACILITIES_UI[useLocale()].
 // Kept out of ui.ts so sections can be localised in parallel. Placeholders ({n}, {title} …) are filled with fmt().
 import type { Locale } from "../config";
+import { withDictLocales } from "../dicts";
 import type { RecoveryModality } from "@/content/types";
 
 type FacilitiesUi = {
@@ -99,4 +100,4 @@ const fil: FacilitiesUi = {
   },
 };
 
-export const FACILITIES_UI: Record<Locale, FacilitiesUi> = { en, fil };
+export const FACILITIES_UI: Record<Locale, FacilitiesUi> = withDictLocales({ en, fil });

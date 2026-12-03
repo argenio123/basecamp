@@ -17,11 +17,29 @@ import { PATHS_SHARED } from "./localized/shared";
 // Section lists live in src/i18n/localized/* so sections can be localised in parallel without merge conflicts.
 export const LOCALIZED_PATHS: readonly string[] = ["/", "/membership", "/visit", "/contact", ...PATHS_CLASSES, ...PATHS_FACILITIES, ...PATHS_MEMBERSHIP, ...PATHS_SCHEDULE, ...PATHS_VISIT_ABOUT, ...PATHS_SHARED];
 
-const PREFIX_RE = /^\/fil(?=\/|$)/;
+/**
+ * The key visitor pages every other language covers (3 Dec 2026): home, prices, visit, camps, getting here, first
+ * visit, timetable, FAQ and contact. A route file for each exists under src/app/<locale>/ (scripts/gen-locale-routes.mjs);
+ * every other page stays English for those languages.
+ */
+export const KEY_PATHS: readonly string[] = ["/", "/membership/price-guide", "/visit", "/visit/camps", "/visit/getting-here", "/visit/first-visit", "/schedule/timetable", "/about/faq", "/contact"];
+
+/** English paths that have a page in `locale`. */
+export function pathsFor(locale: Locale): readonly string[] {
+  if (locale === DEFAULT_LOCALE) return [];
+  return locale === "fil" ? LOCALIZED_PATHS : KEY_PATHS;
+}
+
+const PREFIXED = LOCALES.filter((l) => LOCALE_PREFIX[l]);
+const PREFIX_RE = new RegExp(`^/(${PREFIXED.map((l) => LOCALE_PREFIX[l].slice(1)).join("|")})(?=/|$)`);
 
 /** "/fil/membership" → { locale: "fil", path: "/membership" }; "/membership" → { locale: "en", path: "/membership" }. */
 export function stripLocale(pathname: string): { locale: Locale; path: string } {
-  if (PREFIX_RE.test(pathname)) return { locale: "fil", path: pathname.replace(PREFIX_RE, "") || "/" };
+  const m = PREFIX_RE.exec(pathname);
+  if (m) {
+    const locale = PREFIXED.find((l) => LOCALE_PREFIX[l] === `/${m[1]}`) ?? DEFAULT_LOCALE;
+    return { locale, path: pathname.slice(m[0].length) || "/" };
+  }
   return { locale: DEFAULT_LOCALE, path: pathname || "/" };
 }
 
@@ -33,10 +51,10 @@ function normalise(path: string): string {
   return path.length > 1 ? path.replace(/\/+$/, "") : path;
 }
 
-/** True when `path` (English, no query/hash) has a page in every locale. */
-export function isLocalizedPath(path: string): boolean {
+/** True when `path` (English, no query/hash) has a page in `locale` (default: Filipino, the widest set). */
+export function isLocalizedPath(path: string, locale: Locale = "fil"): boolean {
   const p = normalise(path);
-  return LOCALIZED_PATHS.some((entry) => {
+  return pathsFor(locale).some((entry) => {
     if (!entry.endsWith("/*")) return entry === p;
     const stem = entry.slice(0, -1); // keeps the trailing "/"
     return p.startsWith(stem) && p.length > stem.length && !p.slice(stem.length).includes("/");
@@ -54,7 +72,7 @@ export function localizedHref(href: string, locale: Locale): string {
   const rawPath = cut < 0 ? href : href.slice(0, cut);
   const suffix = cut < 0 ? "" : href.slice(cut);
   const path = basePath(rawPath);
-  if (locale === DEFAULT_LOCALE || !isLocalizedPath(path)) return `${path}${suffix}`;
+  if (locale === DEFAULT_LOCALE || !isLocalizedPath(path, locale)) return `${path}${suffix}`;
   return `${LOCALE_PREFIX[locale]}${path === "/" ? "" : path}${suffix}`;
 }
 
@@ -62,14 +80,14 @@ export function localizedHref(href: string, locale: Locale): string {
 export function switchLocaleHref(pathname: string, target: Locale): string {
   const path = basePath(pathname);
   if (target === DEFAULT_LOCALE) return path;
-  return isLocalizedPath(path) ? localizedHref(path, target) : localizedHref("/", target);
+  return isLocalizedPath(path, target) ? localizedHref(path, target) : localizedHref("/", target);
 }
 
 /** hreflang map for a localized English path: { en: "/membership", fil: "/fil/membership", "x-default": "/membership" }. */
 export function languageAlternates(path: string): Record<string, string> | undefined {
   if (!isLocalizedPath(path)) return undefined;
   const languages: Record<string, string> = {};
-  for (const l of LOCALES) languages[LOCALE_TAG[l]] = localizedHref(path, l);
+  for (const l of LOCALES) if (l === DEFAULT_LOCALE || isLocalizedPath(path, l)) languages[LOCALE_TAG[l]] = localizedHref(path, l);
   languages["x-default"] = path;
   return languages;
 }

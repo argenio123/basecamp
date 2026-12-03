@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "i18n:fil-type": "node scripts/gen-fil-type.mjs"
+    "i18n:locale-type": "node scripts/gen-locale-type.mjs",
+    "i18n:routes": "node scripts/gen-locale-routes.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

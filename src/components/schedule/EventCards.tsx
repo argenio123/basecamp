@@ -1,3 +1,4 @@
+import { DATE_LOCALE } from "@/i18n/config";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import StatusBadge from "@/components/ui/StatusBadge";
@@ -12,9 +13,10 @@ const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** "27 November 2026" (English) or "Nobyembre 27, 2026" (Filipino) for a YYYY-MM-DD event date. */
 function eventDate(date: string): string {
-  if (getLocale() !== "fil" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return t(formatDateLabel(date));
+  const locale = getLocale();
+  if (locale === "en" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return t(formatDateLabel(date));
   const parsed = new Date(`${date}T00:00:00+08:00`);
-  return Number.isNaN(parsed.getTime()) ? t("To be announced") : parsed.toLocaleDateString("fil-PH", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Manila" });
+  return Number.isNaN(parsed.getTime()) ? t("To be announced") : parsed.toLocaleDateString(DATE_LOCALE[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Manila" });
 }
 
 /**

@@ -21,6 +21,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const languages = languageAlternates(route);
     if (!languages || !isLocalizedPath(route)) return [{ url: abs(route) }];
     const alternates = { languages: Object.fromEntries(Object.entries(languages).map(([lang, href]) => [lang, abs(href)])) };
-    return LOCALES.map((l) => ({ url: abs(localizedHref(route, l)), alternates }));
+    return LOCALES.filter((l) => l === "en" || isLocalizedPath(route, l)).map((l) => ({ url: abs(localizedHref(route, l)), alternates }));
   });
 }

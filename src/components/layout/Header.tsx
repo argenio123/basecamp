@@ -153,7 +153,7 @@ export default function Header({ ctaLabel, launchPhase, sections: englishSection
           <div className="header-actions">
             {/* Desktop: LOGIN then the lime JOIN in the top-right corner. Below 1221px only JOIN stays in the bar
                 (left of the centred logo, nav.css); Login moves into the mobile menu. */}
-            <LanguageSwitcher className="header-lang" compact />
+            <LanguageSwitcher className="header-lang" variant="menu" />
             {showLogin && <MemberNavLink className="button button-small header-login" />}
             {showJoin && <EarlyAccessLink className="button button-small header-join">{ui.common.join}</EarlyAccessLink>}
           </div>

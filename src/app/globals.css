@@ -10,7 +10,8 @@
 @import "../styles/about.css";
 @import "../styles/reference-refresh.css";
 @import "../styles/features.css";
-@import "../styles/i18n-fil-type.css";
+@import "../styles/i18n-locale-type.css";
+@import "../styles/i18n-locales.css";
 
 :root {
   --ink: #151713;

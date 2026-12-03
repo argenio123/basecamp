@@ -29,6 +29,8 @@ import * as filVisit from "./fil/data/visit";
 import * as filWorkoutDetails from "./fil/data/workout-details";
 import * as filWorkoutTypes from "./fil/data/workout-types";
 import { DEFAULT_LOCALE, type Locale } from "./config";
+import { isDictLocale, translateTree } from "./dicts";
+import { SITE_DICTS } from "./site-dicts";
 import { localizeValue, mapHrefs } from "./merge";
 import { localizedHref } from "./paths";
 import { getLocale } from "./server";
@@ -66,7 +68,9 @@ export function getData<K extends DataName>(name: K, locale: Locale = getLocale(
   if (locale === DEFAULT_LOCALE) return entry.en;
   const key = `${name}:${locale}`;
   if (!memo.has(key)) {
-    const merged = localizeValue({ ...entry.en } as Record<string, unknown>, { ...(entry.fil as object) });
+    const merged = isDictLocale(locale)
+      ? translateTree({ ...entry.en } as Record<string, unknown>, SITE_DICTS[locale])
+      : localizeValue({ ...entry.en } as Record<string, unknown>, { ...(entry.fil as object) });
     memo.set(key, mapHrefs(merged, (href) => localizedHref(href, locale)));
   }
   return memo.get(key) as DataModule<K>;
