@@ -44,6 +44,26 @@ export const PHRASES_PROPOSED: Readonly<Record<string, string>> = {
   "Recovery hours": "Oras ng recovery",
   "You must be 18 or older to request and pay online.": "Dapat 18 pataas ka para mag-request at magbayad online.",
 
+  // ---------- classes path and FAQ groups ----------
+  "Three ways in: a beginner on-ramp, coached group sessions and open gym. Times are proposed on the timetable; coaches TBA.": "Tatlong paraan para magsimula: on-ramp para sa baguhan, group session na may coach, at open gym. Panukala ang oras sa timetable; TBA ang coaches.",
+  "Your path": "Ang landas mo",
+  "From first session to race day.": "Mula unang session hanggang race day.",
+  "Four steps, each with a proposed weekly time on the timetable. Move up when your coach says you are ready.": "Apat na hakbang, bawat isa may panukalang oras sa timetable. Umakyat kapag sinabi ng coach mo na handa ka na.",
+  "Step {n}": "Hakbang {n}",
+  "Foundations": "Foundations",
+  "Proposed: 4 sessions of 45 minutes for up to 8 people. Learn the movements, the stations and how to scale.": "Panukala: 4 na session na tig-45 minuto para sa hanggang 8 tao. Matutunan ang mga galaw, ang mga station at kung paano mag-scale.",
+  "About Foundations": "Tungkol sa Foundations",
+  "Coached group class": "Group class na may coach",
+  "CrossFit-style, 60 minutes, up to 16 people. Every session is scaled to your level.": "CrossFit-style, 60 minuto, hanggang 16 na tao. Iniaangkop sa level mo ang bawat session.",
+  "See the proposed times": "Tingnan ang panukalang oras",
+  "HYROX-style station classes": "HYROX-style station classes",
+  "Two race stations plus running in each class, up to 12 people, 45–60 minutes.": "Dalawang race station at takbo sa bawat class, hanggang 12 tao, 45–60 minuto.",
+  "The eight stations": "Ang walong station",
+  "Race prep": "Paghahanda sa karera",
+  "The Saturday HYROX-style simulation for up to 20, then the monthly time trial and the proposed Opening Race on 27 March 2027.": "Ang HYROX-style simulation tuwing Sabado para sa hanggang 20, saka ang buwanang time trial at ang panukalang Opening Race sa Marso 27, 2027.",
+  "See the events": "Tingnan ang mga event",
+  "Events and camps": "Mga event at camp",
+
   // ---------- hours ----------
   "Mon–Fri 5:00 AM–10:00 PM · Sat–Sun 6:00 AM–8:00 PM": "Lun–Biy 5:00 AM–10:00 PM · Sab–Lin 6:00 AM–8:00 PM",
   "Daily 5:00 AM–6:30 PM": "Araw-araw 5:00 AM–6:30 PM",

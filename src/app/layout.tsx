@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import FooterGate from "@/components/layout/FooterGate";
 import Header from "@/components/layout/Header";
+import MobileActionBar from "@/components/layout/MobileActionBar";
 import LocaleHtml from "@/components/i18n/LocaleHtml";
 import SkipLink from "@/components/i18n/SkipLink";
 import HashForwarder from "@/components/nav/HashForwarder";
@@ -92,6 +93,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <FooterGate fil={<Footer locale="fil" />}><Footer locale="en" /></FooterGate>
+        <MobileActionBar />
         <SiteReveal />
         <HeroReplay />
         <HashForwarder />

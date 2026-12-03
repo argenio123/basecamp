@@ -304,6 +304,7 @@ const en = {
     "soft-opening": "Become an early member",
     live: "Book a session",
   } as Record<LaunchPhase, string>,
+  mobileBar: { label: "Quick actions", book: "Book", prices: "Prices", contact: "Message us" },
   footer: {
     nav: "Footer navigation",
     bookingLine: "Booking line",
@@ -672,6 +673,7 @@ const fil: UiDict = {
     "soft-opening": "Maging early member",
     live: "Mag-book ng session",
   },
+  mobileBar: { label: "Mabilisang aksyon", book: "Mag-book", prices: "Presyo", contact: "Mag-message" },
   footer: {
     nav: "Navigation sa footer",
     bookingLine: "Booking line",

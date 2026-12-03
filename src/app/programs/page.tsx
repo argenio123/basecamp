@@ -19,6 +19,14 @@ export const metadata: Metadata = {
 
 const START_HERE = ["foundations", "crossfit-group", "open-gym"];
 
+// Progression path (benchmark "reach 9", Programmes). Times and sizes are the PROPOSED ones in defaults.ts / proposed.ts.
+const PATH_STEPS = [
+  { title: "Foundations", body: "Proposed: 4 sessions of 45 minutes for up to 8 people. Learn the movements, the stations and how to scale.", href: "/classes#start-here", link: "About Foundations" },
+  { title: "Coached group class", body: "CrossFit-style, 60 minutes, up to 16 people. Every session is scaled to your level.", href: "/schedule/timetable", link: "See the proposed times" },
+  { title: "HYROX-style station classes", body: "Two race stations plus running in each class, up to 12 people, 45–60 minutes.", href: "/classes#station-guide", link: "The eight stations" },
+  { title: "Race prep", body: "The Saturday HYROX-style simulation for up to 20, then the monthly time trial and the proposed Opening Race on 27 March 2027.", href: "/schedule/events", link: "See the events" },
+];
+
 export default async function ProgramsPage() {
   const c = await getSiteContent();
   const { WORKOUT_GROUPS, WORKOUT_TYPES } = getData("workout-types");
@@ -49,7 +57,8 @@ export default async function ProgramsPage() {
       marquee={false}
       cta={<CtaBand eyebrow={t("Early members")} label={getUi().labels.phase[c.settings.launchPhase].ctaLabel} className="pr-cta-expanded" />}
     >
-      {start.length > 0 && <TileSection id="start-here" eyebrow={t("Start here")} title={t("New to this? Start with Foundations.")} intro={t("Three planned ways in: a beginner on-ramp, group sessions, and open gym. Final formats, coaches and times are TBC.")} items={start} />}
+      {start.length > 0 && <TileSection id="start-here" eyebrow={t("Start here")} title={t("New to this? Start with Foundations.")} intro={t("Three ways in: a beginner on-ramp, coached group sessions and open gym. Times are proposed on the timetable; coaches TBA.")} items={start} />}
+      <TileSection id="your-path" eyebrow={t("Your path")} title={t("From first session to race day.")} intro={t("Four steps, each with a proposed weekly time on the timetable. Move up when your coach says you are ready.")} items={PATH_STEPS.map((s, i) => ({ title: t(s.title), tag: t("Step {n}", { n: i + 1 }), body: t(s.body), href: localHref(s.href), link: t(s.link) }))} />
       <div id="workout-types">
         <ScheduleExplore eyebrow={t("Classes")} title={group.title} intro={group.description} items={stations} />
       </div>
