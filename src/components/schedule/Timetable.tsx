@@ -27,7 +27,7 @@ type Ui = ScheduleUi["timetable"];
 const PARTS: readonly Part[] = ["morning", "midday", "evening", "night"];
 
 /** Chip text without the ☀/☾ glyphs used elsewhere. */
-const chipLabel = (labels: TimetableLabels, category: Category) => labels.category[category].replace(/^[^A-Za-z]+/, "");
+const chipLabel = (labels: TimetableLabels, category: Category) => labels.category[category].replace(/^[\p{S}\p{P}\s]+/u, "");
 
 type Clock = { h: number; m: number };
 const toClock = (t: string, ap?: string): Clock | null => {
@@ -615,7 +615,7 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
 
       <div className="sd-app-month" data-reveal data-reveal-delay="short">
         <div className="sd-app-month-title" aria-live="polite">
-          <h3 key={view}>{(view === "week" ? weekTitle?.title : view === "month" ? monthTitle : fourTitle?.title) ?? " "}</h3>
+          {(() => { const title = view === "week" ? weekTitle?.title : view === "month" ? monthTitle : fourTitle?.title; return title ? <h3 key={view}>{title}</h3> : <span className="sd-app-month-ph" aria-hidden="true">&nbsp;</span>; })()}
           {view === "week" && weekTitle && <span>{fill(ui.weekOf, { range: weekTitle.range })}</span>}
           {view === "four" && fourTitle && <span>{fill(ui.fourWeeksOf, { range: fourTitle.range })}</span>}
         </div>

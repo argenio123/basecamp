@@ -852,5 +852,6 @@
  "Password reset by email isn't available right now. Please email basecampcamsur@gmail.com.": "Restablecer la contraseña por correo no está disponible ahora. Escribe a basecampcamsur@gmail.com.",
  "We couldn't send the email just now. Please try again.": "No pudimos enviar el correo ahora. Vuelve a intentarlo.",
  "This link has expired or was already used. Ask for a new one.": "Este enlace caducó o ya se usó. Pide uno nuevo.",
- "We couldn't save your new password just now. Please try again.": "No pudimos guardar tu nueva contraseña ahora. Vuelve a intentarlo."
+ "We couldn't save your new password just now. Please try again.": "No pudimos guardar tu nueva contraseña ahora. Vuelve a intentarlo.",
+ "Site footer": "Pie de página del sitio"
 }

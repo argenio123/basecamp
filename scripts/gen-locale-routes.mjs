@@ -91,7 +91,7 @@ export default function LocaleLayout({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
-      <Footer locale="${locale}" />
+      <Footer locale="${locale}" nested />
     </>
   );
 }

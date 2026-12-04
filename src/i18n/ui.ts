@@ -321,6 +321,7 @@ const en = {
   } as Record<LaunchPhase, string>,
   mobileBar: { label: "Quick actions", book: "Book", prices: "Prices", contact: "Message us" },
   footer: {
+    region: "Site footer",
     nav: "Footer navigation",
     bookingLine: "Booking line",
     email: "Email",
@@ -702,6 +703,7 @@ const fil: UiDict = {
   },
   mobileBar: { label: "Mabilisang aksyon", book: "Mag-book", prices: "Presyo", contact: "Mag-message" },
   footer: {
+    region: "Footer ng site",
     nav: "Navigation sa footer",
     bookingLine: "Booking line",
     email: "Email",

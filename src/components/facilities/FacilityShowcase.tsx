@@ -73,6 +73,7 @@ export default function FacilityShowcase({ slides, label }: { slides: ShowcaseSl
         if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(active - 1); }
       }}
     >
+      <h2 className="sr-only">{label}</h2>
       {slides.map((s, i) => (
         <div
           key={`${s.eyebrow}-${s.title}`}

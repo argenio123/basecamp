@@ -852,5 +852,6 @@
  "Password reset by email isn't available right now. Please email basecampcamsur@gmail.com.": "Сброс пароля по эл. почте сейчас недоступен. Напишите на basecampcamsur@gmail.com.",
  "We couldn't send the email just now. Please try again.": "Не удалось отправить письмо. Попробуйте ещё раз.",
  "This link has expired or was already used. Ask for a new one.": "Срок действия ссылки истёк, или она уже использована. Запросите новую.",
- "We couldn't save your new password just now. Please try again.": "Не удалось сохранить новый пароль. Попробуйте ещё раз."
+ "We couldn't save your new password just now. Please try again.": "Не удалось сохранить новый пароль. Попробуйте ещё раз.",
+ "Site footer": "Нижний колонтитул сайта"
 }

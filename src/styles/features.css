@@ -149,7 +149,7 @@
 .contact-page.ct-page .interest-form input:not([type="checkbox"]):not([type="radio"]),
 .contact-page.ct-page .interest-form select,
 .contact-page.ct-page .interest-form textarea { border: 0; background: var(--ink); color: var(--white); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-.contact-page.ct-page .interest-form input::placeholder, .contact-page.ct-page .interest-form textarea::placeholder { color: rgba(255,255,255,.45); }
+.contact-page.ct-page .interest-form input::placeholder, .contact-page.ct-page .interest-form textarea::placeholder { color: rgba(255,255,255,.62); }
 .contact-page.ct-page .interest-form input:focus, .contact-page.ct-page .interest-form select:focus, .contact-page.ct-page .interest-form textarea:focus { box-shadow: inset 0 0 0 2px var(--signal); }
 .contact-page.ct-page .interest-form select option { color: var(--ink); background: var(--white); }
 .contact-page.ct-page .interest-form .ct-check input { accent-color: var(--signal); }
@@ -552,7 +552,7 @@ a.sd-explore-media:hover figure.is-active img { transform: scale(1.04); }
 .sd-explore--stage .sd-explore-list li:hover { border-color: rgba(255,255,255,.34); background: rgba(21,23,19,.58); }
 .sd-explore--stage .sd-explore-list li.is-active { border-color: var(--signal); background: rgba(21,23,19,.9); box-shadow: 0 22px 48px rgba(0,0,0,.4); transform: none; }
 .sd-explore--stage .sd-explore-list a { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-areas: "num" "label" "summary"; align-content: start; row-gap: 0; padding: 16px 18px 20px; color: var(--white); }
-.sd-explore-num { grid-area: num; align-self: center; color: rgba(255,255,255,.5); font: 400 12px/1 var(--font-geist-mono), monospace; letter-spacing: .18em; transition: color .45s ease; }
+.sd-explore-num { grid-area: num; align-self: center; color: rgba(255,255,255,.62); font: 400 12px/1 var(--font-geist-mono), monospace; letter-spacing: .18em; transition: color .45s ease; }
 .sd-explore--stage .sd-explore-list li.is-active .sd-explore-num { color: var(--signal); }
 .sd-explore--stage .sd-explore-label { font-size: clamp(18px, 1.45vw, 24px); }
 .sd-explore--stage .sd-explore-summary { display: -webkit-box; max-height: 0; margin-top: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: rgba(255,255,255,.6); font-size: 14px; opacity: 0; transform: translateY(8px); transition: max-height .4s cubic-bezier(.22, 1, .36, 1), margin-top .4s cubic-bezier(.22, 1, .36, 1), opacity .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1), color .45s ease; }
@@ -890,7 +890,7 @@ html main .sd-tt-head > p { margin: 0; max-width: 520px; color: rgba(255,255,255
 #timetable .sd-app-days button:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); }
 #timetable .sd-app-days small { color: rgba(255,255,255,.55); }
 #timetable .sd-app-days strong { font: 400 clamp(26px, 2.4vw, 34px)/.95 var(--font-display), var(--font-poppins), sans-serif; }
-#timetable .sd-app-days em { color: rgba(255,255,255,.45); }
+#timetable .sd-app-days em { color: rgba(255,255,255,.62); }
 #timetable .sd-app-days button[aria-selected="true"] { background: var(--signal); box-shadow: none; color: var(--ink); }
 #timetable .sd-app-days button[aria-selected="true"] :is(small, em) { color: rgba(21,23,19,.7); }
 #timetable .sd-app-days button[data-today]:not([aria-selected="true"]) { box-shadow: inset 0 0 0 1px var(--signal); }
@@ -898,7 +898,7 @@ html main .sd-tt-head > p { margin: 0; max-width: 520px; color: rgba(255,255,255
 
 /* Filters */
 #timetable .sd-app-filterset { margin-top: 20px; }
-#timetable .sd-app-filter-label { color: rgba(255,255,255,.5); }
+#timetable .sd-app-filter-label { color: rgba(255,255,255,.62); }
 #timetable .sd-app-filters button { border-color: rgba(255,255,255,.2); color: var(--white); transition: border-color .25s ease, background-color .25s ease, color .25s ease; }
 #timetable .sd-app-filters button:hover { border-color: var(--signal); color: var(--signal); }
 #timetable .sd-app-filters button[aria-pressed="true"] { border-color: var(--signal); background: var(--signal); color: var(--ink); }
@@ -912,7 +912,7 @@ html main .sd-tt-head > p { margin: 0; max-width: 520px; color: rgba(255,255,255
 #timetable .sd-app-slot a:hover, #timetable .sd-app-slot a:focus-visible { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(198,244,50,.35); transform: translateX(4px); color: var(--white); }
 #timetable .sd-app-slot a:hover::before, #timetable .sd-app-slot a:focus-visible::before { transform: scaleY(1); }
 #timetable .sd-app-time strong { font: 400 clamp(30px, 2.6vw, 38px)/.9 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.02em; }
-#timetable .sd-app-time small, #timetable .sd-app-spots small { color: rgba(255,255,255,.5); }
+#timetable .sd-app-time small, #timetable .sd-app-spots small { color: rgba(255,255,255,.62); }
 #timetable .sd-app-title { font: 400 clamp(19px, 1.6vw, 24px)/1.05 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
 #timetable .sd-app-meta { color: rgba(255,255,255,.55); }
 #timetable .sd-app-chip { border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.85); }
@@ -927,7 +927,7 @@ html main .sd-tt-head > p { margin: 0; max-width: 520px; color: rgba(255,255,255
 #timetable .sd-app-cal { margin: 8px 0 0 22px; color: rgba(255,255,255,.6); }
 #timetable .sd-app-cal:hover { color: var(--signal); }
 #timetable .sd-slot-empty { margin: 0; padding: 26px; border: 1px dashed rgba(255,255,255,.2); border-radius: 18px; color: rgba(255,255,255,.6); font: 400 11px/1.4 var(--font-geist-mono), monospace; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
-#timetable .sd-app .sd-caption { margin-top: 22px; color: rgba(255,255,255,.45); font: 400 11px/1.5 var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+#timetable .sd-app .sd-caption { margin-top: 22px; color: rgba(255,255,255,.62); font: 400 11px/1.5 var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
 
 /* Each day switch: sessions rise in one after another. */
 @keyframes sd-tt-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -953,6 +953,8 @@ html main #timetable .sd-app-month h3 { margin: 0; min-height: 1em; color: var(-
 
 /* Calendar: title + controls (Week / Month, ‹ Today ›). */
 #timetable .sd-app-month { align-items: center; }
+/* Holds the title's height before the browser has worked out the current week (no empty heading). */
+#timetable .sd-app-month-ph { display: block; font: 400 clamp(28px, 2.8vw, 40px)/1 var(--font-display), sans-serif; }
 #timetable .sd-app-month-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
 #timetable .sd-cal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 #timetable .sd-cal-view, #timetable .sd-cal-nav { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
@@ -965,34 +967,34 @@ html main #timetable .sd-app-month h3 { margin: 0; min-height: 1em; color: var(-
 #timetable .sd-cal-controls button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 
 /* Past days in the week strip. */
-#timetable .sd-app-days button[data-past]:not([aria-selected="true"]) { background: transparent; color: rgba(255,255,255,.45); }
-#timetable .sd-app-days button[data-past]:not([aria-selected="true"]) :is(small, em) { color: rgba(255,255,255,.32); }
+#timetable .sd-app-days button[data-past]:not([aria-selected="true"]) { background: transparent; color: rgba(255,255,255,.62); }
+#timetable .sd-app-days button[data-past]:not([aria-selected="true"]) :is(small, em) { color: rgba(255,255,255,.62); }
 
 /* Month grid. */
 #timetable .sd-cal-month { display: grid; gap: 6px; }
 #timetable .sd-cal-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-#timetable .sd-cal-head span { padding: 4px 0; color: rgba(255,255,255,.5); font: 400 10px/1.2 var(--font-geist-mono), monospace; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+#timetable .sd-cal-head span { padding: 4px 0; color: rgba(255,255,255,.62); font: 400 10px/1.2 var(--font-geist-mono), monospace; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
 #timetable .sd-cal-month button { position: relative; display: grid; align-content: space-between; justify-items: start; gap: 6px; min-height: 76px; padding: 10px 12px; border: 0; border-radius: 14px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: var(--white); text-align: left; cursor: pointer; transition: background-color .25s ease, box-shadow .25s ease; }
 #timetable .sd-cal-month button:hover { background: rgba(255,255,255,.08); }
 #timetable .sd-cal-month button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 #timetable .sd-cal-month strong { font: 400 clamp(18px, 1.6vw, 24px)/1 var(--font-display), var(--font-poppins), sans-serif; }
 #timetable .sd-cal-month small { position: absolute; top: 12px; right: 12px; color: var(--signal); font: 400 9px/1 var(--font-geist-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
 #timetable .sd-cal-count { color: var(--signal); font: 400 10px/1.2 var(--font-geist-mono), monospace; font-style: normal; letter-spacing: .1em; text-transform: uppercase; }
-#timetable .sd-cal-count[data-empty] { color: rgba(255,255,255,.35); }
-#timetable .sd-cal-month button[data-past] .sd-cal-count { color: rgba(255,255,255,.35); }
+#timetable .sd-cal-count[data-empty] { color: rgba(255,255,255,.62); }
+#timetable .sd-cal-month button[data-past] .sd-cal-count { color: rgba(255,255,255,.62); }
 #timetable .sd-cal-month button[aria-selected="true"] .sd-cal-count { color: var(--ink); }
 #timetable .sd-cal-month button[data-outside] { opacity: .4; }
-#timetable .sd-cal-month button[data-past] { background: transparent; color: rgba(255,255,255,.45); }
+#timetable .sd-cal-month button[data-past] { background: transparent; color: rgba(255,255,255,.62); }
 #timetable .sd-cal-month button[data-today] { box-shadow: inset 0 0 0 1px var(--signal); }
 #timetable .sd-cal-month button[aria-selected="true"] { background: var(--signal); box-shadow: none; color: var(--ink); opacity: 1; }
 #timetable .sd-cal-month button[aria-selected="true"] :is(small) { color: var(--ink); }
 
 /* Past day + ended sessions: same card, quieter, not bookable. */
 #timetable .sd-app-past-tag { padding: 4px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); color: rgba(255,255,255,.6); font: 400 10px/1 var(--font-geist-mono), monospace; font-style: normal; letter-spacing: .14em; }
-#timetable .sd-app-slot-card { position: relative; display: grid; align-items: center; grid-template-columns: 110px minmax(0, 1fr) auto auto; gap: 22px; padding: 20px 22px; border-radius: 18px; background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: rgba(255,255,255,.5); }
+#timetable .sd-app-slot-card { position: relative; display: grid; align-items: center; grid-template-columns: 110px minmax(0, 1fr) auto auto; gap: 22px; padding: 20px 22px; border-radius: 18px; background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: rgba(255,255,255,.62); }
 #timetable .sd-app-slot[data-ended] :is(.sd-app-spots strong, .sd-app-title) { color: rgba(255,255,255,.55); }
 #timetable .sd-app-slot[data-ended] .sd-app-tags .sd-app-status { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); color: rgba(255,255,255,.55); }
-#timetable .sd-app-slot[data-ended] .sd-app-go { border-color: rgba(255,255,255,.15); color: rgba(255,255,255,.4); }
+#timetable .sd-app-slot[data-ended] .sd-app-go { border-color: rgba(255,255,255,.15); color: rgba(255,255,255,.62); }
 
 @media (max-width: 640px) {
   #timetable .sd-cal-controls { width: 100%; justify-content: space-between; }
@@ -1206,14 +1208,14 @@ html main .vc-camps-options h3 { margin: 0; color: var(--white); font: 400 clamp
 /* Comparison board. */
 .ab3-compare { padding-top: clamp(14px, 1.6vw, 22px); }
 .ab3-compare-head, .ab3-compare li { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: center; }
-.ab3-compare-head { padding: 0 18px 12px; border-bottom: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.5); font: 400 10.5px/1.2 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
+.ab3-compare-head { padding: 0 18px 12px; border-bottom: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.62); font: 400 10.5px/1.2 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
 .ab3-compare-head span:last-child { color: var(--signal); }
 .ab3-compare ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .ab3-compare li { padding: 18px; border-bottom: 1px solid rgba(255,255,255,.08); border-radius: 14px; transition: background-color .35s ease; }
 .ab3-compare li:last-child { border-bottom: 0; }
 .ab3-compare li:hover { background: rgba(255,255,255,.05); }
 .ab3-topic { color: rgba(255,255,255,.55); font: 400 11px/1.2 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
-.ab3-gym { color: rgba(255,255,255,.42); font-size: 15px; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.3); }
+.ab3-gym { color: rgba(255,255,255,.62); font-size: 15px; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.3); }
 .ab3-bc { display: flex; align-items: center; gap: 12px; color: var(--white); font: 400 clamp(17px, 1.5vw, 21px)/1.1 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
 .ab3-bc i { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--signal); }
 .ab3-bc i::after { content: ""; position: absolute; left: 7px; top: 4px; width: 6px; height: 10px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
@@ -1451,7 +1453,7 @@ html main .ma-history-head h2 { margin: 0; font: 400 clamp(34px, 4vw, 58px)/.92 
 .ma-history-meta > span { padding: 7px 10px; border-radius: 999px; background: var(--paper); color: var(--olive-dark); font: 700 9px/1 var(--font-geist-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
 .ma-history-meta > span[data-status="completed"] { background: var(--ink); color: var(--signal); }
 .ma-history-meta > span[data-status="in-review"] { background: var(--stone); color: var(--ink); }
-.ma-history-item:hover .ma-history-meta time { color: rgba(255,255,255,.52); }
+.ma-history-item:hover .ma-history-meta time { color: rgba(255,255,255,.62); }
 .ma-history-item:hover .ma-history-meta > span { background: rgba(255,255,255,.1); color: var(--white); }
 .ma-history-empty { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 34px; align-items: end; padding: clamp(32px, 5vw, 60px); }
 .ma-history-empty > div:first-child { max-width: 680px; }
@@ -2031,7 +2033,7 @@ html main .ct11-head > p:not(.sd-tt-eyebrow) { grid-area: intro; justify-self: e
   #timetable .sd-cal-strip { grid-auto-columns: max(60px, calc((100% - 36px) / 7)); }
   #timetable .sd-cal-months { column-gap: 16px; }
 }
-#timetable .sd-app-days button:not([aria-selected="true"]) em[data-empty] { color: rgba(255,255,255,.3); }
+#timetable .sd-app-days button:not([aria-selected="true"]) em[data-empty] { color: rgba(255,255,255,.62); }
 
 /* Week / Month switch: a calendar card-flip (plays only after the visitor switches, see data-flip).
    Week -> Month: the month's rows flip down one after another. Month -> Week: the day tiles turn over left to right.

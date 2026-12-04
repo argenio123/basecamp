@@ -6,7 +6,7 @@ export default function LocaleLayout({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
-      <Footer locale="ja" />
+      <Footer locale="ja" nested />
     </>
   );
 }

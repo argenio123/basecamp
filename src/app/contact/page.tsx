@@ -130,7 +130,7 @@ export default async function ContactPage() {
     {/* 2 · Inquiry form: purpose → details → sent. Lands here with the choice made when a link passes ?interest= etc. */}
     <section id="inquiry" className="ct7-enquire" aria-labelledby="ct7-enquire-title">
       <div className="shell ct7-enquire-grid">
-        <aside className="ct7-enquire-aside" data-reveal>
+        <div className="ct7-enquire-aside" data-reveal>
           <p className="eyebrow">{t("Send us a message")}</p>
           <h2 id="ct7-enquire-title">{t("Tell us where to begin.")}</h2>
           <p>{t("Membership, classes, camps, and team requests need different details. Pick a path and we'll only ask what matters.")}</p>
@@ -145,7 +145,7 @@ export default async function ContactPage() {
               </dd></div>
             )}
           </dl>
-        </aside>
+        </div>
         <div className="form-card ct7-form-card" data-reveal data-reveal-delay="short">
           <Suspense fallback={<InterestForm programmes={programmes} topics={topics} replyPromise={replyPromise} />}>
             <ProgramInterestForm programmes={programmes} topics={topics} replyPromise={replyPromise} anchorId="inquiry" />

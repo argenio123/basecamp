@@ -852,5 +852,6 @@
  "Password reset by email isn't available right now. Please email basecampcamsur@gmail.com.": "現在、メールでのパスワード再設定はご利用いただけません。basecampcamsur@gmail.com までメールでお問い合わせください。",
  "We couldn't send the email just now. Please try again.": "現在メールを送信できませんでした。もう一度お試しください。",
  "This link has expired or was already used. Ask for a new one.": "このリンクは期限切れか、すでに使用されています。新しいリンクをリクエストしてください。",
- "We couldn't save your new password just now. Please try again.": "現在、新しいパスワードを保存できませんでした。もう一度お試しください。"
+ "We couldn't save your new password just now. Please try again.": "現在、新しいパスワードを保存できませんでした。もう一度お試しください。",
+ "Site footer": "サイトのフッター"
 }

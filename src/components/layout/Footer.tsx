@@ -24,7 +24,12 @@ function FooterLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 /** Rendered by the root layout once per locale (FooterGate picks one), so the locale is a prop, not the request locale. */
-export default async function Footer({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
+/**
+ * `nested`: the footer sits inside <main> (the language folders' layouts, src/app/<locale>/layout.tsx), where a
+ * page-footer landmark is not allowed, so it is a named region ("Site footer") instead. The English footer sits after
+ * <main> (root layout) and is the page's contentinfo landmark.
+ */
+export default async function Footer({ locale = DEFAULT_LOCALE, nested = false }: { locale?: Locale; nested?: boolean }) {
   const { settings, programmes } = await getSiteContent(locale);
   const ui = getUi(locale);
   const { TAGLINE, PLAYGROUND } = getData("brand", locale);
@@ -33,14 +38,16 @@ export default async function Footer({ locale = DEFAULT_LOCALE }: { locale?: Loc
   const navigationGroups = localizeSections(getSections(programmes.featured), locale).map((section) => ({
     label: section.label,
     href: section.href,
-    // The header menu's short list, then the section's further links (4 Dec 2026: the header menus were shortened;
-    // the footer site map keeps every link).
-    links: [...section.menu.highlights, ...(section.menu.more ?? [])].map(({ label, href }) => [label, href] as const),
+    // The header menu's short list, then the section's further links (4 Dec 2026: the header menus were shortened). The
+    // eight station classes are left out of the footer (owner, 4 Dec 2026); they stay on /classes and in site search.
+    links: [...section.menu.highlights, ...(section.id === "programs" ? [] : section.menu.more ?? [])].map(({ label, href }) => [label, href] as const),
   }));
 
+  const Tag = nested ? "section" : "footer";
   return (
-    // role: on translated pages the footer sits inside <main> (src/app/<locale>/layout.tsx), so the landmark is explicit.
-    <footer className="site-footer" role="contentinfo">
+    // Inside a language's own layout the page's <main> sits in a different subtree, so a <footer> there is not the
+    // page's contentinfo landmark; it is a named region instead (a <footer> element cannot take that role).
+    <Tag className="site-footer" {...(nested ? { "aria-label": ui.footer.region } : {})}>
       <div className="footer-primary shell">
         <div className="footer-brand">
           <div className="footer-brand-mark">
@@ -119,6 +126,6 @@ export default async function Footer({ locale = DEFAULT_LOCALE }: { locale?: Loc
           <CookieSettingsButton />
         </nav>
       </div>
-    </footer>
+    </Tag>
   );
 }

@@ -27,7 +27,7 @@
 .ss-field:focus-within { border-color: var(--signal); }
 .ss-icon { flex: 0 0 auto; opacity: .7; }
 .ss-field input { flex: 1 1 auto; min-width: 0; height: 48px; border: 0; outline: 0; color: inherit; background: transparent; font: 400 16px/1.3 var(--font-poppins), system-ui, sans-serif; }
-.ss-field input::placeholder { color: rgba(255,255,255,.45); }
+.ss-field input::placeholder { color: rgba(255,255,255,.62); }
 .ss-field input::-webkit-search-cancel-button { display: none; }
 .ss-close { flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 50%; color: inherit; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; }
 .ss-close:hover { background: rgba(255,255,255,.1); }
@@ -43,12 +43,12 @@
 .nv-mobile-search { padding: 8px 0 4px; color: var(--ink); }
 .nv-mobile-search .ss-field { border-color: var(--line, rgba(21,23,19,.18)); background: var(--white, #fff); }
 .nv-mobile-search .ss-field:focus-within { border-color: var(--ink); }
-.nv-mobile-search .ss-field input::placeholder { color: rgba(21,23,19,.45); }
-.nv-mobile-search .ss-status { margin-top: 8px; color: rgba(21,23,19,.55); }
+.nv-mobile-search .ss-field input::placeholder { color: rgba(21,23,19,.66); }
+.nv-mobile-search .ss-status { margin-top: 8px; color: rgba(21,23,19,.66); }
 .nv-mobile-search .ss-results { margin-top: 4px; }
 .nv-mobile-search .ss-result { padding: 8px 4px; }
 .nv-mobile-search .ss-results [aria-selected="true"] .ss-result, .nv-mobile-search .ss-result:hover { background: rgba(21,23,19,.06); }
-.nv-mobile-search .ss-result-meta { color: rgba(21,23,19,.6); }
+.nv-mobile-search .ss-result-meta { color: rgba(21,23,19,.66); }
 .nv-mobile-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0 14px; border-bottom: 1px solid var(--line, rgba(21,23,19,.12)); }
 .nv-mobile-quick a { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--ink); color: var(--ink); font: 700 12px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
 .nv-mobile-quick a:first-child { border-color: var(--signal); background: var(--signal); }

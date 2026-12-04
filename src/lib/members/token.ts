@@ -19,7 +19,7 @@ function memberSecret(): string {
   const env = process.env.MEMBER_SESSION_SECRET ?? "";
   if (env.length >= 32) return (cachedSecret = env);
   if (process.env.VERCEL === "1") return "";
-  const file = path.join(process.env.BASECAMP_DATA_DIR || path.join(process.cwd(), ".data"), "member-secret.txt");
+  const file = path.join(process.cwd(), ".data", "member-secret.txt");
   try {
     const existing = fs.readFileSync(file, "utf8").trim();
     if (existing.length >= 32) return (cachedSecret = existing);

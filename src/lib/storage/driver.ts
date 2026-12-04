@@ -36,9 +36,9 @@ export async function upstash<T = unknown>(cmd: (string | number)[]): Promise<T>
   return body.result as T;
 }
 
-/** Local data folder: .data/ in the project, or BASECAMP_DATA_DIR (the automated tests use a temporary folder). */
-export const dataDir = () => process.env.BASECAMP_DATA_DIR || path.join(process.cwd(), ".data");
-const dataPath = (name: string) => path.join(dataDir(), name);
+// Static form on purpose: Turbopack traces process.cwd() + ".data" without pulling in the whole project. The automated
+// tests run in a temporary working folder instead (tests/setup.ts).
+const dataPath = (name: string) => path.join(process.cwd(), ".data", name);
 
 export async function readJsonFile<T>(name: string, fallback: T): Promise<T> {
   try {

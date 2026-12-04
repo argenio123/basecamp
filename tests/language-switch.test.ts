@@ -1,6 +1,7 @@
 // Language switch: every page keeps its language through links, the language menu and the log-in pages, and every
 // language has its route files and complete dictionaries.
 import { execFileSync } from "node:child_process";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_LOCALE, LOCALE_PREFIX, LOCALES } from "@/i18n/config";
 import { isDictLocale, uiText } from "@/i18n/dicts";
@@ -9,6 +10,7 @@ import { UI } from "@/i18n/ui";
 import { AUTH_UI } from "@/i18n/ui-sections/auth";
 import { loginHref, signupHref } from "@/lib/members/types";
 
+const ROOT = path.resolve(__dirname, "..");
 const OTHERS = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 const PAGES = ["/", "/membership", "/schedule/timetable", "/schedule/events/opening-race", "/visit/guides/race-week-checklist", "/about/faq", "/account/settings", "/account/login"];
 
@@ -74,11 +76,11 @@ describe("interface text is translated", () => {
 describe("every language is complete", () => {
   it("route files for every language are up to date", () => {
     // Exits non-zero when a language is missing a page that Filipino has.
-    expect(() => execFileSync("node", ["scripts/gen-locale-routes.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
+    expect(() => execFileSync("node", ["scripts/gen-locale-routes.mjs", "--check"], { stdio: "pipe", cwd: ROOT })).not.toThrow();
   });
 
   it("dictionaries have no missing strings, placeholders, numbers or protected names", () => {
-    const out = execFileSync("node", ["scripts/check-locale-dicts.mjs"], { encoding: "utf8" });
+    const out = execFileSync("node", ["scripts/check-locale-dicts.mjs"], { encoding: "utf8", cwd: ROOT });
     expect(out).not.toMatch(/[1-9]\d* untranslated|[1-9]\d* problem/);
   });
 });

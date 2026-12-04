@@ -190,7 +190,7 @@ html main .vc-journey-head h2 { margin: 0; color: var(--white); }
 .vc-journey-track ol { position: relative; display: grid; grid-template-columns: repeat(var(--vc-stages, 4), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .vc-journey-track li { position: relative; min-width: 0; padding: 0 clamp(16px, 2.4vw, 40px) 8px 0; }
 .vc-journey-dot { display: grid; width: 56px; height: 56px; margin-bottom: clamp(28px, 3vw, 44px); place-items: center; border: 2px solid var(--signal); border-radius: 50%; background: var(--ink); color: var(--signal); font: 400 13px/1 var(--font-geist-mono), monospace; letter-spacing: .08em; transition: background-color .35s ease, color .35s ease, box-shadow .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1); }
-.vc-journey-step { margin: 0 0 10px; color: rgba(255,255,255,.5); font: 400 11px/1.2 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
+.vc-journey-step { margin: 0 0 10px; color: rgba(255,255,255,.62); font: 400 11px/1.2 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
 html main .vc-journey-track h3 { margin: 0 0 14px; color: var(--white); font: 400 clamp(34px, 3.4vw, 60px)/.9 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.02em; text-transform: uppercase; transition: color .35s ease; }
 .vc-journey-label { max-width: 26ch; margin: 0; color: rgba(255,255,255,.66); font-size: 16px; line-height: 1.55; transition: color .35s ease; }
 .vc-journey-track li:hover .vc-journey-dot { transform: translateY(-4px); background: var(--signal); color: var(--ink); box-shadow: 0 0 0 8px rgba(198,244,50,.14); }

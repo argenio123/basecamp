@@ -11,6 +11,7 @@
     "i18n:routes": "node scripts/gen-locale-routes.mjs",
     "test": "vitest run",
     "check": "tsc --noEmit -p . && eslint && vitest run",
+    "check:a11y": "node scripts/check-a11y.mjs",
     "test:watch": "vitest",
     "prepare": "git config core.hooksPath .githooks || true"
   },
@@ -30,8 +31,10 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.10.3",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jsdom": "^26.1.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^3.2.7"

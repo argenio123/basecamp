@@ -58,17 +58,17 @@
 .jf-option[aria-checked="true"] { border-color: var(--signal); background: rgba(198,244,50,.1); }
 .jf-option[aria-checked="true"] i { background: var(--signal); box-shadow: 0 0 0 4px rgba(198,244,50,.22); }
 .jf-aside { display: grid; gap: 10px; margin-top: 14px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); }
-.jf-aside > p { margin: 0 0 2px; color: rgba(255,255,255,.5); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
+.jf-aside > p { margin: 0 0 2px; color: rgba(255,255,255,.62); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
 .jf-option--link i { border-radius: 3px; transform: rotate(45deg) scale(.8); }
 .jf-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(16px, 2vw, 26px); }
-.jf-pick { color: rgba(255,255,255,.45); font-size: 13.5px; }
+.jf-pick { color: rgba(255,255,255,.62); font-size: 13.5px; }
 
 /* Grouped options (booking: classes / timetable sessions / not sure) */
 .jf-groups { display: grid; gap: 18px; }
 .jf-group { display: grid; gap: 10px; }
 .jf-group:first-child .jf-group-label { display: none; }
 .jf-group + .jf-group { padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
-.jf-group-label { margin: 0; color: rgba(255,255,255,.5); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
+.jf-group-label { margin: 0; color: rgba(255,255,255,.62); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .2em; text-transform: uppercase; }
 .jf-options--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .jf-options--grid .jf-option { padding: 14px 16px; }
 .jf-options--grid .jf-option strong { font-size: 15px; }
@@ -88,19 +88,19 @@
 /* Contact screen */
 .jf-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .jf-field { display: grid; gap: 8px; min-width: 0; color: rgba(255,255,255,.8); font: 500 14px/1.3 var(--font-poppins), sans-serif; }
-.jf-field small { color: rgba(255,255,255,.45); font-weight: 400; }
+.jf-field small { color: rgba(255,255,255,.62); font-weight: 400; }
 .jf-field--wide { grid-column: 1 / -1; }
 .jf-field :is(input, textarea) { width: 100%; min-height: 50px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: rgba(255,255,255,.04); color: var(--white); font: 400 16px/1.4 var(--font-poppins), sans-serif; transition: border-color .2s ease, box-shadow .2s ease; }
 .jf-field textarea { resize: vertical; }
 .jf-field input:is([type="date"], [type="number"]) { color-scheme: dark; }
-.jf-field :is(input, textarea)::placeholder { color: rgba(255,255,255,.35); }
+.jf-field :is(input, textarea)::placeholder { color: rgba(255,255,255,.62); }
 .jf-field :is(input, textarea):focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 3px rgba(198,244,50,.18); }
 .jf-field [aria-invalid="true"] { border-color: #ff8a73; }
 .jf-check { display: flex; align-items: flex-start; gap: 12px; margin-top: 4px; color: rgba(255,255,255,.8); font-size: 14.5px; line-height: 1.5; cursor: pointer; }
 .jf-check input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--signal); }
 .jf .ui-field-error, .jf-error { color: #ff8a73; font-size: 13.5px; }
 .jf-error { margin: 0; padding: 12px 16px; border: 1px solid rgba(255,138,115,.4); border-radius: 12px; background: rgba(255,138,115,.08); }
-.jf .ui-privacy-note { color: rgba(255,255,255,.5); font-size: 13px; }
+.jf .ui-privacy-note { color: rgba(255,255,255,.62); font-size: 13px; }
 
 /* Sent */
 .jf-done { display: grid; justify-items: center; gap: 16px; width: min(100%, 560px); margin: clamp(20px, 6vh, 80px) auto 0; text-align: center; }
