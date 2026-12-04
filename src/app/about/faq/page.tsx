@@ -75,11 +75,10 @@ export default async function MembershipFaqPage() {
                 <h3 className="sd-ev-subhead">{g.title}</h3>
                 <ol className="fq-list" start={start[gi] + 1} data-reveal="stagger">
                   {g.items.map((f, i) => {
-                    const n = start[gi] + i;
                     return (
                       <li key={f.id} style={{ "--i": i } as CSSProperties}>
                         <details className="fq-item">
-                          <summary><span className="fq-num">{pad(n)}</span><span className="fq-q">{f.question}</span><i aria-hidden="true" /></summary>
+                          <summary><span className="fq-q">{f.question}</span><i aria-hidden="true" /></summary>
                           <p>{f.answer}</p>
                         </details>
                       </li>

@@ -1765,17 +1765,16 @@ html main .bd-head-side > p { margin: 0; max-width: 520px; color: var(--olive); 
 .fq-inline { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .fq-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .fq-item { overflow: hidden; border-radius: 18px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); transition: background-color .35s ease, color .35s ease; }
-.fq-item summary { position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr) 40px; gap: 20px; align-items: center; padding: 20px 22px; cursor: pointer; list-style: none; }
+/* No question numbers (owner, 4 Dec 2026): the question takes the row, the +/− toggle sits right. */
+.fq-item summary { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 20px; align-items: center; padding: 20px 22px; cursor: pointer; list-style: none; }
 .fq-item summary::-webkit-details-marker { display: none; }
-.fq-num { color: var(--olive); font: 400 clamp(24px, 2.2vw, 32px)/.9 var(--font-display), var(--font-poppins), sans-serif; }
 .fq-q { color: var(--ink); font: 400 clamp(17px, 1.5vw, 22px)/1.1 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
 .fq-item summary i { position: relative; justify-self: end; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; transition: transform .35s ease, background-color .3s ease, border-color .3s ease; }
 .fq-item summary i::before, .fq-item summary i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 2px; background: var(--ink); transform: translate(-50%, -50%); }
 .fq-item summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .35s ease; }
-.fq-item p { margin: 0; padding: 0 22px 22px calc(22px + 80px + 20px); color: var(--olive); font-size: 15.5px; line-height: 1.6; }
+.fq-item p { margin: 0; padding: 0 22px 22px; color: var(--olive); font-size: 15.5px; line-height: 1.6; }
 .fq-item summary:hover i { border-color: var(--ink); }
 .fq-item[open] { background: var(--ink); box-shadow: none; }
-.fq-item[open] .fq-num { color: var(--signal); }
 .fq-item[open] .fq-q { color: var(--white); }
 .fq-item[open] p { color: rgba(255,255,255,.72); }
 .fq-item[open] summary i { border-color: var(--signal); background: var(--signal); }
@@ -1790,7 +1789,7 @@ html main .bd-head-side > p { margin: 0; max-width: 520px; color: var(--olive); 
 }
 @media (max-width: 640px) {
   .bd-checks { grid-template-columns: 1fr; }
-  .fq-item summary { grid-template-columns: 44px minmax(0, 1fr) 36px; gap: 12px; padding: 16px; }
+  .fq-item summary { grid-template-columns: minmax(0, 1fr) 36px; gap: 12px; padding: 16px; }
   .fq-item p { padding: 0 16px 18px; }
 }
 
