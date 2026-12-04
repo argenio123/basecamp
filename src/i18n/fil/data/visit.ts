@@ -1,6 +1,7 @@
 // Filipino draft of src/data/visit.ts. Same export names; images are identical to the English file.
 import type * as EN from "@/data/visit";
 import type { VisitItem } from "@/data/visit";
+import { WEEK_IN_PILI as EN_WEEK_IN_PILI } from "@/data/visit";
 import type { Localized } from "../localized";
 
 // ---------- /visit (overview) ----------
@@ -167,12 +168,13 @@ export const GETTING_HERE_GLANCE: Localized<typeof EN.GETTING_HERE_GLANCE> = {
 export const GETTING_HERE_AIRPORTS: Localized<typeof EN.GETTING_HERE_AIRPORTS> = {
   eyebrow: "Mga airport",
   title: "Lumipad papuntang Naga o Legazpi.",
-  intro: "May mga airline na lumilipad sa parehong airport. Mula sa alinman, magbiyahe sa kalsada papuntang BaseCamp sa Pili.",
+  intro: "Dalawang airport ang malapit sa BaseCamp. Nasa Pili mismo ang Naga Airport; mas maraming araw-araw na flight ang Bicol International Airport, malapit sa Legazpi.",
   driveLabel: "Oras ng biyahe papuntang Pili",
+  flightsLabel: "Mga flight",
   items: [
-    { title: "Naga", body: "Lumipad papuntang Naga, tapos magbiyahe sa kalsada papuntang BaseCamp sa Pili." },
-    { title: "Legazpi", body: "Lumipad papuntang Legazpi, tapos magbiyahe sa kalsada papuntang BaseCamp sa Pili." },
-  ] satisfies VisitItem[],
+    { title: "Naga Airport (WNP), Pili", body: "Mga 3 km mula sa BaseCamp.", drive: "10–15 minuto sakay ng kotse o tricycle.", flights: "Cebgo (Cebu Pacific) mula Manila; nagbabago ang schedule depende sa season, kaya tingnan muna bago mag-book." },
+    { title: "Bicol International Airport (DRP), Daraga, malapit sa Legazpi", body: "Mga 70–77 km mula sa BaseCamp sa kalsada.", drive: "1.5–2 oras sakay ng pribadong kotse; 2–3 oras sakay ng van o bus.", flights: "Mas maraming araw-araw na flight mula Manila at iba pang lungsod." },
+  ],
 };
 
 export const GETTING_HERE_TRANSFERS: Localized<typeof EN.GETTING_HERE_TRANSFERS> = {
@@ -201,4 +203,103 @@ export const TRIP_COST: Localized<typeof EN.TRIP_COST> = {
     { id: "training", title: "Training sa BaseCamp", note: "Drop-ins at day passes." },
     { id: "camps", title: "Mga camp package", note: "Training, at may tutuluyan at pagkain sa ilang package." },
   ],
+};
+
+
+export const CAMP_PLANS: Localized<typeof EN.CAMP_PLANS> = {
+  eyebrow: "Araw-araw",
+  title: "Ganito ang bawat camp.",
+  intro: "Panukalang plano para sa sign-off ng may-ari. Kinukumpirma ang oras, mga session at facilitator para sa bawat grupo bago mag-book.",
+  proposed: "Panukalang plano",
+  camps: [
+    {
+      id: "day", title: "Day Workshop o Clinic", length: "1 araw",
+      days: [
+        { title: "Isang Sabado", items: [
+          { at: "07:00", text: "Dumating at mag-check in; kape at pagsalubong." },
+          { at: "07:30", text: "Warm-up at movement check." },
+          { at: "08:00", text: "Station technique: sled push at pull, SkiErg, rowing at wall balls." },
+          { at: "10:15", text: "Pagtakbo: pacing at transitions sa outdoor loop." },
+          { at: "11:30", text: "Tanghalian." },
+          { at: "13:00", text: "Practice race: half simulation nang dalawahan." },
+          { at: "14:45", text: "Sauna at ice bath." },
+          { at: "15:30", text: "Debrief at training plan na maiuuwi; tapos bago mag-4 PM." },
+        ] },
+      ],
+    },
+    {
+      id: "weekend", title: "Weekend Camp", length: "2 araw · 1 gabi",
+      note: "Ganito rin ang plano ng training-only na option, pero walang kuwarto at pagkain.",
+      days: [
+        { title: "Araw 1 · Sabado", items: [
+          { at: "09:00", text: "Dumating at mag-check in sa Villa Del Rey (all-inclusive)." },
+          { at: "10:00", text: "Pagsalubong, warm-up at station technique." },
+          { at: "12:30", text: "Tanghalian." },
+          { at: "14:00", text: "Strength at engine session." },
+          { at: "16:00", text: "Sauna at ice bath." },
+          { at: "18:30", text: "Hapunan ng grupo." },
+        ] },
+        { title: "Araw 2 · Linggo", items: [
+          { at: "06:30", text: "Magaan na takbo at mobility sa paligid ng Capitol Complex." },
+          { at: "08:00", text: "Almusal." },
+          { at: "09:00", text: "Camp race: HYROX-style na simulation na may oras." },
+          { at: "11:00", text: "Recovery at mga resulta." },
+          { at: "12:30", text: "Tanghalian at pag-alis." },
+        ] },
+      ],
+    },
+    {
+      id: "immersive", title: "Five-Day Immersive", length: "5 araw",
+      days: [
+        { title: "Araw 1 · Lunes", items: [
+          { at: "14:00", text: "Dumating at mag-check in sa Villa Del Rey; may partner shuttle papuntang BaseCamp." },
+          { at: "16:00", text: "Movement session at tour ng training zones." },
+          { at: "17:30", text: "Sauna at ice bath." },
+          { at: "19:00", text: "Welcome dinner." },
+        ] },
+        { title: "Araw 2 · Martes", items: [
+          { at: "07:00", text: "Station technique: sled, SkiErg at rowing." },
+          { at: "15:30", text: "Running economy at pacing sa outdoor loop." },
+          { at: "17:00", text: "Recovery." },
+        ] },
+        { title: "Araw 3 · Miyerkules", items: [
+          { at: "07:00", text: "Strength session." },
+          { at: "13:00", text: "Hapon sa labas: trail session sa ibabang bahagi ng Bundok Isarog (inaayos ang park permit)." },
+        ] },
+        { title: "Araw 4 · Huwebes", items: [
+          { at: "07:00", text: "Race-pace intervals." },
+          { at: "14:00", text: "Libreng hapon: cable wakeboarding sa katabing CamSur Watersports Complex (hiwalay ang bayad), o pahinga." },
+          { at: "17:00", text: "Sauna at ice bath." },
+        ] },
+        { title: "Araw 5 · Biyernes", items: [
+          { at: "07:00", text: "Camp race: buong HYROX-style na simulation na may oras." },
+          { at: "10:00", text: "Recovery, mga resulta at plano mo pag-uwi." },
+          { at: "12:00", text: "Tanghalian at pag-alis." },
+        ] },
+      ],
+    },
+  ],
+};
+
+export const WEEK_IN_PILI: Localized<typeof EN.WEEK_IN_PILI> = {
+  eyebrow: "Isang linggo sa Pili",
+  title: "Magkano ang isang linggo.",
+  intro: "Isang tao, pitong gabi, mula sa mga presyong publiko na tiningnan noong Disyembre 4, 2026. Nagbabago ang presyo, kaya gabay lang ito.",
+  caption: "Gastos ng isang linggo sa Pili para sa isang tao",
+  costLabel: "Gastos",
+  budgetLabel: "Tipid na linggo",
+  comfortLabel: "Komportableng linggo",
+  basisLabel: "Paano namin kinuwenta",
+  totalLabel: "Kabuuan sa isang linggo",
+  notIncluded: "Hindi kasama sa kabuuan: flights, at ang transfer mula Bicol International Airport (mga ₱800–1,200 kada biyahe sa shared van); mula Naga Airport, maikling sakay lang ng tricycle o kotse.",
+  campsNote: "Kasama sa camp package ang training mo at, sa all-inclusive na package, ang kuwarto at pagkain.",
+  sourcesLabel: "Mga source",
+  rows: [
+    { id: "stay", title: "Kuwarto sa Pili, 7 gabi", budget: [5250, 13400], comfortable: [26800, 30500], basis: "Tipid na kuwarto mula mga US$13–33 kada gabi at mid-range na hotel na mga US$66–75 kada gabi sa Expedia, Hotels.com, Momondo at Hotels Combined." },
+    { id: "meals", title: "Pagkain", budget: [2100, 4200], comfortable: [4900, 8400], basis: "Pagkain sa carinderia mga ₱100–200; ulam at pagkain sa restaurant mga ₱200–500 kada tao sa kalapit na Naga." },
+    { id: "local", title: "Paglibot", budget: [200, 350], comfortable: [400, 700], basis: "Dalawa hanggang apat na maikling sakay kada araw: jeepney mula ₱14 (tradisyonal) o ₱17 (modern) sa unang 4 km; tricycle sa Naga mula ₱15." },
+    { id: "training", title: "Training sa BaseCamp", budget: [0, 0], comfortable: [0, 0], basis: "Tipid: ang lingguhang open-gym pass. Komportable: day pass na may class araw-araw (5 weekday at isang weekend)." },
+  ],
+  // Source titles stay in their original language.
+  sources: EN_WEEK_IN_PILI.sources,
 };

@@ -221,3 +221,10 @@ html main .vc-journey-track li:hover h3 { color: var(--signal); }
   .reveal-ready .vc-journey-track .vc-journey-dot { opacity: 1; animation: none; }
   .vc-journey-track li:hover .vc-journey-dot { transform: none; }
 }
+
+/* 4 Dec 2026: Getting here: the week-in-Pili table's total row and the sources list. */
+.vt-week tfoot th, .vt-week tfoot td { border-top: 2px solid currentColor; }
+.vt-sources { margin-top: 14px; font-size: 14px; }
+.vt-sources summary { cursor: pointer; font-weight: 600; }
+.vt-sources ul { display: grid; gap: 6px; margin: 10px 0 0; padding-left: 18px; }
+.vt-sources a { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

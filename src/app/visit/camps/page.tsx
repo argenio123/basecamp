@@ -7,6 +7,7 @@ import { RowsSection, TileSection } from "@/components/sections/InfoSections";
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
 import CampJourney from "@/components/visit/CampJourney";
+import CampPlans from "@/components/visit/CampPlans";
 import { CampCompare, CampWho } from "@/components/visit/CampPackages";
 import { getData } from "@/i18n/data";
 import { formatPhp } from "@/content/format";
@@ -61,6 +62,9 @@ export default async function CampsPage() {
         { label: t("Where you stay"), value: t("Villa Del Rey, our partner stay, in the all-inclusive packages, with the partner shuttle to BaseCamp.") },
         { label: t("How to book"), value: t("Send a camp request. The team replies with dates, availability and the final price. Sending a request does not confirm a place.") },
       ]} />
+
+      {/* Day-by-day plan for each camp (proposed, 4 Dec 2026). */}
+      <CampPlans />
 
       {/* Same layout as "How a session runs" on class pages: sticky photo left, benefits scroll right. */}
       <section className="section pr-dev-steps" id="camps" aria-labelledby="vc-camps-title">
