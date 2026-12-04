@@ -54,14 +54,14 @@ export function localizeSections(sections: readonly SiteSection[], locale: Local
       href: localizedHref(section.href, locale),
       overview: localizePage(section.overview, locale),
       pages: section.pages.map((p) => localizePage(p, locale)),
-      menu: { ...section.menu, text: uiText(locale, section.menu.text), imageAlt: uiText(locale, section.menu.imageAlt), highlights: section.menu.highlights.map((h) => localizeLink(h, locale)) },
+      menu: { ...section.menu, text: uiText(locale, section.menu.text), imageAlt: uiText(locale, section.menu.imageAlt), highlights: section.menu.highlights.map((h) => localizeLink(h, locale)), more: section.menu.more?.map((h) => localizeLink(h, locale)) },
     }));
   }
   const d = UI[locale];
   return sections.map((section) => {
     const s = d.sections[section.id];
     const menuText = section.id === "programs" && d.classesMenuText
-      ? fmt(d.classesMenuText, { count: section.menu.highlights.length })
+      ? fmt(d.classesMenuText, { count: (section.menu.more ?? section.menu.highlights).length })
       : s?.menuText ?? section.menu.text;
     return {
       ...section,
@@ -69,7 +69,7 @@ export function localizeSections(sections: readonly SiteSection[], locale: Local
       href: localizedHref(section.href, locale),
       overview: localizePage(section.overview, locale),
       pages: section.pages.map((p) => localizePage(p, locale)),
-      menu: { ...section.menu, text: menuText, imageAlt: s?.menuImageAlt ?? section.menu.imageAlt, highlights: section.menu.highlights.map((h) => localizeLink(h, locale)) },
+      menu: { ...section.menu, text: menuText, imageAlt: s?.menuImageAlt ?? section.menu.imageAlt, highlights: section.menu.highlights.map((h) => localizeLink(h, locale)), more: section.menu.more?.map((h) => localizeLink(h, locale)) },
     };
   });
 }

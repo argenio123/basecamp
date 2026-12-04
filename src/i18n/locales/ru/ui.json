@@ -815,5 +815,15 @@
  "Email": "Эл. почта",
  "Level": "Уровень",
  "Format": "Формат",
- "What's included": "Что включено"
+ "What's included": "Что включено",
+ "Search": "Поиск",
+ "Search the site": "Поиск по сайту",
+ "Close search": "Закрыть поиск",
+ "Search pages, classes, prices…": "Страницы, занятия, цены…",
+ "Popular": "Популярное",
+ "No pages match “{q}”.": "Нет страниц по запросу «{q}».",
+ "{n} pages": "Страниц: {n}",
+ "Book and prices": "Запись и цены",
+ "Your path": "Ваш путь",
+ "The 8 training styles": "8 стилей тренировок"
 }

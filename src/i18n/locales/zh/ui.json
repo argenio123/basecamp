@@ -815,5 +815,15 @@
  "Email": "电子邮箱",
  "Level": "级别",
  "Format": "形式",
- "What's included": "包含内容"
+ "What's included": "包含内容",
+ "Search": "搜索",
+ "Search the site": "搜索本站",
+ "Close search": "关闭搜索",
+ "Search pages, classes, prices…": "搜索页面、课程、价格…",
+ "Popular": "热门",
+ "No pages match “{q}”.": "没有与“{q}”匹配的页面。",
+ "{n} pages": "{n} 个页面",
+ "Book and prices": "预订与价格",
+ "Your path": "你的路径",
+ "The 8 training styles": "8 种训练方式"
 }

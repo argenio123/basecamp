@@ -33,8 +33,9 @@ export default async function Footer({ locale = DEFAULT_LOCALE }: { locale?: Loc
   const navigationGroups = localizeSections(getSections(programmes.featured), locale).map((section) => ({
     label: section.label,
     href: section.href,
-    // Keep footer categories identical to the navbar highlights.
-    links: section.menu.highlights.map(({ label, href }) => [label, href] as const),
+    // The header menu's short list, then the section's further links (4 Dec 2026: the header menus were shortened;
+    // the footer site map keeps every link).
+    links: [...section.menu.highlights, ...(section.menu.more ?? [])].map(({ label, href }) => [label, href] as const),
   }));
 
   return (

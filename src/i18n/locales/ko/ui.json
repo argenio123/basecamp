@@ -815,5 +815,15 @@
  "Email": "이메일",
  "Level": "레벨",
  "Format": "형식",
- "What's included": "포함 사항"
+ "What's included": "포함 사항",
+ "Search": "검색",
+ "Search the site": "사이트 검색",
+ "Close search": "검색 닫기",
+ "Search pages, classes, prices…": "페이지, 수업, 가격 검색…",
+ "Popular": "인기",
+ "No pages match “{q}”.": "“{q}”와 일치하는 페이지가 없습니다.",
+ "{n} pages": "{n}개 페이지",
+ "Book and prices": "예약과 가격",
+ "Your path": "나의 경로",
+ "The 8 training styles": "8가지 트레이닝 스타일"
 }

@@ -815,5 +815,15 @@
  "Email": "メール",
  "Level": "レベル",
  "Format": "形式",
- "What's included": "含まれるもの"
+ "What's included": "含まれるもの",
+ "Search": "検索",
+ "Search the site": "サイト内検索",
+ "Close search": "検索を閉じる",
+ "Search pages, classes, prices…": "ページ、クラス、料金を検索…",
+ "Popular": "よく見られるページ",
+ "No pages match “{q}”.": "「{q}」に一致するページはありません。",
+ "{n} pages": "{n}ページ",
+ "Book and prices": "予約と料金",
+ "Your path": "あなたの道のり",
+ "The 8 training styles": "8つのトレーニングスタイル"
 }

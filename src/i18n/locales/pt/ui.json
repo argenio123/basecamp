@@ -815,5 +815,15 @@
  "Email": "E-mail",
  "Level": "Nível",
  "Format": "Formato",
- "What's included": "O que está incluído"
+ "What's included": "O que está incluído",
+ "Search": "Buscar",
+ "Search the site": "Buscar no site",
+ "Close search": "Fechar busca",
+ "Search pages, classes, prices…": "Busque páginas, aulas, preços…",
+ "Popular": "Mais vistos",
+ "No pages match “{q}”.": "Nenhuma página corresponde a “{q}”.",
+ "{n} pages": "{n} páginas",
+ "Book and prices": "Reservas e preços",
+ "Your path": "Seu caminho",
+ "The 8 training styles": "Os 8 estilos de treino"
 }

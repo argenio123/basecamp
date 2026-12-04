@@ -1,0 +1,83 @@
+/* Header quick links (Book, Prices) and site search (4 Dec 2026): src/components/layout/Header.tsx .header-quick,
+   src/components/nav/SiteSearch.tsx (.ss-*), and the phone menu (.nv-mobile-search, .nv-mobile-quick).
+   Desktop (1221px+): left corner of the bar, opposite the language and Join. Tablet (761-1220px): beside the menu
+   toggle. Phone (760px and below): the search button only; the sticky bottom bar keeps Book and Prices. */
+
+/* ---------- header group ---------- */
+.site-header .header-quick { position: relative; z-index: 2; grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 8px; color: inherit; }
+.site-header .header-quick-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid transparent; color: inherit; font: 600 12.5px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+.site-header .header-quick-link:hover, .site-header .header-quick-link[aria-current="page"] { border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.site-header .header-quick-book { border-color: color-mix(in srgb, currentColor 55%, transparent); }
+.site-header .header-quick-book:hover, .site-header .header-quick-book[aria-current="page"] { border-color: var(--signal); background: var(--signal); color: var(--ink); }
+.site-header .header-quick-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* ---------- search button + panel ---------- */
+.ss { position: relative; }
+.ss-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ss-trigger { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 0; color: inherit; background: transparent; font: 600 12.5px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: border-color .2s ease; }
+.ss-trigger:hover, .ss--header[data-open] .ss-trigger { border-color: var(--signal); }
+.ss-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.ss-panel[hidden] { display: none; }
+.ss-panel--pop { position: absolute; z-index: 90; top: calc(100% + 12px); left: 0; display: grid; gap: 10px; width: min(460px, calc(100vw - 32px)); max-height: min(70vh, 560px); padding: 16px; overflow-y: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; color: var(--white); background: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.36); text-transform: none; letter-spacing: normal; }
+.ss-field { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(255,255,255,.05); }
+.ss-field:focus-within { border-color: var(--signal); }
+.ss-icon { flex: 0 0 auto; opacity: .7; }
+.ss-field input { flex: 1 1 auto; min-width: 0; height: 48px; border: 0; outline: 0; color: inherit; background: transparent; font: 400 16px/1.3 var(--font-poppins), system-ui, sans-serif; }
+.ss-field input::placeholder { color: rgba(255,255,255,.45); }
+.ss-field input::-webkit-search-cancel-button { display: none; }
+.ss-close { flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 50%; color: inherit; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; }
+.ss-close:hover { background: rgba(255,255,255,.1); }
+.ss-status { margin: 0; color: rgba(255,255,255,.55); font: 400 11px/1.4 var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+.ss-results { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ss-result { display: grid; gap: 3px; padding: 10px 12px; border-radius: 10px; color: inherit; text-decoration: none; }
+.ss-results [aria-selected="true"] .ss-result, .ss-result:hover { background: rgba(255,255,255,.08); }
+.ss-result:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.ss-result-label { font: 600 15px/1.3 var(--font-poppins), system-ui, sans-serif; }
+.ss-result-meta { overflow: hidden; color: rgba(255,255,255,.6); font-size: 12.5px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- phone menu (light panel) ---------- */
+.nv-mobile-search { padding: 8px 0 4px; color: var(--ink); }
+.nv-mobile-search .ss-field { border-color: var(--line, rgba(21,23,19,.18)); background: var(--white, #fff); }
+.nv-mobile-search .ss-field:focus-within { border-color: var(--ink); }
+.nv-mobile-search .ss-field input::placeholder { color: rgba(21,23,19,.45); }
+.nv-mobile-search .ss-status { margin-top: 8px; color: rgba(21,23,19,.55); }
+.nv-mobile-search .ss-results { margin-top: 4px; }
+.nv-mobile-search .ss-result { padding: 8px 4px; }
+.nv-mobile-search .ss-results [aria-selected="true"] .ss-result, .nv-mobile-search .ss-result:hover { background: rgba(21,23,19,.06); }
+.nv-mobile-search .ss-result-meta { color: rgba(21,23,19,.6); }
+.nv-mobile-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0 14px; border-bottom: 1px solid var(--line, rgba(21,23,19,.12)); }
+.nv-mobile-quick a { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--ink); color: var(--ink); font: 700 12px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+.nv-mobile-quick a:first-child { border-color: var(--signal); background: var(--signal); }
+
+/* ---------- desktop widths where the bar is tight ---------- */
+@media (min-width: 1221px) and (max-width: 1440px) {
+  .site-header .header-quick { gap: 6px; }
+  .site-header .ss-trigger-text { display: none; }
+  .site-header .ss-trigger { padding: 0; justify-content: center; }
+  .site-header .header-quick-link { padding: 0 9px; font-size: 11.5px; letter-spacing: .06em; }
+}
+
+/* ---------- tablet: beside the menu toggle ---------- */
+@media (max-width: 1220px) {
+  .site-header .header-quick { margin-right: 10px; gap: 6px; }
+  .site-header .ss-trigger-text { display: none; }
+  .site-header .ss-trigger { padding: 0; justify-content: center; }
+  .ss-panel--pop { right: 0; left: auto; }
+}
+
+/* ---------- phone: search only; the panel spans the screen under the bar ---------- */
+@media (max-width: 760px) {
+  .site-header .header-quick { margin-right: 6px; }
+  .site-header .header-quick-link { display: none; }
+  .ss-panel--pop { position: fixed; top: var(--header-height); right: 0; left: 0; width: auto; max-height: calc(100svh - var(--header-height)); border-radius: 0 0 18px 18px; }
+}
+
+/* ---------- languages ---------- */
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) :is(.site-header .header-quick-link, .ss-trigger, .ss-status, .nv-mobile-quick a) { letter-spacing: 0; }
+html:is([lang="ru"], [lang="pt"], [lang="es"], [lang="bcl"], [lang="ceb"], [lang="fil"]) .site-header .header-quick-link { letter-spacing: .04em; }
+@media (min-width: 1221px) and (max-width: 1440px) {
+  html:is([lang="ru"], [lang="pt"], [lang="es"], [lang="bcl"], [lang="ceb"], [lang="fil"]) .site-header .header-quick-link { padding: 0 7px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .header-quick-link, .ss-trigger { transition: none; }
+}

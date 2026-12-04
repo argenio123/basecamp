@@ -815,5 +815,15 @@
  "Email": "Email",
  "Level": "Lebel",
  "Format": "Format",
- "What's included": "Unsa ang apil"
+ "What's included": "Unsa ang apil",
+ "Search": "Pangita",
+ "Search the site": "Pangita sa site",
+ "Close search": "Sirad-i ang pagpangita",
+ "Search pages, classes, prices…": "Pangita og panid, klase, presyo…",
+ "Popular": "Popular",
+ "No pages match “{q}”.": "Walay panid nga mohaum sa “{q}”.",
+ "{n} pages": "{n} ka panid",
+ "Book and prices": "Booking ug presyo",
+ "Your path": "Ang imong dalan",
+ "The 8 training styles": "Ang 8 ka training style"
 }

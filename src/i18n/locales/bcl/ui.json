@@ -815,5 +815,15 @@
  "Email": "Email",
  "Level": "Level",
  "Format": "Format",
- "What's included": "Ano an kaiba"
+ "What's included": "Ano an kaiba",
+ "Search": "Maghanap",
+ "Search the site": "Maghanap sa site",
+ "Close search": "Isara an paghanap",
+ "Search pages, classes, prices…": "Maghanap nin pahina, klase, presyo…",
+ "Popular": "Popular",
+ "No pages match “{q}”.": "Mayong pahina na angay sa “{q}”.",
+ "{n} pages": "{n} na pahina",
+ "Book and prices": "Booking asin presyo",
+ "Your path": "An saimong dalan",
+ "The 8 training styles": "An 8 na training style"
 }

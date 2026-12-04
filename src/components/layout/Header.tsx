@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import MegaMenu from "@/components/nav/MegaMenu";
 import MobileNav from "@/components/nav/MobileNav";
+import SiteSearch from "@/components/nav/SiteSearch";
 import EarlyAccessLink from "@/components/members/EarlyAccessLink";
 import MemberNavLink from "@/components/members/MemberNavLink";
 import { useMemberHint } from "@/components/members/useMemberHint";
@@ -149,6 +150,13 @@ export default function Header({ ctaLabel, launchPhase, sections: englishSection
           />
         </ScrollTopLink>
         <MegaMenu key={rawPathname} sections={sections} pathname={rawPathname} onOpenChange={setIsMenuOpen} />
+        {/* Book and Prices on every page, with site search (4 Dec 2026). Desktop: the left corner, opposite the
+            language and Join; tablet: beside the menu toggle; phone: search only (the bottom bar keeps Book and Prices). */}
+        <div className="header-quick" role="group" aria-label={ui.header.quickLinks}>
+          <SiteSearch key={rawPathname} sections={sections} english={englishSections} />
+          <ScrollTopLink href={localizedHref("/membership/price-guide", locale)} className="header-quick-link" aria-current={pathname === "/membership/price-guide" ? "page" : undefined}>{ui.mobileBar.prices}</ScrollTopLink>
+          <ScrollTopLink href={localizedHref("/schedule/book", locale)} className="header-quick-link header-quick-book" aria-current={pathname === "/schedule/book" ? "page" : undefined}>{ui.mobileBar.book}</ScrollTopLink>
+        </div>
         {(showLogin || showJoin) && (
           <div className="header-actions">
             {/* Desktop: LOGIN then the lime JOIN in the top-right corner. Below 1221px only JOIN stays in the bar
@@ -158,7 +166,7 @@ export default function Header({ ctaLabel, launchPhase, sections: englishSection
             {showJoin && <EarlyAccessLink className="button button-small header-join">{ui.common.join}</EarlyAccessLink>}
           </div>
         )}
-          <MobileNav sections={sections} />
+          <MobileNav sections={sections} english={englishSections} />
         </div>
       </header>
       {isLandingPage && !member && offerPromptReady && pastHero && !promptDismissed && (

@@ -40,7 +40,9 @@ export type SiteSection = {
   /** Mega-menu panel (spec §4). */
   /** `video` (optional) replaces `image` in the mega-menu card; `videoPoster` is the video's own first frame, shown
    *  until playback starts. `image` is still used wherever the menu has no video. */
-  menu: { text: string; image: string; imageAlt: string; video?: string; videoPoster?: string; highlights: MenuHighlight[] };
+  /** `highlights`: the short list in the header menus (3–4 links, 4 Dec 2026). `more`: further links the footer site
+   *  map and site search also list (every page stays reachable from its section's tabs too). */
+  menu: { text: string; image: string; imageAlt: string; video?: string; videoPoster?: string; highlights: MenuHighlight[]; more?: MenuHighlight[] };
 };
 
 /** What the site map needs from a content programme. */
@@ -167,9 +169,11 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
       image: "/images/programs/generated/functional-training.webp", imageAlt: "Athlete driving a weighted sled in the open-air gym",
       highlights: [
         { href: "/membership/founding", label: "Founding members" },
-        { href: "/membership/launch-promotions", label: "Launch promotions" },
         { href: "/membership/price-guide", label: "Passes, recovery & more" },
         { href: "/membership/policies", label: "Booking rules & policies" },
+      ],
+      more: [
+        { href: "/membership/launch-promotions", label: "Launch promotions" },
         { href: "/membership#tiers", label: "Choose a plan" },
       ],
     },
@@ -207,8 +211,8 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
         { href: "/schedule/timetable", label: "Weekly timetable" },
         { href: "/schedule/events", label: "Competitions & events" },
         { href: "/schedule/book", label: "Book a session" },
-        { href: "/schedule/book?service=appointment", label: "Recovery appointments" },
       ],
+      more: [{ href: "/schedule/book?service=appointment", label: "Recovery appointments" }],
     },
   },
   visit: {
@@ -273,9 +277,12 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
       image: "/images/programs/generated/endurance.webp", imageAlt: "Athlete running on a curved treadmill in the open-air gym with mountains behind",
       highlights: [
         { href: "/visit/camps", label: "Camps & trips" },
+        { href: "/visit/getting-here", label: "Getting here" },
         { href: "/visit/first-visit", label: "Your first visit" },
-        { href: "/visit/guides", label: "Hybrid-race guides" },
         { href: "/visit/groups", label: "Groups & teams" },
+      ],
+      more: [
+        { href: "/visit/guides", label: "Hybrid-race guides" },
         { href: "/visit/why-camsur", label: "Why CamSur" },
       ],
     },
@@ -311,11 +318,13 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
       // Same picture as the /about hero (src/app/about/page.tsx).
       image: "/images/facilities/facility-aerial-render.jpg", imageAlt: "Aerial view of the BaseCamp CamSur building, lawns, and parking",
       highlights: [
-        { href: "/about/design", label: "Design & place" },
         { href: "/about/the-build", label: "The build" },
-        { href: "/about#different", label: "What makes us different" },
         { href: "/about/faq", label: "FAQ" },
         { href: "/contact", label: "Contact" },
+      ],
+      more: [
+        { href: "/about/design", label: "Design & place" },
+        { href: "/about#different", label: "What makes us different" },
       ],
     },
   },
@@ -326,15 +335,21 @@ const STATIC_SECTIONS: Record<SectionId, SiteSection> = {
 export function getSections(_programmes: readonly ProgrammeRef[]): SiteSection[] {
   return SECTION_IDS.map((id) => {
     const s = STATIC_SECTIONS[id];
-    if (id !== "programs") return { ...s, pages: [...s.pages], menu: { ...s.menu, highlights: [...s.menu.highlights] } };
+    if (id !== "programs") return { ...s, pages: [...s.pages], menu: { ...s.menu, highlights: [...s.menu.highlights], more: [...(s.menu.more ?? [])] } };
     return {
       ...s,
       pages: [...s.pages],
       menu: {
         ...s.menu,
         text: `${NUMBER_WORDS[WORKOUT_TYPES.length] ?? WORKOUT_TYPES.length} HYROX-style stations, with coached classes from opening.`,
-        // Highlights are the station classes (brand book 2026, "Eight stations. One engine."), in station order.
-        highlights: WORKOUT_TYPES.map((w) => ({ href: `/classes/styles/${w.slug}`, label: w.title })),
+        // Header menu: three ways in (4 Dec 2026: fewer items per menu). The station classes (brand book 2026, "Eight
+        // stations. One engine.") follow in `more`, in station order, for the footer and site search.
+        highlights: [
+          { href: "/classes#your-path", label: "Your path" },
+          { href: "/classes#workout-types", label: "The 8 training styles" },
+          { href: "/schedule/timetable", label: "Weekly timetable" },
+        ],
+        more: WORKOUT_TYPES.map((w) => ({ href: `/classes/styles/${w.slug}`, label: w.title })),
       },
     };
   });
