@@ -134,7 +134,7 @@ export default function MemberNavLink({ className, signedInHref = "/account", si
     );
   }
   // The log-in and sign-up pages have their own Log in / Sign up tabs on the card, so no header button there.
-  if (basePath(pathname) === MEMBER_LOGIN_PATH || basePath(pathname) === MEMBER_SIGNUP_PATH) return null;
+  if ([MEMBER_LOGIN_PATH, MEMBER_SIGNUP_PATH, "/account/forgot-password", "/account/reset-password"].includes(basePath(pathname))) return null;
   return (
     <Link href={loginHref(pathname)} className={className} data-member-state="signed-out" aria-label={ui.account.memberLogin}>
       {ui.common.login}

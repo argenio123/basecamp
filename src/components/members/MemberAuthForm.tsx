@@ -9,10 +9,8 @@ import { AUTH_UI, authMessage, type AuthUi } from "@/i18n/ui-sections/auth";
 import { logIn, signUp } from "@/lib/members/actions";
 import { AGE_TERMS_ERROR, INITIAL_AUTH_RESULT, loginHref, signupHref, type AuthResult } from "@/lib/members/types";
 
-const RESET_EMAIL = "basecampcamsur@gmail.com";
-
 /** Labelled field: a small caps label above an outlined box. Password fields get an eye icon to show / hide it. */
-function Field({ id, label, error, ui, type = "text", ...input }: { id: string; label: string; error?: string; ui: AuthUi["form"] } & React.InputHTMLAttributes<HTMLInputElement>) {
+export function Field({ id, label, error, ui, type = "text", ...input }: { id: string; label: string; error?: string; ui: AuthUi["form"] } & React.InputHTMLAttributes<HTMLInputElement>) {
   const [show, setShow] = useState(false);
   const isPassword = type === "password";
   return (
@@ -84,7 +82,8 @@ export default function MemberAuthForm({ mode }: { mode: "login" | "signup" }) {
         {pending ? f.wait : login ? t.card.login : t.card.signup}
       </button>
       {login && (
-        <a className="mb-auth-forgot" href={`mailto:${RESET_EMAIL}?subject=${encodeURIComponent(f.resetSubject)}`}>{f.forgot}</a>
+        // Self-service reset by email (4 Dec 2026), in the page's language; keeps ?next= for after the reset.
+        <Link className="mb-auth-forgot" href={`${localizedHref("/account/forgot-password", locale)}?next=${encodeURIComponent(next)}`}>{f.forgot}</Link>
       )}
       <p className="mb-auth-switch">
         {login ? f.newHere : f.haveAccount}{" "}

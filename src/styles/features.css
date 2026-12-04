@@ -2306,3 +2306,10 @@ html main .ib-rows strong { color: var(--ink); font: 400 clamp(17px, 1.4vw, 21px
 @media (max-width: 720px) {
   .ib-rows > li, .ib-checks { grid-template-columns: 1fr; }
 }
+
+/* Password reset (4 Dec 2026): /account/forgot-password and /account/reset-password share the log-in card. */
+.mb-auth-reset { display: grid; gap: 16px; }
+.mb-auth-reset .mb-auth-sub { margin: 0; }
+.mb-auth-submit-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.mb-auth-dev { margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(21,23,19,.06); color: var(--ink); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.mb-auth-dev a { color: var(--ink); font-weight: 600; }

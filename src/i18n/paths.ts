@@ -28,7 +28,7 @@ export const ACCOUNT_PATHS: readonly string[] = ["/account", "/account/history",
  * The member log-in and sign-up pages, in every language (3 Dec 2026). Their route files sit in the (auth) route group
  * with a localized layout (the shared frame beside the card). Route files: scripts/gen-locale-routes.mjs.
  */
-export const AUTH_PATHS: readonly string[] = ["/account/login", "/account/signup"];
+export const AUTH_PATHS: readonly string[] = ["/account/login", "/account/signup", "/account/forgot-password", "/account/reset-password"];
 
 /** English paths that have a page in `locale`. */
 export function pathsFor(locale: Locale): readonly string[] {

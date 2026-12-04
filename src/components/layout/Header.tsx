@@ -35,7 +35,7 @@ export default function Header({ ctaLabel, launchPhase, sections: englishSection
   const member = useMemberHint();
   // Pages that open with a full-bleed image hero (every section overview and sub-route, and the member log-in /
   // sign-up pages with their gym photo) get the transparent overlay header
-  const hasHeroOverlay = isLandingPage || pathname === "/contact" || pathname === "/account/login" || pathname === "/account/signup" || sections.some((section) => pathname === basePath(section.href) || pathname.startsWith(`${basePath(section.href)}/`));
+  const hasHeroOverlay = isLandingPage || pathname === "/contact" || pathname === "/account/login" || pathname === "/account/signup" || pathname === "/account/forgot-password" || pathname === "/account/reset-password" || sections.some((section) => pathname === basePath(section.href) || pathname.startsWith(`${basePath(section.href)}/`));
   const [hasScrolled, setHasScrolled] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const [offerPromptReady, setOfferPromptReady] = useState(false);

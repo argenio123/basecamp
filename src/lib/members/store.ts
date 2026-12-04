@@ -108,6 +108,30 @@ export async function createMember(input: { email: string; firstName: string; la
   });
 }
 
+/** Sets a new password (password reset). Returns false when the member is no longer in the store. */
+export async function updateMemberPassword(member: Pick<Member, "id" | "email">, password: string): Promise<boolean> {
+  const mode = driver();
+  if (mode === "readonly") throw new StorageUnavailableError();
+  const passwordHash = await hashPassword(password);
+  const key = normalise(member.email);
+  if (mode === "upstash") {
+    const raw = await upstash<string | null>(["HGET", HASH, key]);
+    if (!raw) return false;
+    const current = JSON.parse(raw) as Member;
+    if (current.id !== member.id) return false;
+    await upstash(["HSET", HASH, key, JSON.stringify({ ...current, passwordHash })]);
+    return true;
+  }
+  return withFileLock(async () => {
+    const members = await readFileMembers();
+    const i = members.findIndex((m) => m.id === member.id);
+    if (i < 0) return false;
+    members[i] = { ...members[i], passwordHash };
+    await writeJsonFile(FILE, members);
+    return true;
+  });
+}
+
 export const toPublic = (member: Member): PublicMember => {
   const copy: Partial<Member> = { ...member };
   delete copy.passwordHash;
