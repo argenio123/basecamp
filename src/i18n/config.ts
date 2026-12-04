@@ -18,8 +18,9 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   zh: "Chinese (Simplified)", ru: "Russian", pt: "Portuguese", es: "Spanish",
 };
 /** Short codes (compact places only; the header shows the native name, not the code). */
+/** Short code on the header globe button (4 Dec 2026): the codes visitors recognise (JP, KR, CN), not ISO 639. */
 export const LOCALE_SHORT: Record<Locale, string> = {
-  en: "EN", fil: "FIL", bcl: "BCL", ceb: "CEB", ko: "KO", ja: "JA", zh: "ZH", ru: "RU", pt: "PT", es: "ES",
+  en: "EN", fil: "FIL", bcl: "BCL", ceb: "CEB", ko: "KR", ja: "JP", zh: "CN", ru: "RU", pt: "PT", es: "ES",
 };
 /** BCP 47 tags for <html lang> and hreflang. */
 export const LOCALE_TAG: Record<Locale, string> = {

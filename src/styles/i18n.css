@@ -12,10 +12,11 @@
 .lang-trigger-code { display: none; font-weight: 700; letter-spacing: .08em; }
 .lang-caret { font-size: 10px; opacity: .7; transition: transform .2s ease; }
 .lang-menu.is-open .lang-caret { transform: rotate(180deg); }
-/* Globe icon only, the size of the account and search icons beside it. */
-.lang-menu .lang-trigger { width: 48px; min-width: 48px; height: 48px; min-height: 48px; padding: 0; justify-content: center; border-radius: 50%; border-color: color-mix(in srgb, currentColor 70%, transparent); }
-.lang-menu .lang-trigger :is(.lang-trigger-name, .lang-trigger-code, .lang-caret) { display: none; }
-.lang-menu .lang-trigger .lang-globe { width: 20px; height: 20px; }
+/* Globe with the language code under it ("EN", "JP"…), in a circle the size of the account and search icons. */
+.lang-menu .lang-trigger { flex-direction: column; gap: 1px; width: 48px; min-width: 48px; height: 48px; min-height: 48px; padding: 0; justify-content: center; border-radius: 50%; border-color: color-mix(in srgb, currentColor 70%, transparent); }
+.lang-menu .lang-trigger :is(.lang-trigger-name, .lang-caret) { display: none; }
+.lang-menu .lang-trigger .lang-globe { width: 16px; height: 16px; }
+.lang-menu .lang-trigger .lang-trigger-code { display: block; font: 700 9px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .04em; }
 .lang-menu .lang-trigger:hover, .lang-menu.is-open .lang-trigger { border-color: var(--signal); color: var(--signal); }
 
 .lang-panel { position: absolute; z-index: 80; top: calc(100% + 12px); right: 0; display: grid; gap: 14px; width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 560px); padding: 18px; overflow-y: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; color: var(--white); background: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.36); text-align: left; text-transform: none; letter-spacing: normal; }
