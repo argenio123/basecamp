@@ -1,0 +1,14 @@
+#!/bin/sh
+# Automatic checks before every push (4 Dec 2026): type-check and lint (about 40 seconds); the tests already ran at
+# each commit, and GitHub Actions runs everything again plus a build (.github/workflows/checks.yml).
+# Then Git LFS, as the hook it replaces did. Skip once only in an emergency: git push --no-verify
+input=$(cat)
+echo "Checking: types and lint…"
+npx tsc --noEmit -p . || {
+  echo ""
+  echo "Type errors, so the push was stopped. If they mention .next/dev/types, restart the dev server and push again."
+  exit 1
+}
+npx eslint || { echo ""; echo "Lint errors, so the push was stopped."; exit 1; }
+command -v git-lfs >/dev/null 2>&1 || { printf >&2 "\n%s\n\n" "This repository is configured for Git LFS but 'git-lfs' was not found on your path."; exit 2; }
+printf '%s\n' "$input" | git lfs pre-push "$@"

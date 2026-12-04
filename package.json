@@ -10,7 +10,9 @@
     "i18n:locale-type": "node scripts/gen-locale-type.mjs",
     "i18n:routes": "node scripts/gen-locale-routes.mjs",
     "test": "vitest run",
-    "check": "tsc --noEmit -p . && eslint && vitest run"
+    "check": "tsc --noEmit -p . && eslint && vitest run",
+    "test:watch": "vitest",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "imports": {
     "#ui-dicts": {

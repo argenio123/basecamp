@@ -1,0 +1,11 @@
+#!/bin/sh
+# Automatic checks on every commit (4 Dec 2026): the test suite in tests/ (language switch, log-in, sign-up, password
+# reset, bookings, founding price, test payments, dictionaries, route files). About 5 seconds.
+# Set up by `npm install` (package.json "prepare": git config core.hooksPath .githooks).
+# Skip once only in an emergency: git commit --no-verify
+echo "Checking: tests…"
+npx vitest run --reporter=dot || {
+  echo ""
+  echo "A check failed, so the commit was stopped. Fix it and commit again (details above)."
+  exit 1
+}
