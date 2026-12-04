@@ -777,31 +777,35 @@ html main .mb-auth-card h2 { margin: 0; font: 400 clamp(30px, 3vw, 44px)/.95 var
    Same look for both: black, lime eyebrow and display title, white text. Tighter than before: less padding, the
    founding offer back to two columns (text left, counter and button right) instead of a tall stack. */
 .hm-section.hm-audience, .hm-section#founding-spots { margin: 0; border-radius: 0; padding-block: clamp(56px, 7vw, 96px); background: #000; }
-.hm-section.hm-audience { color: var(--white); border-bottom: 1px solid rgba(255,255,255,.13); }
-.hm-audience .eyebrow { color: #c6da3c; font-family: inherit; letter-spacing: .2em; }
+/* "Who are you?" keeps the founding layout on light paper (owner, 4 Dec 2026: the black founding offer and footer
+   follow it, so the page no longer ends in one long black block). */
+.hm-section.hm-audience { background: var(--paper); color: var(--ink); }
+.hm-audience .eyebrow { color: var(--olive); font-family: inherit; letter-spacing: .2em; }
 .hm-audience .eyebrow::before { content: none; }
 /* Founding-offer layout: copy left, the four ways in stacked on the right. */
 .hm-aud-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
 .hm-aud-grid > * { min-width: 0; }
-.hm-aud-copy h2 { margin: 0 0 14px; color: var(--signal); font-weight: 400; text-transform: uppercase; }
-.hm-aud-lead { max-width: 520px; margin: 0; color: #c6da3c; font-size: 20px; line-height: 1.6; }
-.hm-aud-list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.24); }
-.hm-aud-list li { border-bottom: 1px solid rgba(255,255,255,.24); }
-.hm-aud-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 28px; gap: 16px; align-items: center; padding: 18px 0; color: var(--white); text-decoration: none; }
-.hm-aud-row .hm-mono { color: #c6da3c; }
+.hm-aud-copy h2 { margin: 0 0 14px; color: var(--ink); font-weight: 400; text-transform: uppercase; }
+.hm-aud-lead { max-width: 520px; margin: 0; color: var(--olive); font-size: 20px; line-height: 1.6; }
+.hm-aud-list { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.hm-aud-list li { border-bottom: 1px solid var(--line); }
+.hm-aud-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 40px; gap: 16px; align-items: center; padding: 18px 0; color: var(--ink); text-decoration: none; }
+.hm-aud-row .hm-mono { color: var(--olive); }
 .hm-aud-text { display: grid; gap: 4px; }
 .hm-aud-text strong { font-size: 21px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
-.hm-aud-text span { color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.5; }
-.hm-aud-go { justify-self: end; color: var(--signal); font-size: 20px; line-height: 1; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.hm-aud-text span { color: var(--olive); font-size: 15px; line-height: 1.5; }
+/* Arrow in a lime circle: the one lime accent on the light section, tying it to the founding offer below. */
+.hm-aud-go { display: grid; place-items: center; justify-self: end; width: 40px; height: 40px; border-radius: 50%; background: var(--signal); color: var(--ink); font-size: 18px; line-height: 1; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .hm-aud-row:hover strong, .hm-aud-row:focus-visible strong { text-decoration: underline; text-underline-offset: 5px; }
 .hm-aud-row:hover .hm-aud-go, .hm-aud-row:focus-visible .hm-aud-go { transform: translateX(6px); }
-.hm-aud-row:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.hm-aud-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 1040px) {
   .hm-aud-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hm-aud-lead { font-size: 18px; }
 }
 @media (max-width: 640px) {
-  .hm-aud-row { grid-template-columns: 30px minmax(0, 1fr) 22px; gap: 12px; padding: 16px 0; }
+  .hm-aud-row { grid-template-columns: 30px minmax(0, 1fr) 34px; gap: 12px; padding: 16px 0; }
+  .hm-aud-go { width: 34px; height: 34px; font-size: 16px; }
   .hm-aud-text strong { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .hm-aud-go { transition: none; } }
