@@ -2,21 +2,16 @@
 // Portuguese, Spanish). Client-safe: pure data and pure functions.
 //
 // Each language has two flat dictionaries, English text → translation, in src/i18n/locales/<locale>/:
-//   ui.json    interface strings from ./ui.ts (header, menus, forms, client components). Shipped to the browser.
+//   ui.json    interface strings from ./ui.ts (header, menus, forms, client components). The browser downloads only
+//              the page's language, on demand (4 Dec 2026: ./ui-dict-loaders.ts, components/i18n/DictBoot.tsx);
+//              server code reads them all through "#ui-dicts" (package.json imports, react-server condition).
 //   site.json  everything else: t() page copy, editable content, src/data/* text. Server-only in practice.
 // A missing or empty entry falls back to English, so a language can be partial. Unlike Filipino (structured overlays
 // by id), these dictionaries are keyed by the English text itself: an English edit simply shows in English until it
 // is translated again. Catalog of what to translate: scripts/collect-locale-strings.mjs.
 import type { Locale } from "./config";
 import { FIXED_KEYS } from "./merge";
-import bclUi from "./locales/bcl/ui.json";
-import cebUi from "./locales/ceb/ui.json";
-import esUi from "./locales/es/ui.json";
-import jaUi from "./locales/ja/ui.json";
-import koUi from "./locales/ko/ui.json";
-import ptUi from "./locales/pt/ui.json";
-import ruUi from "./locales/ru/ui.json";
-import zhUi from "./locales/zh/ui.json";
+import { SERVER_UI_DICTS } from "#ui-dicts";
 
 export type Dict = Readonly<Record<string, string>>;
 /** Locales translated through dictionaries (everything except English and Filipino). */
@@ -24,12 +19,21 @@ export type DictLocale = Exclude<Locale, "en" | "fil">;
 export const DICT_LOCALES: readonly DictLocale[] = ["bcl", "ceb", "ko", "ja", "zh", "ru", "pt", "es"];
 export const isDictLocale = (l: Locale): l is DictLocale => (DICT_LOCALES as readonly string[]).includes(l);
 
-const LOADED: Record<DictLocale, Dict> = { bcl: bclUi, ceb: cebUi, ko: koUi, ja: jaUi, zh: zhUi, ru: ruUi, pt: ptUi, es: esUi };
-/** Interface dictionaries. Empty in collection mode (scripts/collect-locale-strings.mjs), so every string is recorded in
- *  English; I18N_COLLECT is never set in production and is undefined in the browser. */
-export const UI_DICTS: Record<DictLocale, Dict> = process.env.I18N_COLLECT
-  ? { bcl: {}, ceb: {}, ko: {}, ja: {}, zh: {}, ru: {}, pt: {}, es: {} }
-  : LOADED;
+/** Dictionaries a Client Component environment has received (DictBoot registers the page's language). */
+const REGISTERED: Partial<Record<DictLocale, Dict>> = {};
+export function registerUiDict(locale: DictLocale, dict: Dict): void {
+  REGISTERED[locale] = dict;
+}
+
+/**
+ * The interface dictionary for `locale`, or undefined while it has not arrived (browser before DictBoot loads it).
+ * Server code has every language through "#ui-dicts". Empty in collection mode (scripts/collect-locale-strings.mjs),
+ * so every string is recorded in English; I18N_COLLECT is never set in production and is undefined in the browser.
+ */
+export function uiDict(locale: DictLocale): Dict | undefined {
+  if (process.env.I18N_COLLECT) return {};
+  return REGISTERED[locale] ?? SERVER_UI_DICTS[locale];
+}
 
 /** Same whitespace rule as merge.ts: "a  b\n" and "a b" are the same key. */
 export const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -53,7 +57,8 @@ export function record(english: string, kind: RecordKind = "tree"): void {
 /** One interface string in a dictionary language (site-map labels, menu text): the ui.json entry or the English. */
 export function uiText(locale: DictLocale, english: string): string {
   record(english, "ui");
-  return lookup(UI_DICTS[locale], english) ?? english;
+  const dict = uiDict(locale);
+  return (dict && lookup(dict, english)) ?? english;
 }
 
 /** Keys never translated by dictionary: FIXED_KEYS plus enum-like values that code compares or parses (times are
@@ -97,10 +102,30 @@ export function translateTree<T>(value: T, dict: Dict, key = ""): T {
  * (Intl locale tags, for example).
  */
 export function withDictLocales<T>(base: { en: T; fil: T }, fix?: (ui: T, locale: DictLocale) => T): Record<Locale, T> {
+  return lazyDictLocales(base, (dict, l) => {
+    const ui = translateTree(base.en, dict);
+    return fix ? fix(ui, l) : ui;
+  });
+}
+
+/**
+ * English, Filipino, and a getter per dictionary language that translates on first use and keeps the result. Until a
+ * language's dictionary has arrived (browser only), its getter returns the English record (with `build`'s locale
+ * fixes) without keeping it, so the translation appears as soon as DictBoot registers the dictionary.
+ */
+export function lazyDictLocales<T>(base: { en: T; fil: T }, build: (dict: Dict, locale: DictLocale) => T): Record<Locale, T> {
   const out = { ...base } as Record<Locale, T>;
+  const done: Partial<Record<DictLocale, T>> = {};
   for (const l of DICT_LOCALES) {
-    const ui = translateTree(base.en, UI_DICTS[l]);
-    out[l] = fix ? fix(ui, l) : ui;
+    Object.defineProperty(out, l, {
+      enumerable: true,
+      get: () => {
+        if (done[l]) return done[l];
+        const dict = uiDict(l);
+        if (!dict) return build({}, l);
+        return (done[l] = build(dict, l));
+      },
+    });
   }
   return out;
 }

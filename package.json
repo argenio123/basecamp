@@ -10,6 +10,12 @@
     "i18n:locale-type": "node scripts/gen-locale-type.mjs",
     "i18n:routes": "node scripts/gen-locale-routes.mjs"
   },
+  "imports": {
+    "#ui-dicts": {
+      "react-server": "./src/i18n/ui-dicts.server.ts",
+      "default": "./src/i18n/ui-dicts.client.ts"
+    }
+  },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",

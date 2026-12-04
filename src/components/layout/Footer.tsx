@@ -39,7 +39,8 @@ export default async function Footer({ locale = DEFAULT_LOCALE }: { locale?: Loc
   }));
 
   return (
-    <footer className="site-footer">
+    // role: on translated pages the footer sits inside <main> (src/app/<locale>/layout.tsx), so the landmark is explicit.
+    <footer className="site-footer" role="contentinfo">
       <div className="footer-primary shell">
         <div className="footer-brand">
           <div className="footer-brand-mark">

@@ -1,10 +1,10 @@
-import { LOCALES } from "@/i18n/config";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import FooterGate from "@/components/layout/FooterGate";
 import Header from "@/components/layout/Header";
 import MobileActionBar from "@/components/layout/MobileActionBar";
+import DictBoot from "@/components/i18n/DictBoot";
 import LocaleHtml from "@/components/i18n/LocaleHtml";
 import SkipLink from "@/components/i18n/SkipLink";
 import HashForwarder from "@/components/nav/HashForwarder";
@@ -64,7 +64,8 @@ export const metadata: Metadata = {
 
 // getSiteContent() is 'use cache' (tag site-content), so awaiting it here keeps every route prerenderable.
 // One root layout for both locales (src/i18n/README.md): <html lang> and the header follow the URL on the client
-// (LocaleHtml, Header); the server-rendered footer is rendered per locale and FooterGate shows the matching one.
+// (LocaleHtml, Header). The footer: English here (FooterGate shows it on English pages only); every other language's
+// footer comes from its folder's layout (src/app/<locale>/layout.tsx), so a page carries one footer, not ten.
 // Layout code passes the locale explicitly: the request locale belongs to the page, not to the layout.
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const c = await getSiteContent("en");
@@ -84,6 +85,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: RELOAD_TO_TOP_SCRIPT }} />
       </head>
       <body>
+        {/* Loads only the page language's interface dictionary in the browser (4 Dec 2026, components/i18n/DictBoot). */}
+        <DictBoot>
         <SkipLink />
         <RouteScope />
         <RouteScrollReset />
@@ -93,7 +96,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           sections={getSections(c.programmes.featured)}
         />
         <main id="main-content" tabIndex={-1}>{children}</main>
-        <FooterGate footers={Object.fromEntries(LOCALES.filter((l) => l !== "en").map((l) => [l, <Footer key={l} locale={l} />]))}><Footer locale="en" /></FooterGate>
+        <FooterGate><Footer locale="en" /></FooterGate>
         <MobileActionBar />
         <SiteReveal />
         <HeroReplay />
@@ -103,6 +106,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd />
         {/* Google Analytics loads only after the visitor accepts (no banner at all without a GA id). */}
         {gaId && <AnalyticsConsent gaId={gaId} />}
+      </DictBoot>
       </body>
     </LocaleHtml>
   );

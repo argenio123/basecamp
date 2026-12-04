@@ -8,7 +8,7 @@
 // Filipino style: everyday Philippine Filipino / Taglish as used in local gym marketing. Keep English for the words
 // Filipinos use in English anyway (membership, class, coach, recovery, booking, email), Filipino for the actions
 // (Sumali, Mag-book, Mag-login). `{name}` placeholders are filled by fmt().
-import { translateTree, UI_DICTS, type DictLocale } from "./dicts";
+import { lazyDictLocales, translateTree } from "./dicts";
 import { formatDateLabel } from "@/content/format";
 import { AUDIENCE_LABEL, AVAILABILITY_LABEL, PHASE_COPY } from "@/content/labels";
 import type { Audience, Availability, GalleryPost, LaunchPhase } from "@/content/types";
@@ -835,11 +835,6 @@ const fil: UiDict = {
   classesMenuText: "{count} HYROX-style na station, may coached class simula sa pagbubukas.",
 };
 
-/** Dictionary languages (src/i18n/dicts.ts): the English interface with each translated string swapped in. */
-const fromDict = (l: DictLocale): UiDict => translateTree(en, UI_DICTS[l]);
-
-export const UI: Record<Locale, UiDict> = {
-  en, fil,
-  bcl: fromDict("bcl"), ceb: fromDict("ceb"), ko: fromDict("ko"), ja: fromDict("ja"), zh: fromDict("zh"),
-  ru: fromDict("ru"), pt: fromDict("pt"), es: fromDict("es"),
-};
+/** Dictionary languages (src/i18n/dicts.ts): the English interface with each translated string swapped in, built on
+ *  first use from the language's dictionary (the browser receives only the page's language). */
+export const UI: Record<Locale, UiDict> = lazyDictLocales<UiDict>({ en, fil }, (dict) => translateTree(en, dict));
