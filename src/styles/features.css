@@ -1045,6 +1045,14 @@ html main .sd-ev-subhead::after { content: ""; flex: 1; height: 1px; background:
 .sd-ev-dark .sd-ev-desc { color: rgba(255,255,255,.62); }
 .sd-ev-dark .sd-ev-go { border-color: rgba(255,255,255,.3); color: var(--white); }
 .sd-ev-dark .sd-ev-subhead { color: var(--white); }
+/* Event rows that are not links (the events list, 4 Dec 2026): the same dark card at rest, so the white description,
+   date and buttons read without hovering. Hover lightens the card and shows the green edge. */
+.sd-ev-dark .sd-ev-row > div { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: var(--white); }
+.sd-ev-dark .sd-ev-row > div:is(:hover, :focus-within) { background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px rgba(198,244,50,.4); color: var(--white); }
+.sd-ev-dark .sd-ev-row > div .sd-ev-when small { color: rgba(255,255,255,.6); }
+.sd-ev-dark .sd-ev-row > div .sd-ev-desc { color: rgba(255,255,255,.7); }
+.sd-ev-dark .sd-ev-row > div .sd-ev-go-fill { border-color: var(--signal); background: var(--signal); color: var(--ink); }
+.sd-ev-dark .sd-ev-row > div a.sd-ev-go:not(.sd-ev-go-fill):hover { border-color: var(--signal); color: var(--signal); background: transparent; }
 
 /* Competition: rows + Ink leaderboard. */
 .sd-ev-compete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 16px; align-items: start; }
