@@ -1658,5 +1658,7 @@
  "{tier} membership": "{tier} 会员",
  "{tier} membership {standard} vs {founding} founding rate ({percent} off)": "{tier} 会员 {standard}，创始价 {founding}（{percent} 优惠）",
  "{tier} tier": "{tier} 等级",
- "{title}, {cadence}. Request a place": "{title}，{cadence}。申请名额"
+ "{title}, {cadence}. Request a place": "{title}，{cadence}。申请名额",
+ "{left} spots left": "剩余 {left} 个名额",
+ "Only {left} left": "仅剩 {left} 个"
 }

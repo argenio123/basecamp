@@ -376,3 +376,27 @@
 @media (prefers-reduced-motion: reduce) {
   .hm-audience-go { transition: none; }
 }
+
+/* ---------- Hero: founding places taken (4 Dec 2026, HomeHeroFounding) ----------
+   One line under the intro: a slim bar, "0 of 100 founding spots taken" and what is left. Links to #founding-spots. */
+.home-hero .hm-hero-founding { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: 100%; margin-top: 20px; padding: 10px 16px; border-radius: 999px; background: rgba(21, 23, 19, .55); box-shadow: inset 0 0 0 1px rgba(198, 244, 50, .45); color: var(--white); font-size: 14px; line-height: 1.35; text-decoration: none; transition: background-color .2s ease, box-shadow .2s ease; }
+.home-hero .hm-hero-founding:is(:hover, :focus-visible) { background: rgba(21, 23, 19, .75); box-shadow: inset 0 0 0 1px var(--signal); }
+.home-hero .hm-hero-founding:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.home-hero .hm-hero-founding-bar { position: relative; flex: 0 0 auto; width: 72px; height: 6px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .2); }
+.home-hero .hm-hero-founding-bar i { position: absolute; inset: 0 auto 0 0; min-width: 6px; border-radius: inherit; background: var(--signal); }
+.home-hero .hm-hero-founding-text { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.home-hero .hm-hero-founding-text strong { color: var(--signal); font-size: 1.15em; font-weight: 700; }
+.home-hero .hm-hero-founding-rest { color: rgba(255, 255, 255, .75); }
+.home-hero .hm-hero-founding-rest::before { content: "·"; margin-right: 10px; color: rgba(255, 255, 255, .45); }
+.home-hero .hm-hero-founding[data-state="low"] .hm-hero-founding-rest { color: var(--signal); font-weight: 700; }
+@media (max-width: 760px) {
+  .home-hero .hm-hero-founding { margin-top: 14px; padding: 9px 14px; border-radius: 16px; font-size: 13px; }
+  .home-hero .hm-hero-founding-bar { width: 100%; }
+  .home-hero .hm-hero-founding-rest { flex-basis: 100%; }
+  .home-hero .hm-hero-founding-rest::before { content: none; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  .home-hero .hm-hero-founding { margin-top: 14px; }
+}
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .home-hero .hm-hero-founding-text { word-break: keep-all; }
+@media (prefers-reduced-motion: reduce) { .home-hero .hm-hero-founding { transition: none; } }

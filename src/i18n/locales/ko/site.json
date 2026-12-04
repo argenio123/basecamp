@@ -1658,5 +1658,7 @@
  "{tier} membership": "{tier} 멤버십",
  "{tier} membership {standard} vs {founding} founding rate ({percent} off)": "{tier} 멤버십 {standard} 대비 창립 요금 {founding} ({percent} 할인)",
  "{tier} tier": "{tier} 등급",
- "{title}, {cadence}. Request a place": "{title}, {cadence}. 자리 요청"
+ "{title}, {cadence}. Request a place": "{title}, {cadence}. 자리 요청",
+ "{left} spots left": "{left}자리 남음",
+ "Only {left} left": "{left}자리만 남았습니다"
 }

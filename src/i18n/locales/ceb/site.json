@@ -1658,5 +1658,7 @@
  "{tier} membership": "{tier} membership",
  "{tier} membership {standard} vs {founding} founding rate ({percent} off)": "{tier} membership {standard} kumpara sa {founding} nga founding rate ({percent} off)",
  "{tier} tier": "{tier} tier",
- "{title}, {cadence}. Request a place": "{title}, {cadence}. Mag-request og slot"
+ "{title}, {cadence}. Request a place": "{title}, {cadence}. Mag-request og slot",
+ "{left} spots left": "{left} ka spot pa ang bakante",
+ "Only {left} left": "{left} na lang ang nahibilin"
 }

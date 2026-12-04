@@ -11,6 +11,7 @@ import Marquee from "@/components/features/Marquee";
 import EarlyAccessLink from "@/components/members/EarlyAccessLink";
 import { TrainAndRecover } from "@/components/home/HomeSections";
 import HomeFoundingSpots from "@/components/home/HomeFoundingSpots";
+import HomeHeroFounding from "@/components/home/HomeHeroFounding";
 import AudienceMenu from "@/components/home/AudienceMenu";
 import { getSiteContent } from "@/content/get";
 import { formatDateLabel } from "@/content/format";
@@ -96,6 +97,8 @@ export default async function Home() {
               <p className="hm-hero-status">{heroStatus(c.settings)}</p>
               <h1 className={`hm-hero-title ${gretaros.className}`}><span className="hm-hero-line">{t("Train & recover")}</span> <span className="hm-hero-line">{t("in Pili, CamSur")}</span></h1>
               <p className="hm-hero-lede">{t("A gym, coached classes and recovery (ice bath and sauna at launch) in one place, in Camarines Sur, Philippines.")}</p>
+              {/* Live proof: how many of the founding places are taken (cached count; links to #founding-spots). */}
+              <HomeHeroFounding founding={c.settings.founding} />
             </div>
             <div className="button-row home-hero-actions hm-hero-actions">
               <EarlyAccessLink className={`button home-hero-cta home-hero-cta--primary ${gretaros.className}`}>{t("Join early access")} <span aria-hidden="true">&rarr;</span></EarlyAccessLink>

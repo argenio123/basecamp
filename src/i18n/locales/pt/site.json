@@ -1658,5 +1658,7 @@
  "{tier} membership": "Plano {tier}",
  "{tier} membership {standard} vs {founding} founding rate ({percent} off)": "Plano {tier}: {standard} por {founding} no preço de fundador ({percent} de desconto)",
  "{tier} tier": "Nível {tier}",
- "{title}, {cadence}. Request a place": "{title}, {cadence}. Solicite uma vaga"
+ "{title}, {cadence}. Request a place": "{title}, {cadence}. Solicite uma vaga",
+ "{left} spots left": "Restam {left} vagas",
+ "Only {left} left": "Restam só {left}"
 }

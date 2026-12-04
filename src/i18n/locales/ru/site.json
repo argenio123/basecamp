@@ -1658,5 +1658,7 @@
  "{tier} membership": "Абонемент {tier}",
  "{tier} membership {standard} vs {founding} founding rate ({percent} off)": "Абонемент {tier}: {standard} против {founding} по цене первого набора (скидка {percent})",
  "{tier} tier": "Тариф {tier}",
- "{title}, {cadence}. Request a place": "{title}, {cadence}. Запросить место"
+ "{title}, {cadence}. Request a place": "{title}, {cadence}. Запросить место",
+ "{left} spots left": "Осталось мест: {left}",
+ "Only {left} left": "Осталось всего {left}"
 }

@@ -1658,5 +1658,7 @@
  "{tier} tier": "{tier}プラン",
  "{title}, {cadence}. Request a place": "{title}、{cadence}。参加をリクエスト",
  "Train. Recover. Thrive. In CamSur.": "鍛える。回復する。輝く。CamSurで。",
- "Training floor": "トレーニングフロア"
+ "Training floor": "トレーニングフロア",
+ "{left} spots left": "残り{left}枠",
+ "Only {left} left": "残りわずか{left}枠"
 }

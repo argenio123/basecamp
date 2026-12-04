@@ -9,6 +9,7 @@ export const PHRASES_SHARED: Readonly<Record<string, string>> = {
   "Be one of the first {cap}": "Maging isa sa unang {cap}",
   "founding members.": "na founding members.",
   "Only {left} left": "{left} na lang ang natitira",
+  "{left} spots left": "{left} spot pa ang bakante",
   "Founding spots taken": "Mga founding spot na kuha na",
 
   // ---------- components/home ----------

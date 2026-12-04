@@ -1658,5 +1658,7 @@
  "{tier} membership": "Membresía {tier}",
  "{tier} membership {standard} vs {founding} founding rate ({percent} off)": "Membresía {tier}: {standard} frente a {founding} con tarifa fundadora ({percent} de descuento)",
  "{tier} tier": "Nivel {tier}",
- "{title}, {cadence}. Request a place": "{title}, {cadence}. Solicitar una plaza"
+ "{title}, {cadence}. Request a place": "{title}, {cadence}. Solicitar una plaza",
+ "{left} spots left": "Quedan {left} plazas",
+ "Only {left} left": "Solo quedan {left}"
 }

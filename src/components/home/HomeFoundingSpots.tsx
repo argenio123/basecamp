@@ -27,7 +27,7 @@ export default async function HomeFoundingSpots({ founding, titleClassName }: { 
           {founding.summary && !full && <p className="hm-early-body">{founding.summary}</p>}
         </div>
         <div className="hm-early-founding" data-home-reveal data-home-reveal-delay="short">
-          <FoundingCounter founding={founding} showBar />
+          <FoundingCounter founding={founding} showBar countFromZero />
           {!full && expires && <p className="hm-early-expires">{t("Founding rates end {date}", { date: expires })}</p>}
           <div className="section-link">
             {full
