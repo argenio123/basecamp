@@ -5,6 +5,7 @@
 // inside the component body. English is src/data/<name>.ts; Filipino is src/i18n/fil/data/<name>.ts (same export
 // names, any subset) overlaid with localizeValue(), so a missing export, item or field shows in English.
 import * as enAbout from "@/data/about";
+import * as enArticles from "@/data/articles";
 import * as enBrand from "@/data/brand";
 import * as enFacilities from "@/data/facilities";
 import * as enFeaturedProgrammes from "@/data/featured-programmes";
@@ -17,6 +18,7 @@ import * as enVisit from "@/data/visit";
 import * as enWorkoutDetails from "@/data/workout-details";
 import * as enWorkoutTypes from "@/data/workout-types";
 import * as filAbout from "./fil/data/about";
+import * as filArticles from "./fil/data/articles";
 import * as filBrand from "./fil/data/brand";
 import * as filFacilities from "./fil/data/facilities";
 import * as filFeaturedProgrammes from "./fil/data/featured-programmes";
@@ -40,6 +42,7 @@ const pair = <T,>(en: T, fil: unknown) => ({ en, fil: fil as Partial<T> });
 /** One entry per src/data/*.ts file (key = file name). */
 const DATA = {
   about: pair(enAbout, filAbout),
+  articles: pair(enArticles, filArticles),
   brand: pair(enBrand, filBrand),
   facilities: pair(enFacilities, filFacilities),
   "featured-programmes": pair(enFeaturedProgrammes, filFeaturedProgrammes),

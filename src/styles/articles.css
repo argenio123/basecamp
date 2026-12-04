@@ -1,0 +1,29 @@
+/* Guide articles (4 Dec 2026): the article page (/visit/guides/<slug>) and the article cards on /visit/guides. */
+html main .ar-body { background: var(--paper); color: var(--ink); }
+.ar-shell { max-width: 760px; }
+.ar-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ar-section { display: grid; gap: 12px; padding: clamp(18px, 2.4vw, 28px) 0; border-bottom: 1px solid var(--line, rgba(21,23,19,.12)); }
+.ar-section:first-of-type { padding-top: 0; }
+html main .ar-section h3 { margin: 0; color: var(--ink); font: 400 clamp(26px, 2.6vw, 36px)/1 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.02em; text-transform: uppercase; }
+.ar-section p { margin: 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; }
+.ar-section ul { display: grid; gap: 8px; margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.55; }
+.ar-note { margin: 24px 0 0; padding: 14px 16px; border-radius: 12px; background: rgba(21,23,19,.05); color: var(--olive, #5d6150); font-size: 14px; line-height: 1.55; }
+.ar-back { margin: 18px 0 0; }
+.ar-back a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.ar-group + .ar-group { margin-top: clamp(24px, 3vw, 36px); }
+.ar-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ar-card { display: grid; align-content: start; gap: 8px; height: 100%; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: var(--white); text-decoration: none; transition: background-color .2s ease, box-shadow .2s ease; }
+.ar-card:hover, .ar-card:focus-visible { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(198,244,50,.45); }
+.ar-card:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.ar-card-tag { color: var(--signal); font: 400 11px/1.3 var(--font-geist-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.ar-card strong { font: 400 clamp(20px, 1.7vw, 24px)/1.05 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
+.ar-card > span:last-child { color: rgba(255,255,255,.7); font-size: 14.5px; line-height: 1.5; }
+
+@media (max-width: 1100px) { .ar-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .ar-cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ar-card { transition: none; } }
+
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) :is(.ar-card-tag) { letter-spacing: 0; }
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) :is(.ar-section h3, .ar-card strong) { letter-spacing: 0; word-break: keep-all; }
+html:is([lang="ru"], [lang="es"], [lang="pt"]) :is(.ar-section h3, .ar-card strong) { hyphens: auto; overflow-wrap: break-word; }

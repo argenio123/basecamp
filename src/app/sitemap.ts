@@ -6,6 +6,7 @@ import type { MetadataRoute } from "next";
 import { getSiteContent } from "@/content/get";
 import { getPublicPaths } from "@/content/sitemap";
 import { siteUrl } from "@/data/brand";
+import { ARTICLES } from "@/data/articles";
 import { PROPOSED_RACES } from "@/data/proposed";
 import { WORKOUT_TYPES } from "@/data/workout-types";
 import { LOCALES } from "@/i18n/config";
@@ -20,7 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const stations = WORKOUT_TYPES.map((w) => `/classes/styles/${w.slug}`);
   // One page per race (/schedule/events/*), linked from the events list.
   const races = PROPOSED_RACES.map((r) => `/schedule/events/${r.slug}`);
-  return [...getPublicPaths(programmes.featured), ...stations, ...races, "/privacy", "/terms"].flatMap((route) => {
+  // The guide articles (/visit/guides/*), linked from the guides hub.
+  const articles = ARTICLES.map((a) => `/visit/guides/${a.slug}`);
+  return [...getPublicPaths(programmes.featured), ...stations, ...races, ...articles, "/privacy", "/terms"].flatMap((route) => {
     const languages = languageAlternates(route);
     if (!languages || !isLocalizedPath(route)) return [{ url: abs(route) }];
     const alternates = { languages: Object.fromEntries(Object.entries(languages).map(([lang, href]) => [lang, abs(href)])) };

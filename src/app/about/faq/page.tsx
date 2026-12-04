@@ -31,12 +31,12 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 
 /** FAQ topics by question id (content ids). Questions added in the admin with other ids land in "More questions". */
 const FAQ_GROUPS = [
-  { title: "Visiting and access", ids: ["opening-day", "hours", "min-age", "online-age", "what-bring", "guest-passes"] },
-  { title: "Classes", ids: ["beginner", "class-length", "class-size", "classes-week", "hyrox-official"] },
-  { title: "Booking and changes", ids: ["booking-window", "cancel", "waitlist", "no-show", "freeze", "cancel-membership", "day-pass-move", "we-cancel", "validity"] },
-  { title: "Facilities and recovery", ids: ["recovery-access", "recovery-bundle", "recovery-settings"] },
-  { title: "Events and camps", ids: ["events", "camps", "stay", "early-booking"] },
-  { title: "Prices and offers", ids: ["peak", "founding"] },
+  { title: "Visiting and access", ids: ["opening-day", "hours", "getting-here", "first-visit", "min-age", "online-age", "what-bring", "lockers-showers", "guest-passes", "languages"] },
+  { title: "Classes", ids: ["beginner", "need-fit", "class-length", "class-size", "classes-week", "hyrox-official"] },
+  { title: "Booking and changes", ids: ["booking-window", "cancel", "waitlist", "no-show", "freeze", "cancel-membership", "day-pass-move", "we-cancel", "validity", "pay-methods", "password"] },
+  { title: "Facilities and recovery", ids: ["recovery-access", "recovery-bundle", "recovery-settings", "recovery-first-time"] },
+  { title: "Events and camps", ids: ["events", "races", "camps", "camp-plan", "stay", "early-booking"] },
+  { title: "Prices and offers", ids: ["peak", "founding", "week-cost"] },
 ];
 
 // Detail template: hero → statement → Common questions (numbered accordion rows) → Member platform (Ink board of
