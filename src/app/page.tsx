@@ -11,7 +11,6 @@ import Marquee from "@/components/features/Marquee";
 import EarlyAccessLink from "@/components/members/EarlyAccessLink";
 import { TrainAndRecover } from "@/components/home/HomeSections";
 import HomeFoundingSpots from "@/components/home/HomeFoundingSpots";
-import AudienceMenu from "@/components/home/AudienceMenu";
 import { getSiteContent } from "@/content/get";
 import { formatDateLabel } from "@/content/format";
 import type { SiteContent } from "@/content/types";
@@ -130,9 +129,6 @@ export default async function Home() {
           destinations remain available through the navigation, programme pages and Schedule. */}
       <TrainAndRecover c={c} titleClassName={gretaros.className} />
       {c.home.social.enabled && <SocialGallery socials={c.settings.socials} titleClassName={gretaros.className} eyebrow={c.gallery.eyebrow} title={c.gallery.title} intro={c.gallery.intro} posts={c.gallery.posts} followHref={instagram?.url ?? ""} handle={instagram?.handle || undefined} />}
-      {/* "Who are you?": one way in per visitor (first time, local member, traveling athlete, group or team). Moved here
-          on 4 Dec 2026 so "Find your rhythm" leads straight into the classes; same black board as the founding offer. */}
-      <AudienceMenu titleClassName={gretaros.className} />
       {/* Founding offer with the live "X of 100 founding spots taken" counter (cached, so the page stays static). */}
       <HomeFoundingSpots founding={c.settings.founding} titleClassName={gretaros.className} />
     </>

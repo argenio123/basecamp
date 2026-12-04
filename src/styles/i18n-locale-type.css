@@ -145,7 +145,6 @@ html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .destination-intro .hm-intro
 @media (max-width: 360px) { html[lang="ru"] .destination-intro .hm-intro-title { font-size: clamp(32.4px, 10.8vw, 36px); } }
 @media (max-width: 360px) { html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) .destination-intro .hm-intro-title { font-size: clamp(30.96px, 10.32vw, 34.4px); } }
 @media (max-width: 360px) { html:is([lang="es"], [lang="pt"], [lang="ru"], [lang="ko"], [lang="ja"], [lang="zh-Hans"]) .home-hero .hm-hero-title { font-size: 30px; } }
-html:not([lang="en"]) .hm-audience-link strong { letter-spacing: -.03em; }
 /* src/styles/programs.css */
 html:is([lang="fil"], [lang="bcl"], [lang="ceb"], [lang="ru"]) .pr-index { letter-spacing: .048em; }
 html:is([lang="es"], [lang="pt"]) .pr-index { letter-spacing: .06em; }
