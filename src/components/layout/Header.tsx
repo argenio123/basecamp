@@ -150,12 +150,10 @@ export default function Header({ ctaLabel, launchPhase, sections: englishSection
           />
         </ScrollTopLink>
         <MegaMenu key={rawPathname} sections={sections} pathname={rawPathname} onOpenChange={setIsMenuOpen} />
-        {/* Book and Prices on every page, with site search (4 Dec 2026). Desktop: the left corner, opposite the
-            language and Join; tablet: beside the menu toggle; phone: search only (the bottom bar keeps Book and Prices). */}
-        <div className="header-quick" role="group" aria-label={ui.header.quickLinks}>
+        {/* Site search (4 Dec 2026). Desktop: the left corner, opposite the language and Join; tablet and phone: beside
+            the menu toggle. (Book and Prices header buttons were removed at the owner's request; the phone bar keeps them.) */}
+        <div className="header-quick">
           <SiteSearch key={rawPathname} sections={sections} english={englishSections} />
-          <ScrollTopLink href={localizedHref("/membership/price-guide", locale)} className="header-quick-link" aria-current={pathname === "/membership/price-guide" ? "page" : undefined}>{ui.mobileBar.prices}</ScrollTopLink>
-          <ScrollTopLink href={localizedHref("/schedule/book", locale)} className="header-quick-link header-quick-book" aria-current={pathname === "/schedule/book" ? "page" : undefined}>{ui.mobileBar.book}</ScrollTopLink>
         </div>
         {(showLogin || showJoin) && (
           <div className="header-actions">
