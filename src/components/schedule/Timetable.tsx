@@ -106,7 +106,10 @@ function addMonths(d: Date, n: number) {
 /** "November 2026" (or "October – November 2026" when the week crosses a month) and "Nov 2 – 8" for the week.
  *  `locale` is an Intl tag ("en-US"; "fil-PH" gives "Nobyembre 2026" and "Nob 2 – 8"). */
 function weekLabels(week: Date[], locale: string) {
-  const first = week[0], last = week[6];
+  return rangeLabels(week[0], week[6], locale);
+}
+/** The same labels for any span of days (the 4-week view: "March – April 2027", "Mar 1 – Mar 28"). */
+function rangeLabels(first: Date, last: Date, locale: string) {
   const month = (d: Date, year = true) => d.toLocaleDateString(locale, year ? { month: "long", year: "numeric" } : { month: "long" });
   const sameMonth = first.getMonth() === last.getMonth();
   const sameYear = first.getFullYear() === last.getFullYear();
@@ -179,6 +182,43 @@ function eventLabel(n: number, ui: Ui) {
   if (n < 0) return ui.eventsError;
   if (n === 0) return ui.eventsNone;
   return n === 1 ? ui.eventsOne : fill(ui.eventsMany, { n });
+}
+
+/** "Sat 6 March 2027" style dates come from Intl; this parses the content's ISO date ("2027-03-06") at local midnight. */
+const parseIso = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+const minuteOf = (c: Clock) => c.h * 60 + c.m;
+/** "6:00 AM" (en-US), "06:00" (ru-RU)…: a session time in the page's language. */
+const clockLabel = (date: Date, c: Clock, locale: string) => new Date(date.getFullYear(), date.getMonth(), date.getDate(), c.h, c.m).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
+/** A day's sessions with a concrete start time, earliest first. */
+const timedSlots = (slots: TimetableEntry[], date: Date) =>
+  slots.filter((s) => s.day === weekdayOf(date))
+    .map((slot) => ({ slot, ...readTime(slot.time) }))
+    .filter((x): x is { slot: TimetableEntry; label: string; part: string; start: Clock; end: Clock | null } => !!x.start)
+    .sort((a, b) => minuteOf(a.start) - minuteOf(b.start));
+
+type Moment = { slot: TimetableEntry; date: Date; start: Clock; end: Clock };
+/**
+ * The session running at `now` and the next one to start, from the weekly timetable (which repeats every week).
+ * Before `opening` there is nothing on now and "next up" is the first session of opening day. A session with no end
+ * time counts as one hour.
+ */
+function nowAndNext(slots: TimetableEntry[], now: Date, opening: Date | null): { onNow: Moment | null; next: Moment | null } {
+  const pre = !!opening && atMidnight(now) < opening;
+  const from = pre && opening ? opening : atMidnight(now);
+  const nowMin = pre ? -1 : now.getHours() * 60 + now.getMinutes();
+  let onNow: Moment | null = null;
+  for (let i = 0; i < 8; i++) {
+    const date = addDays(from, i);
+    for (const x of timedSlots(slots, date)) {
+      const end = x.end ?? { h: x.start.h + 1, m: x.start.m };
+      if (i === 0 && nowMin >= 0 && minuteOf(x.start) <= nowMin) {
+        if (nowMin < minuteOf(end)) onNow ??= { slot: x.slot, date, start: x.start, end };
+        continue;
+      }
+      return { onNow, next: { slot: x.slot, date, start: x.start, end } };
+    }
+  }
+  return { onNow, next: null };
 }
 
 /** True when the session already finished: any session on a past day, or a timed session that ended earlier today. */
@@ -309,14 +349,18 @@ const RANGE_MONTHS = 24;
  * week or a month. Past sessions are marked "Ended". Dates and "today" (Asia/Manila) are set after mount so the
  * prerendered HTML never freezes a build-time date or depends on the visitor's clock.
  */
-export default function Timetable({ slots, status, statusHref, statusLabel, labels = EN_LABELS }: { slots: TimetableEntry[]; status?: string; statusHref?: string; statusLabel?: string; labels?: TimetableLabels }) {
+export default function Timetable({ slots, status, statusHref, statusLabel, labels = EN_LABELS, opening }: { slots: TimetableEntry[]; status?: string; statusHref?: string; statusLabel?: string; labels?: TimetableLabels; /** First day sessions run ("2027-03-06") while BaseCamp is not open yet; omit once live. */ opening?: string }) {
   // Interface text and date names follow the URL's language (/fil/...: "Biyernes, Nobyembre 27").
   const locale = useLocale();
   const { dateLocale, dayLocale, timetable: ui } = SCHEDULE_UI[locale];
   const eventsLabel = (n: number) => eventLabel(n, ui);
   const [now, setNow] = useState<Date | null>(null);
   const [selected, setSelected] = useState<Date | null>(null);
-  const [view, setView] = useState<"week" | "month">("week");
+  const [view, setView] = useState<"week" | "month" | "four">("week");
+  // 4-week view: the Monday it starts on (set when the visitor opens the view).
+  const [fourAnchor, setFourAnchor] = useState<Date | null>(null);
+  const openingDate = opening ? parseIso(opening) : null;
+  const beforeOpen = (d: Date) => !!openingDate && atMidnight(d) < openingDate;
   // Set once the visitor switches Week / Month, so the flip-in plays on a switch and not on the first page load.
   const [flipped, setFlipped] = useState(false);
   const [filter, setFilter] = useState<Category | "all">("all");
@@ -419,7 +463,7 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
   const onWeekScroll = () => (weekScroll.live() ? readWeek() : restoreWeek());
   const onMonthScroll = () => (monthScroll.live() ? readMonth() : restoreMonth());
   const restoreRef = useRef(restoreWeek);
-  useEffect(() => { restoreRef.current = view === "week" ? restoreWeek : restoreMonth; });
+  useEffect(() => { restoreRef.current = view === "week" ? restoreWeek : view === "month" ? restoreMonth : () => {}; });
   // Desktop tiles are a share of the row's width, so a width change (window resize, scrollbar appearing, a full-page
   // capture) would otherwise slide a different week under the heading. Re-place the row on the dates shown.
   useEffect(() => {
@@ -436,7 +480,10 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
   }, [view]);
 
   // Arrows glide by one week / one month. Holding an arrow keeps going.
-  const step = (n: number) => (view === "week" ? weekScroll.page(n, 7) : monthScroll.page(n, 1));
+  const step = (n: number) => {
+    if (view === "four") { setFourAnchor((a) => (a ? addDays(a, n * 28) : a)); return; }
+    if (view === "week") weekScroll.page(n, 7); else monthScroll.page(n, 1);
+  };
   const hold = useRef<{ delay?: ReturnType<typeof setTimeout>; repeat?: ReturnType<typeof setInterval> }>({});
   const stopHold = () => { clearTimeout(hold.current.delay); clearInterval(hold.current.repeat); hold.current = {}; };
   const startHold = (e: ReactPointerEvent<HTMLButtonElement>, n: number) => {
@@ -447,24 +494,44 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
   };
   // Pointer presses step in onPointerDown; the arrows' onClick only steps for keyboard activation (detail 0).
 
-  const switchView = (next: "week" | "month") => {
+  const switchView = (next: "week" | "month" | "four") => {
     if (next === view) return;
     setView(next);
     setFlipped(true);
     const focus = selected ?? today;
     if (!focus) return;
-    if (next === "week") { pendingWeek.current = mondayOf(focus); bump(); } else { pendingMonth.current = firstOfMonth(focus); bump(); }
+    if (next === "four") {
+      // Before opening, four weeks from today would all be empty: start at the opening week instead.
+      const start = openingDate && beforeOpen(focus) ? openingDate : focus;
+      if (openingDate && beforeOpen(focus)) setSelected(openingDate);
+      setFourAnchor(mondayOf(start));
+    } else if (next === "week") { pendingWeek.current = mondayOf(focus); bump(); } else { pendingMonth.current = firstOfMonth(focus); bump(); }
+  };
+  /** Show `d` in the current view and its sessions below (the On now / Next up line). */
+  const focusDate = (d: Date) => {
+    setSelected(d);
+    if (view === "week") showWeek(d, true);
+    else if (view === "month") showMonth(d, true);
+    else if (!fourAnchor || d < fourAnchor || d >= addDays(fourAnchor, 28)) setFourAnchor(mondayOf(d));
+    const panel = document.getElementById("sd-day-panel");
+    if (panel) panel.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
   const goToday = () => {
     if (!today) return;
     setSelected(today);
-    if (view === "week") showWeek(today, true); else showMonth(today, true);
+    if (view === "week") showWeek(today, true); else if (view === "month") showMonth(today, true); else setFourAnchor(mondayOf(today));
   };
   const onToday = !!selected && !!today && sameDay(selected, today) && (view === "week"
     ? !!firstVisible && sameDay(firstVisible, mondayOf(today))
-    : !!visibleMonth && sameDay(visibleMonth, firstOfMonth(today)));
+    : view === "month" ? !!visibleMonth && sameDay(visibleMonth, firstOfMonth(today))
+    : !!fourAnchor && sameDay(fourAnchor, mondayOf(today)));
 
   useEffect(() => stopHold, []);
+  // Keep "On now / Next up" current while the page stays open.
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(manilaNow()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
   useEffect(() => {
     // The gym's day and clock (Asia/Manila), not the visitor's time zone.
     const current = manilaNow();
@@ -496,6 +563,27 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
   const visibleWeek = firstVisible ? Array.from({ length: 7 }, (_, i) => addDays(firstVisible, i)) : null;
   const weekTitle = visibleWeek ? weekLabels(visibleWeek, dateLocale) : null;
   const monthTitle = visibleMonth?.toLocaleDateString(dateLocale, { month: "long", year: "numeric" });
+  const fourDays = fourAnchor ? Array.from({ length: 28 }, (_, i) => addDays(fourAnchor, i)) : null;
+  const fourTitle = fourDays ? rangeLabels(fourDays[0], fourDays[27], dateLocale) : null;
+  const moments = now ? nowAndNext(slots, now, openingDate) : null;
+  const pre = !!now && beforeOpen(now);
+  const whenLabel = (d: Date) => (today && sameDay(d, today) ? ui.today : today && sameDay(d, addDays(today, 1)) ? ui.tomorrow : d.toLocaleDateString(dateLocale, { weekday: "short", day: "numeric", month: "short" }));
+  const onMoment = (e: ReactMouseEvent<HTMLButtonElement>) => {
+    const iso = e.currentTarget.dataset.date;
+    if (iso) focusDate(parseIso(iso));
+  };
+  const momentCard = (kind: "now" | "next", m: Moment) => {
+    const when = `${whenLabel(m.date)} · ${clockLabel(m.date, m.start, dateLocale)} – ${clockLabel(m.date, m.end, dateLocale)}`;
+    return (
+      <button type="button" className="sd-now-item" data-kind={kind} data-date={ymd(m.date)} onClick={onMoment}
+        aria-label={`${kind === "now" ? ui.onNow : ui.nextUp}: ${m.slot.title}, ${when}. ${fill(ui.showDay, { day: longDate(m.date) })}`}>
+        <span className="sd-now-label">{kind === "now" && <i aria-hidden="true" />}{kind === "now" ? ui.onNow : ui.nextUp}</span>
+        <span className="sd-now-when">{when}</span>
+        <strong className="sd-now-title">{m.slot.title}</strong>
+        {(m.slot.zone || m.slot.level) && <span className="sd-now-meta">{[m.slot.zone, m.slot.level].filter(Boolean).join(" · ")}</span>}
+      </button>
+    );
+  };
 
   const selectedDay: Weekday = selected ? weekdayOf(selected) : "Mon";
   const list = daySlots(selectedDay);
@@ -512,22 +600,37 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
         </p>
       )}
 
+      {moments && (moments.next || moments.onNow) && (
+        <div className="sd-now" role="group" aria-label={ui.nowNext}>
+          {!pre && (moments.onNow ? momentCard("now", moments.onNow) : (
+            <div className="sd-now-item" data-kind="none">
+              <span className="sd-now-label">{ui.onNow}</span>
+              <strong className="sd-now-title">{ui.nothingNow}</strong>
+            </div>
+          ))}
+          {moments.next && momentCard("next", moments.next)}
+          {pre && openingDate && <p className="sd-now-note">{fill(ui.opensNote, { date: openingDate.toLocaleDateString(dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) })}</p>}
+        </div>
+      )}
+
       <div className="sd-app-month" data-reveal data-reveal-delay="short">
         <div className="sd-app-month-title" aria-live="polite">
-          <h3 key={view}>{(view === "week" ? weekTitle?.title : monthTitle) ?? " "}</h3>
+          <h3 key={view}>{(view === "week" ? weekTitle?.title : view === "month" ? monthTitle : fourTitle?.title) ?? " "}</h3>
           {view === "week" && weekTitle && <span>{fill(ui.weekOf, { range: weekTitle.range })}</span>}
+          {view === "four" && fourTitle && <span>{fill(ui.fourWeeksOf, { range: fourTitle.range })}</span>}
         </div>
         <div className="sd-cal-controls">
           <div className="sd-cal-view" role="group" aria-label={ui.calendarView}>
             <button type="button" aria-pressed={view === "week"} onClick={() => switchView("week")}>{ui.week}</button>
             <button type="button" aria-pressed={view === "month"} onClick={() => switchView("month")}>{ui.month}</button>
+            <button type="button" aria-pressed={view === "four"} onClick={() => switchView("four")}>{ui.fourWeeks}</button>
           </div>
           <div className="sd-cal-nav">
             <button type="button" className="sd-cal-arrow" onPointerDown={(e) => startHold(e, -1)} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold}
-              onClick={(e) => { if (e.detail === 0) step(-1); }} onContextMenu={(e) => e.preventDefault()} disabled={!selected} aria-label={view === "week" ? ui.prevWeek : ui.prevMonth}>‹</button>
+              onClick={(e) => { if (e.detail === 0) step(-1); }} onContextMenu={(e) => e.preventDefault()} disabled={!selected} aria-label={view === "week" ? ui.prevWeek : view === "month" ? ui.prevMonth : ui.prevFour}>‹</button>
             <button type="button" className="sd-cal-today" onClick={goToday} disabled={!today || onToday}>{ui.today}</button>
             <button type="button" className="sd-cal-arrow" onPointerDown={(e) => startHold(e, 1)} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold}
-              onClick={(e) => { if (e.detail === 0) step(1); }} onContextMenu={(e) => e.preventDefault()} disabled={!selected} aria-label={view === "week" ? ui.nextWeek : ui.nextMonth}>›</button>
+              onClick={(e) => { if (e.detail === 0) step(1); }} onContextMenu={(e) => e.preventDefault()} disabled={!selected} aria-label={view === "week" ? ui.nextWeek : view === "month" ? ui.nextMonth : ui.nextFour}>›</button>
           </div>
         </div>
       </div>
@@ -557,6 +660,48 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
                 <em data-empty={daySlots(d).length === 0 ? "" : undefined}>{eventsLabel(daySlots(d).length)}</em>
               </button>
             ))}
+        </div>
+      ) : view === "four" ? (
+        <div className="sd-four" role="grid" aria-label={fourTitle ? fill(ui.fourWeeksOf, { range: fourTitle.range }) : ui.fourWeeks}>
+          <div className="sd-four-row sd-four-head" role="row">
+            {WEEKDAYS.map((d) => <span key={d} role="columnheader">{ui.weekdayShort[d]}</span>)}
+          </div>
+          {fourDays && Array.from({ length: 4 }, (_, w) => (
+            <div className="sd-four-row" role="row" key={w}>
+              {fourDays.slice(w * 7, w * 7 + 7).map((date, i) => {
+                const wd = weekdayOf(date);
+                const closed = beforeOpen(date);
+                const list = closed ? [] : daySlots(wd);
+                const opensHere = !!openingDate && sameDay(date, openingDate);
+                return (
+                  <button key={date.toDateString()} type="button" role="gridcell" aria-selected={!!selected && sameDay(date, selected)}
+                    aria-label={`${longDate(date)}: ${closed ? ui.beforeOpening : eventsLabel(list.length)}${opensHere ? ` · ${ui.openingDay}` : ""}${isPast(date) ? ui.pastSuffix : ""}`}
+                    data-today={isToday(date) ? "" : undefined} data-past={isPast(date) ? "" : undefined} data-closed={closed ? "" : undefined}
+                    onClick={() => setSelected(date)}>
+                    <span className="sd-four-date">
+                      <small>{ui.weekdayShort[wd]}</small>
+                      <strong>{date.getDate()}</strong>
+                      {(date.getDate() === 1 || (w === 0 && i === 0)) && <small>{date.toLocaleDateString(dateLocale, { month: "short" })}</small>}
+                      {isToday(date) && <em>{ui.today}</em>}
+                      {opensHere && <em>{ui.openingDay}</em>}
+                    </span>
+                    {closed
+                      ? <span className="sd-four-none">{ui.beforeOpening}</span>
+                      : list.length
+                        ? <span className="sd-four-list" aria-hidden="true">{list.map((slot) => {
+                          const t = readTime(slot.time);
+                          return (
+                            <span key={slot.id} className="sd-four-item" data-category={slot.category} data-ended={now && hasEnded(slot, date, now) ? "" : undefined}>
+                              <b>{t.start ? clockLabel(date, t.start, dateLocale) : t.label}</b> {slot.title}
+                            </span>
+                          );
+                        })}</span>
+                        : <span className="sd-four-none">{ui.eventsNone}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
       ) : (
         <div ref={monthRef} className={`sd-cal-months${monthScroll.grabbing ? " is-grabbing" : ""}`} onScroll={onMonthScroll} {...monthScroll.handlers}>
@@ -618,7 +763,9 @@ export default function Timetable({ slots, status, statusHref, statusLabel, labe
           {selected && <span> · {selected.toLocaleDateString(dayLocale, { day: "numeric", month: "long", year: today && selected.getFullYear() !== today.getFullYear() ? "numeric" : undefined })}</span>}
           {dayPast && <em className="sd-app-past-tag">{ui.past}</em>}
         </p>
-        {list.length
+        {view === "four" && selected && openingDate && beforeOpen(selected)
+          ? <p className="sd-slot-empty">{fill(ui.opensNote, { date: openingDate.toLocaleDateString(dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) })}</p>
+          : list.length
           ? <ul data-reveal="stagger">{list.map((slot, i) => <Slot slot={slot} date={selected ?? undefined} index={i} key={slot.id} ended={!!selected && !!now && hasEnded(slot, selected, now)} spot={spots?.slots[slot.id]} price={spots?.price} ui={ui} labels={labels} />)}</ul>
           : <p className="sd-slot-empty">{ui.empty}</p>}
       </div>

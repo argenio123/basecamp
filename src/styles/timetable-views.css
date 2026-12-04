@@ -1,0 +1,68 @@
+/* Timetable additions (4 Dec 2026, src/components/schedule/Timetable.tsx): the "On now / Next up" line above the
+   calendar and the 4-week view. Same dark board language as the rest of #timetable (features.css). */
+
+/* ---------- On now / Next up ---------- */
+#timetable .sd-now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; }
+#timetable .sd-now-item { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 16px 18px; border: 0; border-radius: 16px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: var(--white); text-align: left; font: inherit; }
+#timetable button.sd-now-item { cursor: pointer; transition: background-color .25s ease, box-shadow .25s ease; }
+#timetable button.sd-now-item:hover { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(198,244,50,.4); }
+#timetable button.sd-now-item:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+#timetable .sd-now-item[data-kind="now"] { box-shadow: inset 0 0 0 1px var(--signal); }
+#timetable .sd-now-label { display: inline-flex; align-items: center; gap: 8px; color: var(--signal); font: 400 11px/1.2 var(--font-geist-mono), monospace; letter-spacing: .16em; text-transform: uppercase; }
+#timetable .sd-now-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+#timetable .sd-now-item[data-kind="none"] .sd-now-label { color: rgba(255,255,255,.5); }
+#timetable .sd-now-when { color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.4; }
+#timetable .sd-now-title { overflow-wrap: break-word; font: 400 clamp(20px, 1.8vw, 26px)/1.05 var(--font-display), var(--font-poppins), sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
+#timetable .sd-now-item[data-kind="none"] .sd-now-title { color: rgba(255,255,255,.6); font-size: clamp(16px, 1.4vw, 20px); }
+#timetable .sd-now-meta { color: rgba(255,255,255,.55); font-size: 13px; line-height: 1.4; }
+#timetable .sd-now-note { grid-column: 1 / -1; margin: 0; color: rgba(255,255,255,.65); font-size: 14px; line-height: 1.5; }
+
+/* ---------- 4-week view ---------- */
+#timetable .sd-four { display: grid; gap: 6px; }
+#timetable .sd-four-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+#timetable .sd-four-head span { padding: 4px 0; color: rgba(255,255,255,.5); font: 400 10px/1.2 var(--font-geist-mono), monospace; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+#timetable .sd-four button { display: grid; align-content: start; gap: 8px; min-width: 0; min-height: 132px; padding: 10px; border: 0; border-radius: 14px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: var(--white); text-align: left; font: inherit; cursor: pointer; transition: background-color .2s ease; }
+#timetable .sd-four button:hover { background: rgba(255,255,255,.08); }
+#timetable .sd-four button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+#timetable .sd-four-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+#timetable .sd-four-date small:first-child { display: none; }
+#timetable .sd-four-date strong { font: 400 clamp(18px, 1.5vw, 22px)/1 var(--font-display), var(--font-poppins), sans-serif; }
+#timetable .sd-four-date small { color: rgba(255,255,255,.55); font: 400 10px/1 var(--font-geist-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }
+#timetable .sd-four-date em { padding: 3px 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--signal); color: var(--signal); font: 400 9px/1 var(--font-geist-mono), monospace; font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+#timetable .sd-four-list { display: grid; gap: 4px; }
+#timetable .sd-four-item { display: block; overflow: hidden; color: rgba(255,255,255,.82); font-size: 11.5px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+#timetable .sd-four-item b { color: var(--signal); font: 400 10.5px/1.3 var(--font-geist-mono), monospace; letter-spacing: .02em; }
+#timetable .sd-four-item[data-ended] { opacity: .45; }
+#timetable .sd-four-none { color: rgba(255,255,255,.4); font: 400 10px/1.3 var(--font-geist-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
+#timetable .sd-four button[data-today] { box-shadow: inset 0 0 0 1px var(--signal); }
+#timetable .sd-four button[data-past], #timetable .sd-four button[data-closed] { background: transparent; color: rgba(255,255,255,.45); }
+#timetable .sd-four button[aria-selected="true"] { background: var(--signal); box-shadow: none; color: var(--ink); }
+#timetable .sd-four button[aria-selected="true"] :is(.sd-four-item, .sd-four-item b, .sd-four-none, .sd-four-date small) { color: var(--ink); }
+#timetable .sd-four button[aria-selected="true"] .sd-four-date em { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+
+/* Tablet: the items keep one line each but the cells get taller rather than wider. */
+@media (max-width: 1100px) {
+  #timetable .sd-four-item { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #timetable .sd-four-item b { display: block; }
+}
+
+/* Phone: one day per row, the date on the left and its sessions on the right; the week header goes. */
+@media (max-width: 760px) {
+  #timetable .sd-now { grid-template-columns: 1fr; }
+  #timetable .sd-four-head { display: none; }
+  #timetable .sd-four-row { grid-template-columns: 1fr; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  #timetable .sd-four button { grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 12px; min-height: 0; padding: 12px; }
+  #timetable .sd-four-date { flex-direction: column; align-items: flex-start; gap: 4px; }
+  #timetable .sd-four-date small:first-child { display: inline; }
+  #timetable .sd-four-item { -webkit-line-clamp: unset; display: block; white-space: normal; font-size: 13px; }
+  #timetable .sd-four-item b { display: inline; margin-right: 4px; font-size: 11.5px; }
+}
+
+/* Languages: CJK drops the wide tracking; long-word languages may wrap the labels. */
+html:is([lang="ko"], [lang="ja"], [lang="zh-Hans"]) #timetable :is(.sd-now-label, .sd-four-head span, .sd-four-date small, .sd-four-date em, .sd-four-none) { letter-spacing: 0; }
+html:not([lang="en"]) #timetable .sd-cal-controls button { letter-spacing: .06em; }
+html:is([lang="ru"], [lang="es"], [lang="pt"], [lang="bcl"], [lang="ceb"], [lang="fil"]) #timetable .sd-now-title { hyphens: auto; }
+@media (max-width: 640px) {
+  html:not([lang="en"]) #timetable .sd-cal-controls { row-gap: 8px; }
+  #timetable .sd-cal-view button { padding: 0 10px; }
+}

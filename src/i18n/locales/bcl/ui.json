@@ -745,5 +745,18 @@
  "Already registered.": "Naka-register na.",
  "We couldn't create your account just now. Please try again.": "Dai mi nagibo an saimong account ngonyan. Probaran giraray.",
  "Enter your email and password.": "Ilaag an saimong email asin password.",
- "Email or password is incorrect.": "Sala an email o password."
+ "Email or password is incorrect.": "Sala an email o password.",
+ "4 weeks": "4 na semana",
+ "Previous 4 weeks": "Nakaaging 4 na semana",
+ "Next 4 weeks": "Masunod na 4 na semana",
+ "Weeks of {range}": "Mga semana kan {range}",
+ "On now": "Ngonyan",
+ "Next up": "Masunod",
+ "No class on right now": "Mayong klase ngonyan",
+ "On now and next up": "Ngonyan asin masunod",
+ "Tomorrow": "Sa aga",
+ "Before opening": "Bago magbukas",
+ "Opening day": "Aldaw kan pagbukas",
+ "Classes start on the proposed opening day, {date}.": "Magpopoon an mga klase sa proposed na aldaw kan pagbukas, {date}.",
+ "Show {day} on the timetable": "Ipahiling an {day} sa timetable"
 }

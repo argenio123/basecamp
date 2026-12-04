@@ -745,5 +745,18 @@
  "Already registered.": "이미 가입된 이메일입니다.",
  "We couldn't create your account just now. Please try again.": "지금은 계정을 만들 수 없습니다. 다시 시도해 주세요.",
  "Enter your email and password.": "이메일과 비밀번호를 입력하세요.",
- "Email or password is incorrect.": "이메일 또는 비밀번호가 올바르지 않습니다."
+ "Email or password is incorrect.": "이메일 또는 비밀번호가 올바르지 않습니다.",
+ "4 weeks": "4주",
+ "Previous 4 weeks": "이전 4주",
+ "Next 4 weeks": "다음 4주",
+ "Weeks of {range}": "{range} 주간",
+ "On now": "지금 진행 중",
+ "Next up": "다음 수업",
+ "No class on right now": "지금 진행 중인 수업이 없습니다",
+ "On now and next up": "지금 진행 중인 수업과 다음 수업",
+ "Tomorrow": "내일",
+ "Before opening": "오픈 전",
+ "Opening day": "오픈일",
+ "Classes start on the proposed opening day, {date}.": "수업은 예정된 오픈일인 {date}에 시작됩니다.",
+ "Show {day} on the timetable": "시간표에서 {day} 보기"
 }

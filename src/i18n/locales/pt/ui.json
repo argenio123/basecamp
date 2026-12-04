@@ -745,5 +745,18 @@
  "Already registered.": "Já cadastrado.",
  "We couldn't create your account just now. Please try again.": "Não conseguimos criar sua conta agora. Tente de novo.",
  "Enter your email and password.": "Digite seu e-mail e senha.",
- "Email or password is incorrect.": "E-mail ou senha incorretos."
+ "Email or password is incorrect.": "E-mail ou senha incorretos.",
+ "4 weeks": "4 semanas",
+ "Previous 4 weeks": "4 semanas anteriores",
+ "Next 4 weeks": "Próximas 4 semanas",
+ "Weeks of {range}": "Semanas de {range}",
+ "On now": "Agora",
+ "Next up": "A seguir",
+ "No class on right now": "Nenhuma aula agora",
+ "On now and next up": "Agora e a seguir",
+ "Tomorrow": "Amanhã",
+ "Before opening": "Antes da inauguração",
+ "Opening day": "Dia da inauguração",
+ "Classes start on the proposed opening day, {date}.": "As aulas começam no dia de inauguração proposto, {date}.",
+ "Show {day} on the timetable": "Ver {day} na grade de horários"
 }

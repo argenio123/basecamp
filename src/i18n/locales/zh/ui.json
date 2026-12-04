@@ -745,5 +745,18 @@
  "Already registered.": "已注册。",
  "We couldn't create your account just now. Please try again.": "暂时无法创建你的账户。请重试。",
  "Enter your email and password.": "请输入邮箱和密码。",
- "Email or password is incorrect.": "邮箱或密码不正确。"
+ "Email or password is incorrect.": "邮箱或密码不正确。",
+ "4 weeks": "4 周",
+ "Previous 4 weeks": "前 4 周",
+ "Next 4 weeks": "后 4 周",
+ "Weeks of {range}": "{range} 各周",
+ "On now": "正在进行",
+ "Next up": "下一节",
+ "No class on right now": "目前没有正在进行的课程",
+ "On now and next up": "正在进行和下一节",
+ "Tomorrow": "明天",
+ "Before opening": "开业前",
+ "Opening day": "开业日",
+ "Classes start on the proposed opening day, {date}.": "课程将于拟定开业日 {date} 开始。",
+ "Show {day} on the timetable": "在课表中查看 {day}"
 }

@@ -745,5 +745,18 @@
  "Already registered.": "Уже зарегистрирован.",
  "We couldn't create your account just now. Please try again.": "Не удалось создать аккаунт. Попробуйте ещё раз.",
  "Enter your email and password.": "Введите эл. почту и пароль.",
- "Email or password is incorrect.": "Неверная эл. почта или пароль."
+ "Email or password is incorrect.": "Неверная эл. почта или пароль.",
+ "4 weeks": "4 недели",
+ "Previous 4 weeks": "Предыдущие 4 недели",
+ "Next 4 weeks": "Следующие 4 недели",
+ "Weeks of {range}": "Недели: {range}",
+ "On now": "Сейчас идёт",
+ "Next up": "Далее",
+ "No class on right now": "Сейчас занятий нет",
+ "On now and next up": "Сейчас и далее",
+ "Tomorrow": "Завтра",
+ "Before opening": "До открытия",
+ "Opening day": "День открытия",
+ "Classes start on the proposed opening day, {date}.": "Занятия начнутся в предполагаемый день открытия, {date}.",
+ "Show {day} on the timetable": "Показать {day} в расписании"
 }

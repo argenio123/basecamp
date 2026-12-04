@@ -745,5 +745,18 @@
  "Already registered.": "登録済みです。",
  "We couldn't create your account just now. Please try again.": "現在アカウントを作成できませんでした。もう一度お試しください。",
  "Enter your email and password.": "メールアドレスとパスワードを入力してください。",
- "Email or password is incorrect.": "メールアドレスまたはパスワードが正しくありません。"
+ "Email or password is incorrect.": "メールアドレスまたはパスワードが正しくありません。",
+ "4 weeks": "4週間",
+ "Previous 4 weeks": "前の4週間",
+ "Next 4 weeks": "次の4週間",
+ "Weeks of {range}": "{range}の週",
+ "On now": "開催中",
+ "Next up": "次のクラス",
+ "No class on right now": "現在開催中のクラスはありません",
+ "On now and next up": "開催中と次のクラス",
+ "Tomorrow": "明日",
+ "Before opening": "オープン前",
+ "Opening day": "オープン日",
+ "Classes start on the proposed opening day, {date}.": "クラスはオープン予定日の{date}に始まります。",
+ "Show {day} on the timetable": "時間割で{day}を表示"
 }

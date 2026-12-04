@@ -5,6 +5,7 @@ import Timetable, { type TimetableEntry } from "@/components/schedule/Timetable"
 import CtaBand from "@/components/sections/CtaBand";
 import PageHero from "@/components/sections/PageHero";
 import { getSiteContent } from "@/content/get";
+import { PROPOSED_OPENING_DATE } from "@/data/proposed";
 import { getData } from "@/i18n/data";
 import { alternatesFor } from "@/i18n/paths";
 import { getUi, localHref, t } from "@/i18n/server";
@@ -55,6 +56,7 @@ export default async function TimetablePage() {
             statusHref={localHref("/schedule/book")}
             statusLabel={getUi().labels.phase[phase].bookingSubmit}
             labels={{ weekday: WEEKDAY_LABEL, category: SLOT_CATEGORY_LABEL, caption: TIMETABLE_CAPTION }}
+            opening={phase === "live" ? undefined : PROPOSED_OPENING_DATE}
           />
           <p className="pr-rules-line">{t("Booking, cancellation and waitlist terms:")} <Link href={localHref("/membership/policies")}>{t("Booking rules")}</Link></p>
         </div>
