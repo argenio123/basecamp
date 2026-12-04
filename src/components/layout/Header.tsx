@@ -150,15 +150,17 @@ export default function Header({ ctaLabel, launchPhase, sections: englishSection
           />
         </ScrollTopLink>
         <MegaMenu key={rawPathname} sections={sections} pathname={rawPathname} onOpenChange={setIsMenuOpen} />
-        {/* Site search (4 Dec 2026). Desktop: the left corner, opposite the language and Join; tablet and phone: beside
-            the menu toggle. (Book and Prices header buttons were removed at the owner's request; the phone bar keeps them.) */}
+        {/* Site search (4 Dec 2026), on the right: on desktop inside .header-actions (before the language menu); at
+            1220px and below, where the actions move left, this copy sits beside the menu toggle (site-search.css shows
+            one or the other). Book and Prices header buttons were removed at the owner's request; the phone bar keeps them. */}
         <div className="header-quick">
           <SiteSearch key={rawPathname} sections={sections} english={englishSections} />
         </div>
         {(showLogin || showJoin) && (
           <div className="header-actions">
-            {/* Desktop: LOGIN then the lime JOIN in the top-right corner. Below 1221px only JOIN stays in the bar
-                (left of the centred logo, nav.css); Login moves into the mobile menu. */}
+            {/* Desktop: SEARCH, the language menu, LOGIN, then the lime JOIN in the top-right corner. Below 1221px only
+                JOIN stays in the bar (left of the centred logo, nav.css); Login moves into the mobile menu. */}
+            <SiteSearch key={`a-${rawPathname}`} sections={sections} english={englishSections} className="header-search-desktop" />
             <LanguageSwitcher className="header-lang" variant="menu" />
             {showLogin && <MemberNavLink className="button button-small header-login" />}
             {showJoin && <EarlyAccessLink className="button button-small header-join">{ui.common.join}</EarlyAccessLink>}

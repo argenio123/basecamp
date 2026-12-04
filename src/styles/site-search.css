@@ -3,8 +3,11 @@
    Desktop (1221px+): left corner of the bar, opposite the language and Join. Tablet and phone: beside the menu toggle.
    (The header Book and Prices buttons were removed at the owner's request; the sticky phone bar keeps them.) */
 
-/* ---------- header group ---------- */
-.site-header .header-quick { position: relative; z-index: 2; grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 8px; color: inherit; }
+/* ---------- header placement: right side ----------
+   Desktop (1221px+): the copy inside .header-actions, first in the right-hand group; its panel opens leftwards.
+   1220px and below: the actions move to the left of the bar, so the .header-quick copy beside the menu toggle shows. */
+.site-header .header-quick { position: relative; z-index: 2; display: none; align-items: center; gap: 8px; color: inherit; }
+.site-header .header-actions .header-search-desktop .ss-panel--pop { right: 0; left: auto; }
 
 /* ---------- search button + panel ---------- */
 .ss { position: relative; }
@@ -44,9 +47,16 @@
 .nv-mobile-quick a { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--ink); color: var(--ink); font: 700 12px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
 .nv-mobile-quick a:first-child { border-color: var(--signal); background: var(--signal); }
 
+/* ---------- narrower desktops: the right-hand group is busy, so the search button shows its icon only ---------- */
+@media (min-width: 1221px) and (max-width: 1440px) {
+  .site-header .header-actions .ss-trigger-text { display: none; }
+  .site-header .header-actions .ss-trigger { padding: 0; justify-content: center; }
+}
+
 /* ---------- tablet: beside the menu toggle ---------- */
 @media (max-width: 1220px) {
-  .site-header .header-quick { margin-right: 10px; gap: 6px; }
+  .site-header .header-actions .header-search-desktop { display: none; }
+  .site-header .header-quick { display: flex; margin-right: 10px; gap: 6px; }
   .site-header .ss-trigger-text { display: none; }
   .site-header .ss-trigger { padding: 0; justify-content: center; }
   .ss-panel--pop { right: 0; left: auto; }
