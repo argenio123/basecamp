@@ -65,13 +65,9 @@ html:not([lang="en"]) .desktop-nav-group { gap: clamp(14px, 1.5vw, 30px); }
 @media (min-width: 1221px) and (max-width: 1600px) {
   html:not([lang="en"]) :is(.site-header .desktop-nav-group > a, .site-header .nv-trigger) { font-size: 12.5px; }
   html:not([lang="en"]) .desktop-nav-group { gap: clamp(12px, 1.2vw, 22px); }
-  html:not([lang="en"]) .lang-trigger { padding-inline: 10px; }
 }
-/* Very long labels (Russian, Portuguese) fall back to the language code in the header button sooner. */
-@media (min-width: 1221px) and (max-width: 1440px) {
-  html:is([lang="ru"], [lang="pt"], [lang="es"], [lang="bcl"], [lang="ceb"]) .lang-trigger-name { display: none; }
-  html:is([lang="ru"], [lang="pt"], [lang="es"], [lang="bcl"], [lang="ceb"]) .lang-trigger-code { display: inline; }
-}
+/* The header language button is a globe icon on every screen (4 Dec 2026, src/styles/i18n.css), so the per-language
+   name / code fallbacks that used to live here are gone. */
 
 /* ---------- eyebrows, chips and buttons ---------- */
 /* Uppercase Cyrillic is wide: buttons and eyebrows wrap instead of overflowing, and CJK labels never break mid-word. */

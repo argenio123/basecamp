@@ -1,6 +1,6 @@
 /* Language switcher (src/components/i18n/LanguageSwitcher.tsx), 3 Dec 2026 redesign. Prefixed lang- so nothing leaks.
-   Header "menu": desktop (1221px+) globe + native name; tablet (761-1220px) globe + code; phone (760px and below)
-   globe only, opening a bottom sheet. Phone menu "list" shows every language with a label (the footer list was removed 4 Dec). */
+   Header "menu": a round globe icon on every screen (owner, 4 Dec 2026; the button's accessible name says the current
+   language, and the list ticks it); on phones (760px and below) the list opens as a bottom sheet. Phone menu "list" shows every language with a label (the footer list was removed 4 Dec). */
 
 .lang-globe { flex: 0 0 auto; }
 
@@ -12,6 +12,11 @@
 .lang-trigger-code { display: none; font-weight: 700; letter-spacing: .08em; }
 .lang-caret { font-size: 10px; opacity: .7; transition: transform .2s ease; }
 .lang-menu.is-open .lang-caret { transform: rotate(180deg); }
+/* Globe icon only, the size of the account and search icons beside it. */
+.lang-menu .lang-trigger { width: 48px; min-width: 48px; height: 48px; min-height: 48px; padding: 0; justify-content: center; border-radius: 50%; border-color: color-mix(in srgb, currentColor 70%, transparent); }
+.lang-menu .lang-trigger :is(.lang-trigger-name, .lang-trigger-code, .lang-caret) { display: none; }
+.lang-menu .lang-trigger .lang-globe { width: 20px; height: 20px; }
+.lang-menu .lang-trigger:hover, .lang-menu.is-open .lang-trigger { border-color: var(--signal); color: var(--signal); }
 
 .lang-panel { position: absolute; z-index: 80; top: calc(100% + 12px); right: 0; display: grid; gap: 14px; width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 560px); padding: 18px; overflow-y: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; color: var(--white); background: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.36); text-align: left; text-transform: none; letter-spacing: normal; }
 .lang-panel[hidden] { display: none; }
@@ -46,16 +51,12 @@ a.lang-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px
 
 /* ---------- tablet: header shows the code ---------- */
 @media (max-width: 1220px) {
-  .lang-trigger { min-height: 44px; padding: 0 10px; gap: 6px; }
-  .lang-trigger-name { display: none; }
-  .lang-trigger-code { display: inline; }
+  .lang-menu .lang-trigger { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
   .lang-panel { right: auto; left: 0; }
 }
 
 /* ---------- phone: globe only; the list opens as a bottom sheet ---------- */
 @media (max-width: 760px) {
-  .lang-trigger { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
-  .lang-trigger-code, .lang-caret { display: none; }
   .lang-panel { position: fixed; inset: auto 0 0 0; width: 100%; max-height: 82dvh; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 20px 20px 0 0; box-shadow: 0 -18px 60px rgba(0,0,0,.4); }
   .lang-block--inline .lang-group { grid-template-columns: 1fr; }
 }
