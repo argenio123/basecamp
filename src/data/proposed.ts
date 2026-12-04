@@ -63,3 +63,38 @@ export const PROPOSED_CAMPS = {
   immersive: "Mon 7 – Fri 11 June 2027",
   places: 16,
 };
+
+/**
+ * Proposed race details (4 Dec 2026), one page each at /schedule/events/<slug>. Titles and descriptions stay in
+ * src/content/defaults.ts schedule.events (matched by `eventId`); the words on the page are in
+ * src/i18n/ui-sections/races.ts. Times are 24-hour Asia/Manila; prices in pesos (members enter free; non-members pay
+ * the weekend day pass, as the events list says).
+ */
+export type RaceRepeat = "once" | "first-sunday" | "last-saturday";
+export type ProposedRace = {
+  slug: string; eventId: string; first: string; repeat: RaceRepeat; start: string; end: string;
+  places: number; heats?: { count: number; size: number }; team?: { min: number; max: number; teams: number };
+  memberPrice: number; nonMemberPrice: number;
+};
+export const PROPOSED_RACES: readonly ProposedRace[] = [
+  { slug: "opening-race", eventId: "opening-race", first: "2027-03-27", repeat: "once", start: "07:00", end: "12:00", places: 80, heats: { count: 4, size: 20 }, memberPrice: 0, nonMemberPrice: 800 },
+  { slug: "monthly-time-trial", eventId: "monthly-time-trial", first: "2027-04-04", repeat: "first-sunday", start: "07:00", end: "09:00", places: 20, memberPrice: 0, nonMemberPrice: 800 },
+  { slug: "night-games", eventId: "night-games", first: "2027-04-24", repeat: "last-saturday", start: "18:00", end: "21:00", places: 40, team: { min: 2, max: 4, teams: 10 }, memberPrice: 0, nonMemberPrice: 800 },
+];
+
+const isoOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** The race's next `count` dates (YYYY-MM-DD) from its first date: one for a one-off race, monthly otherwise. */
+export function raceDates(race: ProposedRace, count = 4): string[] {
+  if (race.repeat === "once") return [race.first];
+  const [y, m] = race.first.split("-").map(Number);
+  return Array.from({ length: count }, (_, i) => {
+    if (race.repeat === "first-sunday") {
+      const d = new Date(y, m - 1 + i, 1);
+      d.setDate(1 + ((7 - d.getDay()) % 7));
+      return isoOf(d);
+    }
+    const d = new Date(y, m + i, 0); // last day of the month
+    d.setDate(d.getDate() - ((d.getDay() + 1) % 7));
+    return isoOf(d);
+  });
+}

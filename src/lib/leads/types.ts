@@ -2,7 +2,7 @@
 
 export type LeadKind = "early-access" | "enquiry" | "booking" | "newsletter";
 export type LeadStatus = "new" | "contacted" | "closed";
-export type LeadBooking = { service: "class" | "appointment" | "camp" | "corporate"; item: string; preferredDate: string; preferredTime: string; addOns: string[]; partySize: number; waitlist: boolean };
+export type LeadBooking = { service: "class" | "appointment" | "camp" | "corporate" | "event"; item: string; preferredDate: string; preferredTime: string; addOns: string[]; partySize: number; waitlist: boolean };
 export type Lead = {
   id: string; kind: LeadKind; createdAt: string; status: LeadStatus; notes: string;
   firstName: string; lastName: string; email: string; phone: string;

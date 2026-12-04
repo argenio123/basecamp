@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { deleteLeadAction, updateLeadAction } from "@/app/admin/actions";
-import { BOOKING_SERVICES, ENQUIRY_TYPES, INTEREST_OPTIONS, PERSONA_OPTIONS, TIER_OPTIONS } from "@/content/constants";
+import { BOOKING_SERVICES, ENQUIRY_TYPES, EVENT_SERVICE, INTEREST_OPTIONS, PERSONA_OPTIONS, TIER_OPTIONS } from "@/content/constants";
 import { LEAD_KINDS, LEAD_STATUSES, type Lead, type LeadKind, type LeadStatus } from "@/lib/leads/types";
 
 // Lead inbox (spec §D.7): client-side filters, status auto-submit, notes save on blur, confirmed delete, CSV export.
@@ -29,7 +29,7 @@ function bookingSummary(lead: Lead): string {
   const b = lead.booking;
   if (!b) return "";
   return [
-    labelOf(BOOKING_SERVICES, b.service), b.item, b.preferredDate, b.preferredTime,
+    labelOf([...BOOKING_SERVICES, EVENT_SERVICE], b.service), b.item, b.preferredDate, b.preferredTime,
     b.partySize > 1 ? `${b.partySize} people` : "", b.addOns.length ? `Add-ons: ${b.addOns.join(", ")}` : "", b.waitlist ? "Waitlist" : "",
   ].filter(Boolean).join(" · ");
 }

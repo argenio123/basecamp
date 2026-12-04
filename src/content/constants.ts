@@ -50,6 +50,8 @@ export const membershipJoinHref = (tier?: string) => (tier ? `/pay?item=${encode
 export const TIER_OPTIONS = [{ value: "local-basic", label: "Local Basic" }, { value: "athlete", label: "Athlete" }, { value: "premium", label: "Premium" }, { value: "unsure", label: "Not sure yet" }] as const;
 export const ENQUIRY_TYPES = [{ value: "general", label: "General inquiry" }, { value: "corporate", label: "Corporate / team booking" }, { value: "partnership", label: "Partnership / ambassador" }, { value: "camp-group", label: "Camp or group booking" }, { value: "media", label: "Media" }] as const;
 export const BOOKING_SERVICES = [{ value: "class", label: "Class or open gym" }, { value: "appointment", label: "Launch sauna or ice bath" }, { value: "camp", label: "Phase 2 camp inquiry" }, { value: "corporate", label: "Corporate / group inquiry" }] as const;
+/** Race sign-ups (/schedule/events/<slug>) are booking leads with this service; not a choice on the booking form. */
+export const EVENT_SERVICE = { value: "event", label: "Race / event sign-up" } as const;
 export const BOOKING_ADDONS = ["Sauna / ice bath session", "Recovery bundle"] as const;
 /** Booking form "preferred time" values (stored verbatim). */
 export const PREFERRED_TIMES = ["Early morning", "Midday", "Evening", "Flexible"] as const;

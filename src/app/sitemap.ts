@@ -6,6 +6,7 @@ import type { MetadataRoute } from "next";
 import { getSiteContent } from "@/content/get";
 import { getPublicPaths } from "@/content/sitemap";
 import { siteUrl } from "@/data/brand";
+import { PROPOSED_RACES } from "@/data/proposed";
 import { WORKOUT_TYPES } from "@/data/workout-types";
 import { LOCALES } from "@/i18n/config";
 import { isLocalizedPath, languageAlternates, localizedHref } from "@/i18n/paths";
@@ -17,7 +18,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The legal pages and the 8 station class pages (/classes/styles/*, listed in the Classes menu but not as section
   // pages) sit outside the navigation site map, so they're added here explicitly.
   const stations = WORKOUT_TYPES.map((w) => `/classes/styles/${w.slug}`);
-  return [...getPublicPaths(programmes.featured), ...stations, "/privacy", "/terms"].flatMap((route) => {
+  // One page per race (/schedule/events/*), linked from the events list.
+  const races = PROPOSED_RACES.map((r) => `/schedule/events/${r.slug}`);
+  return [...getPublicPaths(programmes.featured), ...stations, ...races, "/privacy", "/terms"].flatMap((route) => {
     const languages = languageAlternates(route);
     if (!languages || !isLocalizedPath(route)) return [{ url: abs(route) }];
     const alternates = { languages: Object.fromEntries(Object.entries(languages).map(([lang, href]) => [lang, abs(href)])) };

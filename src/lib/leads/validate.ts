@@ -2,7 +2,7 @@
 // Messages are in the form's language: forms send a hidden `locale` field (<input type="hidden" name="locale"
 // value={useLocale()} />), because Server Actions cannot read the request locale. Missing / unknown → English.
 // Text: src/i18n/ui.ts `leads`.
-import { BOOKING_ADDONS, BOOKING_SERVICES, ENQUIRY_TYPES, INTEREST_OPTIONS, PERSONA_OPTIONS, PREFERRED_TIMES, TIER_OPTIONS } from "@/content/constants";
+import { BOOKING_ADDONS, BOOKING_SERVICES, ENQUIRY_TYPES, EVENT_SERVICE, INTEREST_OPTIONS, PERSONA_OPTIONS, PREFERRED_TIMES, TIER_OPTIONS } from "@/content/constants";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/config";
 import { fmt, UI } from "@/i18n/ui";
 import { LEAD_KINDS, type Lead, type LeadKind } from "./types";
@@ -66,7 +66,7 @@ export function validateLead(formData: FormData): LeadValidation {
 
   let booking: LeadInput["booking"] = null;
   if (kind === "booking") {
-    const service = pick(get("service"), values(BOOKING_SERVICES));
+    const service = pick(get("service"), [...values(BOOKING_SERVICES), EVENT_SERVICE.value]);
     if (!service) errors.service = m.service;
     const item = get("item");
     if (item.length > 120) errors.item = max(120);

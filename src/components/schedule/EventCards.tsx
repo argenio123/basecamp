@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { formatDateLabel } from "@/content/format";
 import type { CalendarEvent, RecurringEvent } from "@/content/types";
+import { PROPOSED_RACES } from "@/data/proposed";
+import { RACE_UI } from "@/i18n/ui-sections/races";
 import { getLocale, getUi, localHref, t } from "@/i18n/server";
 
 const delay = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -43,6 +45,8 @@ export function RecurringRow({ event, index = 0 }: { event: RecurringEvent; inde
 /** Calendar event as a row: date label, title, description, status, and its two actions. */
 export function EventRow({ event, index = 0 }: { event: CalendarEvent; index?: number }) {
   const date = event.date ? eventDate(event.date) : event.dateLabel || t("Date to be announced");
+  // Races have their own page with the details and a sign-up form (4 Dec 2026).
+  const race = PROPOSED_RACES.find((r) => r.eventId === event.id);
   return (
     <li className="sd-ev-row sd-ev-row-static" style={delay(index)}>
       <div>
@@ -53,7 +57,9 @@ export function EventRow({ event, index = 0 }: { event: CalendarEvent; index?: n
           <StatusBadge availability={event.availability} label={getUi().labels.availability[event.availability]} />
         </span>
         <span className="sd-ev-actions">
-          {event.ctaHref && <Link className="sd-ev-go sd-ev-go-fill" href={localHref(event.ctaHref)}>{t("Register interest")}</Link>}
+          {race
+            ? <Link className="sd-ev-go sd-ev-go-fill" href={localHref(`/schedule/events/${race.slug}`)}>{RACE_UI[getLocale()].page.seeRace}</Link>
+            : event.ctaHref && <Link className="sd-ev-go sd-ev-go-fill" href={localHref(event.ctaHref)}>{t("Register interest")}</Link>}
           <Link className="sd-ev-go" href={localHref("/schedule/book")}>{t("Book a session")}</Link>
         </span>
       </div>
