@@ -14,6 +14,12 @@
 .ss-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ss-trigger { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 0; color: inherit; background: transparent; font: 600 12.5px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: border-color .2s ease; }
 .ss-trigger:hover, .ss--header[data-open] .ss-trigger { border-color: var(--signal); }
+/* Icon only (owner, 4 Dec 2026): a round button the size of the account icon beside it; the word stays for screen
+   readers through the button's aria-label. */
+.site-header .ss-trigger { width: 48px; min-width: 48px; height: 48px; padding: 0; justify-content: center; border-radius: 50%; border-color: color-mix(in srgb, currentColor 70%, transparent); }
+.site-header .ss-trigger-text { display: none; }
+.site-header .ss-trigger svg { width: 20px; height: 20px; }
+.site-header .ss-trigger:hover, .site-header .ss--header[data-open] .ss-trigger { border-color: var(--signal); color: var(--signal); }
 .ss-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .ss-panel[hidden] { display: none; }
 .ss-panel--pop { position: absolute; z-index: 90; top: calc(100% + 12px); left: 0; display: grid; gap: 10px; width: min(460px, calc(100vw - 32px)); max-height: min(70vh, 560px); padding: 16px; overflow-y: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; color: var(--white); background: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.36); text-transform: none; letter-spacing: normal; }
@@ -47,18 +53,11 @@
 .nv-mobile-quick a { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--ink); color: var(--ink); font: 700 12px/1 var(--font-poppins), system-ui, sans-serif; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
 .nv-mobile-quick a:first-child { border-color: var(--signal); background: var(--signal); }
 
-/* ---------- narrower desktops: the right-hand group is busy, so the search button shows its icon only ---------- */
-@media (min-width: 1221px) and (max-width: 1440px) {
-  .site-header .header-actions .ss-trigger-text { display: none; }
-  .site-header .header-actions .ss-trigger { padding: 0; justify-content: center; }
-}
-
 /* ---------- tablet: beside the menu toggle ---------- */
 @media (max-width: 1220px) {
   .site-header .header-actions .header-search-desktop { display: none; }
   .site-header .header-quick { display: flex; margin-right: 10px; gap: 6px; }
-  .site-header .ss-trigger-text { display: none; }
-  .site-header .ss-trigger { padding: 0; justify-content: center; }
+  .site-header .ss-trigger { width: 44px; min-width: 44px; height: 44px; }
   .ss-panel--pop { right: 0; left: auto; }
 }
 
