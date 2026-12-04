@@ -1,6 +1,6 @@
 /* Language switcher (src/components/i18n/LanguageSwitcher.tsx), 3 Dec 2026 redesign. Prefixed lang- so nothing leaks.
    Header "menu": desktop (1221px+) globe + native name; tablet (761-1220px) globe + code; phone (760px and below)
-   globe only, opening a bottom sheet. Phone menu "list" and footer "inline" show every language with a label. */
+   globe only, opening a bottom sheet. Phone menu "list" shows every language with a label (the footer list was removed 4 Dec). */
 
 .lang-globe { flex: 0 0 auto; }
 
@@ -43,7 +43,6 @@ a.lang-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px
 .lang-block--inline .lang-link { min-height: 32px; padding: 4px 8px; border-radius: 6px; }
 .lang-block--inline .lang-name { font-size: 12.5px; font-weight: 500; }
 .lang-block--inline .lang-en, .lang-block--inline .lang-tick { display: none; }
-.footer-bottom .footer-lang { color: inherit; }
 
 /* ---------- tablet: header shows the code ---------- */
 @media (max-width: 1220px) {
