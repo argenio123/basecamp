@@ -43,6 +43,7 @@ export const FIL_PHRASES: Readonly<Record<string, string>> = {
   "Explore all classes": "Tingnan lahat ng klase",
   // components/home/AudienceMenu ("Start here" is in phrases/classes.ts)
   "Who are you?": "Sino ka?",
+  "Pick the one that fits you, and we'll show you where to start.": "Piliin ang bagay sa iyo, at ipapakita namin kung saan magsisimula.",
   "First time": "Unang beses",
   "How a first visit works, step by step, and what to bring.": "Paano ang unang bisita, hakbang-hakbang, at ano ang dadalhin.",
   "Local member": "Lokal na member",
