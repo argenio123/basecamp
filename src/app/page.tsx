@@ -121,9 +121,6 @@ export default async function Home() {
 
       <Marquee text={SECTION_FEATURES.home.marquee} tone="dark" className={`${gretaros.className} ft-marquee--brand`} gymMarks />
 
-      {/* "Who are you?": one way in per visitor (first time, local member, traveling athlete, group or team). */}
-      <AudienceMenu titleClassName={gretaros.className} />
-
       <section id="ways-to-move" className="section section-dark hm-section" data-home-reveal>
         <ProgramCoverflow titleClassName={gretaros.className} programs={WORKOUT_TYPES.map((w) => ({ title: w.title, description: w.description, image: w.image, href: localHref(`/classes/styles/${w.slug}`) }))} />
         <div className="shell section-link" data-home-reveal><Link href={localHref("/classes")} className="text-link light">{t("Explore all classes")}</Link></div>
@@ -133,6 +130,9 @@ export default async function Home() {
           destinations remain available through the navigation, programme pages and Schedule. */}
       <TrainAndRecover c={c} titleClassName={gretaros.className} />
       {c.home.social.enabled && <SocialGallery socials={c.settings.socials} titleClassName={gretaros.className} eyebrow={c.gallery.eyebrow} title={c.gallery.title} intro={c.gallery.intro} posts={c.gallery.posts} followHref={instagram?.url ?? ""} handle={instagram?.handle || undefined} />}
+      {/* "Who are you?": one way in per visitor (first time, local member, traveling athlete, group or team). Moved here
+          on 4 Dec 2026 so "Find your rhythm" leads straight into the classes; same black board as the founding offer. */}
+      <AudienceMenu titleClassName={gretaros.className} />
       {/* Founding offer with the live "X of 100 founding spots taken" counter (cached, so the page stays static). */}
       <HomeFoundingSpots founding={c.settings.founding} titleClassName={gretaros.className} />
     </>

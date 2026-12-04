@@ -773,6 +773,40 @@ html main .mb-auth-card h2 { margin: 0; font: 400 clamp(30px, 3vw, 44px)/.95 var
 .hm-early .hm-early-grid { grid-template-columns: minmax(0, 1fr); }
 .hm-early .hm-early-copy { max-width: 920px; }
 
+/* ---------- Home: "Who are you?" and the founding offer as one compact black board (4 Dec 2026) ----------
+   Same look for both: black, lime eyebrow and display title, white text. Tighter than before: less padding, the
+   founding offer back to two columns (text left, counter and button right) instead of a tall stack. */
+.hm-section.hm-audience, .hm-section#founding-spots { margin: 0; border-radius: 0; padding-block: clamp(56px, 7vw, 96px); background: #000; }
+.hm-section.hm-audience { color: var(--white); border-bottom: 1px solid rgba(255,255,255,.13); }
+.hm-audience .eyebrow { color: #c6da3c; font-family: inherit; letter-spacing: .2em; }
+.hm-audience .eyebrow::before { content: none; }
+.hm-audience .hm-audience-head { margin-bottom: clamp(24px, 3vw, 36px); }
+.hm-audience .hm-audience-head h2 { color: var(--signal); font-weight: 400; }
+.hm-audience .hm-audience-grid { border-top-color: rgba(255,255,255,.22); }
+.hm-audience .hm-audience-grid li + li { border-left-color: rgba(255,255,255,.22); }
+.hm-audience .hm-audience-link { padding-top: 24px; padding-bottom: 4px; color: var(--white); }
+.hm-audience .hm-mono { color: #c6da3c; }
+.hm-audience .hm-audience-summary { color: rgba(255,255,255,.72); }
+.hm-audience .hm-audience-go { color: var(--signal); }
+.hm-audience .hm-audience-link:focus-visible { outline-color: var(--signal); }
+@media (max-width: 1040px) {
+  .hm-audience .hm-audience-grid li:nth-child(n+3) { border-top-color: rgba(255,255,255,.22); }
+}
+@media (max-width: 640px) {
+  .hm-audience .hm-audience-grid li + li { border-top-color: rgba(255,255,255,.22); }
+}
+
+#founding-spots .hm-early-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+#founding-spots .hm-early-copy { max-width: none; }
+#founding-spots .hm-early-copy h2 { margin-bottom: 14px; }
+#founding-spots .hm-early-body { max-width: 560px; margin-bottom: 0; }
+#founding-spots .hm-early-founding { gap: 12px; padding-top: 20px; }
+#founding-spots .hm-early-founding .ui-founding-counter { margin-top: 0; }
+#founding-spots .hm-early-founding .section-link { margin-top: 8px; }
+@media (max-width: 1040px) {
+  #founding-spots .hm-early-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
 
 /* ---------- Visit + About: same gym card language as Membership / Schedule / Classes ---------- */
 /* Section labels: mono caps everywhere. */
