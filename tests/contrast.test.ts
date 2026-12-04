@@ -58,4 +58,14 @@ describe("colour contrast", () => {
   it("no translucent text falls below 4.5:1", () => {
     expect(faint).toEqual([]);
   });
+
+  // The see-through header is white, so every section a page may open with under it (scripts/check-a11y.mjs
+  // DARK_OPENERS) needs a dark background of its own for the moments before its photo or video paints.
+  const scan = readFileSync(path.join(ROOT, "scripts/check-a11y.mjs"), "utf8");
+  const openers = JSON.parse(scan.match(/const DARK_OPENERS = (\[[^\]]*\])/)?.[1] ?? "[]") as string[];
+  const css = cssFiles.map((f) => readFileSync(f, "utf8")).join("\n");
+  it.each(openers)("opening section .%s has a dark background under the white header", (cls) => {
+    expect(new RegExp(`(^|[\\s,])\\.${cls}\\s*\\{[^}]*background:[^;}]*var\\(--ink\\)`, "m").test(css)).toBe(true);
+  });
+  it("finds the opening sections list", () => expect(openers.length).toBeGreaterThan(0));
 });

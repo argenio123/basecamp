@@ -359,7 +359,10 @@ html main .home-offer-head h2 { max-width: 700px; margin: 20px 0 0; color: var(-
 .cta-band p:not(.eyebrow) { max-width: 580px; margin-bottom: 0; color: rgba(255,255,255,.72); line-height: 1.65; }
 .cta-band .button { flex: none; }
 
-.page-hero { min-height: clamp(580px, 72vh, 800px); padding-top: calc(var(--header-height) + 150px); position: relative; color: white; display: flex; align-items: flex-end; }
+.page-hero { min-height: clamp(580px, 72vh, 800px); padding-top: calc(var(--header-height) + 150px); position: relative; color: white; background: var(--ink); display: flex; align-items: flex-end; }
+/* The ink fill (4 Dec 2026) is what shows until the hero photo or video poster paints: before, the white header and
+   headline sat on the page's bone background and vanished on slow phones and in automated phone screenshots. The
+   photo covers it edge to edge once loaded, so the finished hero looks the same. */
 .page-hero-content { position: relative; z-index: 2; padding-bottom: 74px; }
 .page-hero h1 { max-width: 980px; margin: 0 0 24px; font-size: clamp(58px, 8vw, 116px); line-height: .88; letter-spacing: -.068em; font-weight: 530; }
 .page-hero-content > p:last-child { max-width: 670px; margin-bottom: 0; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.83); }

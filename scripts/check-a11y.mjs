@@ -35,11 +35,30 @@ const pages = walk(ROOT)
 const FALSE_ALARMS = [{ id: "landmark-unique", target: /footer-nav-(desktop|mobile)/ }];
 const falseAlarm = (id, node) => FALSE_ALARMS.some((f) => f.id === id && f.target.test(`${node.target.join(" ")} ${node.html}`));
 
+// The see-through header (white logo and buttons, Header.tsx hasHeroOverlay) is chosen by URL, so the page must open
+// on a section with a dark background of its own, not only a photo: until the photo paints (slow phones, automated
+// phone screenshots) that background is all there is behind the header. Each class here sets var(--ink) in CSS.
+const DARK_OPENERS = ["page-hero", "home-hero", "pr-editorial-hero", "mb-auth", "jf-page"];
+const OVERLAY_SKIP = ["home-offer-modal"]; // a closed pop-up that comes first in <main> on the home page
+const OVERLAY_WRAPPERS = ["sticky-hero-curtain"]; // layout-only wrappers around the hero (home page)
+const headerFailures = [];
+const checkOverlayHeader = (document, url) => {
+  if (!document.querySelector("header.site-header--transparent")) return;
+  const main = document.getElementById("main-content");
+  // Some pages wrap the hero in a plain <div> (layout or Suspense boundary): look through wrappers without a class.
+  let first = main?.firstElementChild;
+  while (first && (OVERLAY_SKIP.some((c) => first.classList.contains(c)) || ((!first.className || OVERLAY_WRAPPERS.some((c) => first.classList.contains(c))) && first.firstElementChild))) {
+    first = OVERLAY_SKIP.some((c) => first.classList.contains(c)) ? first.nextElementSibling : first.firstElementChild;
+  }
+  if (!first || !DARK_OPENERS.some((c) => first.classList.contains(c))) headerFailures.push(`${url}: opens with <${first?.tagName.toLowerCase() ?? "nothing"} class="${first?.className ?? ""}">`);
+};
+
 const quiet = new VirtualConsole();
 const byRule = new Map();
 const all = [];
 for (const { file, url } of pages) {
   const dom = new JSDOM(readFileSync(file, "utf8"), { url: `http://localhost${url}`, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: quiet });
+  checkOverlayHeader(dom.window.document, url);
   dom.window.eval(AXE);
   const result = await dom.window.axe.run(dom.window.document, {
     runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] },
@@ -64,5 +83,9 @@ for (const r of rules) {
   console.log(`- ${r.id} [${r.impact}] on ${r.pages} page(s), ${r.nodes} element(s): ${r.help}`);
   for (const e of r.examples) console.log(`    ${e}`);
 }
+if (headerFailures.length) {
+  console.log(`- see-through header over a light opening section on ${headerFailures.length} page(s) (add a dark background, then list its class in DARK_OPENERS):`);
+  for (const f of headerFailures.slice(0, 10)) console.log(`    ${f}`);
+}
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(all, null, 1));
-process.exit(rules.length ? 1 : 0);
+process.exit(rules.length || headerFailures.length ? 1 : 0);

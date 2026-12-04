@@ -241,19 +241,40 @@ async function captureRouteScreenshot(url, route) {
 
     await localEvaluate(`(async () => {
         window.scrollTo(0, 0);
-        await document.fonts.ready;
+        // Every wait is capped, so one stalled image or video can never hold the capture (or the run) forever.
+        const capped = (promise, ms) => Promise.race([promise, new Promise((resolve) => setTimeout(resolve, ms))]);
+        await capped(document.fonts.ready, 5000);
         const visibleImages = [...document.images].filter((image) => {
           const rect = image.getBoundingClientRect();
           return rect.bottom > 0 && rect.top < innerHeight;
         });
-        await Promise.allSettled(visibleImages.map((image) => image.complete ? image.decode?.() : new Promise((resolve) => {
+        await capped(Promise.allSettled(visibleImages.map((image) => image.complete ? image.decode?.() : new Promise((resolve) => {
           image.addEventListener('load', resolve, { once: true });
           image.addEventListener('error', resolve, { once: true });
-        })));
+        }))), 8000);
+        // Hero videos: wait for the first frame (or give up and keep the poster).
+        const heroVideos = [...document.querySelectorAll('.home-hero-video, .page-hero-video')].filter((video) => video.readyState < 2);
+        await capped(Promise.allSettled(heroVideos.map((video) => new Promise((resolve) => {
+          video.addEventListener('loadeddata', resolve, { once: true });
+          video.addEventListener('error', resolve, { once: true });
+        }))), 5000);
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         await new Promise((resolve) => setTimeout(resolve, 150));
         return true;
       })()`, { awaitPromise: true });
+
+    // The top bar must be on screen before the picture is taken: a capture without it fails loudly instead of being
+    // saved as if it were fine.
+    const header = await localEvaluate(`(() => {
+        const header = document.querySelector('header.site-header');
+        if (!header) return { ok: false, reason: 'no <header class="site-header"> on the page' };
+        const style = getComputedStyle(header);
+        const rect = header.getBoundingClientRect();
+        const ok = style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0
+          && Math.abs(rect.top) <= 1 && rect.height >= 40 && rect.width >= innerWidth - 1;
+        return { ok, reason: ok ? '' : 'header top ' + Math.round(rect.top) + 'px, height ' + Math.round(rect.height) + 'px, ' + style.display + '/' + style.visibility + '/opacity ' + style.opacity };
+      })()`);
+    if (!header.ok) throw new Error(`Top bar not visible before the screenshot: ${header.reason}`);
 
     return await localSend("Page.captureScreenshot", {
       format: "png",
@@ -315,6 +336,9 @@ for (const route of routes) {
           right: Math.round(el.getBoundingClientRect().right),
         }));
         const nav = performance.getEntriesByType('navigation')[0];
+        const bar = document.querySelector('header.site-header');
+        const barStyle = bar ? getComputedStyle(bar) : null;
+        const barRect = bar?.getBoundingClientRect();
         const join = document.querySelector('.header-join');
         const joinStyle = join ? getComputedStyle(join) : null;
         const joinRect = join?.getBoundingClientRect();
@@ -335,6 +359,15 @@ for (const route of routes) {
             left: Math.round(joinRect?.left || 0),
             width: Math.round(joinRect?.width || 0),
           } : null,
+          // The top bar: present, pinned to the top, full width and not hidden (the admin and staff sign-in have none).
+          header: bar ? {
+            visible: barStyle.display !== 'none' && barStyle.visibility !== 'hidden' && Number(barStyle.opacity) > 0
+              && Math.abs(barRect.top) <= 1 && barRect.height >= 40 && barRect.width >= innerWidth - 1,
+            position: barStyle.position,
+            top: Math.round(barRect.top),
+            height: Math.round(barRect.height),
+            seeThrough: bar.classList.contains('site-header--transparent'),
+          } : { visible: location.pathname.startsWith('/admin') || location.pathname === '/login', missing: true },
           applicationError: /application error|internal server error/i.test(document.body.innerText),
         };
       })()`);
@@ -402,7 +435,7 @@ for (const route of routes) {
   }
 }
 
-const failures = results.filter((item) => !item.ok || item.applicationError || item.status >= 400 || item.overflowPx > 1 || item.mobileMenu?.passed === false);
+const failures = results.filter((item) => !item.ok || item.applicationError || item.status >= 400 || item.overflowPx > 1 || item.header?.visible === false || item.mobileMenu?.passed === false);
 const capturedRouteSet = new Set(screenshots.map(({ route }) => normaliseRoute(route)));
 const missingScreenshots = screenshotDirectory
   ? representativeScreenshotRoutes.filter((route) => !capturedRouteSet.has(normaliseRoute(route)))
@@ -425,7 +458,7 @@ const report = {
 await mkdir(dirname(outputPath), { recursive: true });
 await writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 console.log(`Mobile route audit: ${report.passedRoutes}/${report.totalRoutes} passed; ${report.failedRoutes} failed.`);
-for (const failure of failures) console.log(`- ${failure.route}: ${failure.error || `status ${failure.status}, overflow ${failure.overflowPx}px`}`);
+for (const failure of failures) console.log(`- ${failure.route}: ${failure.error || `status ${failure.status}, overflow ${failure.overflowPx}px${failure.header?.visible === false ? `, top bar not visible (${JSON.stringify(failure.header)})` : ""}`}`);
 if (screenshotDirectory) {
   console.log(`Mobile screenshots: ${screenshots.length}/${representativeScreenshotRoutes.length} captured in ${screenshotDirectory}.`);
   for (const route of missingScreenshots) console.log(`- Missing screenshot route: ${route}`);
