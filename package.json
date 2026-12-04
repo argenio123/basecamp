@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "i18n:locale-type": "node scripts/gen-locale-type.mjs",
-    "i18n:routes": "node scripts/gen-locale-routes.mjs"
+    "i18n:routes": "node scripts/gen-locale-routes.mjs",
+    "test": "vitest run",
+    "check": "tsc --noEmit -p . && eslint && vitest run"
   },
   "imports": {
     "#ui-dicts": {
@@ -29,6 +31,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

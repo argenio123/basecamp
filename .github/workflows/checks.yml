@@ -1,0 +1,29 @@
+# Automatic checks on every push and pull request (4 Dec 2026): types, lint, the test suite (language switch,
+# log-in, sign-up, password reset, bookings, founding price, test payments, dictionaries, route files) and a build.
+# Run the same locally with `npm run check` and `npm run build`.
+name: Checks
+
+on:
+  push:
+    branches: [dev, staging, main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Types
+        run: npx tsc --noEmit -p .
+      - name: Lint
+        run: npx eslint
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build

@@ -36,7 +36,9 @@ export async function upstash<T = unknown>(cmd: (string | number)[]): Promise<T>
   return body.result as T;
 }
 
-const dataPath = (name: string) => path.join(process.cwd(), ".data", name);
+/** Local data folder: .data/ in the project, or BASECAMP_DATA_DIR (the automated tests use a temporary folder). */
+export const dataDir = () => process.env.BASECAMP_DATA_DIR || path.join(process.cwd(), ".data");
+const dataPath = (name: string) => path.join(dataDir(), name);
 
 export async function readJsonFile<T>(name: string, fallback: T): Promise<T> {
   try {
